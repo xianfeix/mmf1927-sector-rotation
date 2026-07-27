@@ -11,7 +11,7 @@
 - [x] Python dependencies pinned.
 - [x] Real ETF and macro responses pulled.
 - [x] Raw responses validated.
-- [ ] Raw-data commit created with descriptive message.
+- [x] Raw-data commit created with descriptive message.
 - [ ] Remote repository URL shared with the team.
 
 ## Pull verification
