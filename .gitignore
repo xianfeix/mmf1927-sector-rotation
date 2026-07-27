@@ -1,0 +1,36 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.pytest-tmp/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Rebuildable outputs
+data/processed/*
+!data/processed/.gitkeep
+reports/figures/*
+!reports/figures/.gitkeep
+
+# Notebook and PDF-rendering scratch
+.ipynb_checkpoints/
+tmp/
+
+# Course materials are local references, not project artifacts
+/Day1_Data_Sourcing.pdf
+/Day5_Group_Presentations.pdf
+/MMF1927H - Workshop in Mathematical Finance.pdf

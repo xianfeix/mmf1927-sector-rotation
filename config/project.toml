@@ -1,0 +1,38 @@
+[project]
+name = "macro-regime-aware-sector-rotation"
+start_date = "2004-01-01"
+end_date = "today"
+target_horizon_trading_days = 21
+benchmark = "SPY"
+canonical_timezone = "UTC"
+
+[universe]
+XLB = "Materials"
+XLC = "Communication Services"
+XLE = "Energy"
+XLF = "Financials"
+XLI = "Industrials"
+XLK = "Technology"
+XLP = "Consumer Staples"
+XLRE = "Real Estate"
+XLU = "Utilities"
+XLV = "Health Care"
+XLY = "Consumer Discretionary"
+
+[fred]
+DGS2 = "2-Year Treasury Constant Maturity Rate"
+DGS10 = "10-Year Treasury Constant Maturity Rate"
+T10YIE = "10-Year Breakeven Inflation Rate"
+DTWEXBGS = "Nominal Broad U.S. Dollar Index"
+DCOILWTICO = "Crude Oil Prices: West Texas Intermediate"
+NFCI = "Chicago Fed National Financial Conditions Index"
+DFF = "Effective Federal Funds Rate"
+
+[fred_availability_lag_trading_days]
+DGS2 = 1
+DGS10 = 1
+T10YIE = 1
+DTWEXBGS = 1
+DCOILWTICO = 5
+NFCI = 3
+DFF = 1

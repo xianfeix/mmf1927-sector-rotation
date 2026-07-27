@@ -1,0 +1,33 @@
+name: Data or point-in-time task
+description: Track a sourcing, cleaning, alignment, or provenance contribution
+title: "data: "
+labels: ["data"]
+body:
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: What data or point-in-time question should be resolved?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source and expected output
+      description: Include endpoint/series, date range, and target file or schema.
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Bias and validation risks
+      description: Note revisions, availability lags, survivorship, calendars, and licensing.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Definition of done
+      description: List checks, tests, and documentation required.
+    validations:
+      required: true

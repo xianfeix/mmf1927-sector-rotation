@@ -1,0 +1,33 @@
+name: Research or modeling task
+description: Track a hypothesis, baseline, model, or evaluation contribution
+title: "research: "
+labels: ["research"]
+body:
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Hypothesis
+      description: State the economic or statistical claim before testing it.
+    validations:
+      required: true
+  - type: textarea
+    id: baseline
+    attributes:
+      label: Baseline and comparison
+      description: What simpler alternative must this beat?
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Leakage-safe validation plan
+      description: Specify split, metrics, costs, and robustness checks.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Definition of done
+      description: List code, tests, results, and documentation required.
+    validations:
+      required: true

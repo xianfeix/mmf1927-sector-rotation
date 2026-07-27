@@ -1,0 +1,9 @@
+# <type>: <imperative description of what changed>
+#
+# Why:
+# - research or engineering reason
+#
+# Evidence:
+# - tests, row counts, or validation performed
+#
+# Types: data, clean, feature, model, eval, docs, test, chore
