@@ -1,0 +1,427 @@
+{
+  "artifact_type": "analysis_ready_panel",
+  "code_commit": "3c132ad1f29eabfe965ab2da8bb801e693393107",
+  "configuration": {
+    "fred_max_staleness_trading_days": {
+      "DCOILWTICO": 5,
+      "DFF": 5,
+      "DGS10": 5,
+      "DGS2": 5,
+      "DTWEXBGS": 5,
+      "NFCI": 10,
+      "T10YIE": 5
+    },
+    "minimum_history_observations": 126,
+    "price_tail_threshold": 0.4,
+    "project_toml_sha256": "3d6f6b52810107b5c66e8c5bda812feffffa5d216db01cd3fda00e1d7fb1a1cd",
+    "security_master_sha256": "b5efeb896c3b8cb6399c3d0c6dda6a54d269b2503b0f2893960e25c24ac737f8",
+    "target_execution": "next_open_to_day_21_close",
+    "target_horizon_trading_days": 21,
+    "winsor_quantiles": [
+      0.01,
+      0.99
+    ]
+  },
+  "environment": {
+    "numpy": "2.5.1",
+    "pandas": "3.0.3",
+    "pyarrow": "25.0.0",
+    "python": "3.12.13"
+  },
+  "generated_at_utc": "2026-07-28T23:16:59.898763Z",
+  "git_worktree_clean_at_build": true,
+  "output": {
+    "path": "data/processed/analysis_panel_20260728T231348Z_3c132ad1f29e.parquet",
+    "quality_path": "data/processed/analysis_panel_20260728T231348Z_3c132ad1f29e.quality.json",
+    "quality_sha256": "ac44c1f998023b7b0a52e363b0ed09b2dc3144ac1ed52ef8850536d6f402075d",
+    "schema_path": "data/processed/analysis_panel_20260728T231348Z_3c132ad1f29e.schema.json",
+    "schema_sha256": "229b2cb43399af755ea670d5326dd3f41829a792c3d24133fb0bde34d562e3a9",
+    "sha256": "b5c565808ab57b543585c8f42cac99883982898009a452115796abaabbc47ef3"
+  },
+  "quality": {
+    "code_commit": "3c132ad1f29eabfe965ab2da8bb801e693393107",
+    "columns": 127,
+    "duplicate_instrument_dates": 0,
+    "feature_ready_rows": 20324,
+    "first_date": "2004-01-02",
+    "future_macro_joins": 0,
+    "git_worktree_clean_at_build": true,
+    "invalid_price_feature_ready_rows": 0,
+    "last_date": "2026-07-27",
+    "macro_point_in_time": true,
+    "macro_vintage_policy": "initial_release_only",
+    "membership_count_max": 11,
+    "membership_count_min": 9,
+    "minimum_history_observations": 126,
+    "missing_price_rows": 2,
+    "ohlc_logic_failures": 0,
+    "output_path": "data/processed/analysis_panel_20260728T231348Z_3c132ad1f29e.parquet",
+    "pre_listing_rows": 0,
+    "price_tail_review_rows": 0,
+    "price_tail_threshold": 0.4,
+    "primary_target_missing_rows": 233,
+    "rows": 55834,
+    "schema_path": "data/processed/analysis_panel_20260728T231348Z_3c132ad1f29e.schema.json",
+    "schema_version": 2,
+    "snapshot_id": "20260728T231348Z",
+    "stale_feature_ready_rows": 0,
+    "tickers": [
+      "XLB",
+      "XLC",
+      "XLE",
+      "XLF",
+      "XLI",
+      "XLK",
+      "XLP",
+      "XLRE",
+      "XLU",
+      "XLV",
+      "XLY"
+    ],
+    "training_ready_rows": 20095,
+    "valid_price_count_max": 11,
+    "valid_price_count_min": 9,
+    "winsor_quantiles": [
+      0.01,
+      0.99
+    ]
+  },
+  "raw_manifest": {
+    "parent_snapshot_id": "20260727T233758Z",
+    "path": "data/raw/manifests/20260728T231348Z.json",
+    "sha256": "8643e935c3b1fb5702883a863cb5138d36ca2a3c98f4208d7150cb260c80399b",
+    "snapshot_id": "20260728T231348Z"
+  },
+  "schema_version": 1,
+  "upstream_files": [
+    {
+      "dataset_id": "XLB",
+      "raw_path": "data/raw/yahoo_finance/20260727T233758Z/XLB.json",
+      "sha256": "27d7549f06d3283e41171fc12ea9a5bfeba5e6b606d728cceb189c62809bb7ff",
+      "source": "yahoo_finance_chart",
+      "source_snapshot_id": "20260727T233758Z"
+    },
+    {
+      "dataset_id": "XLC",
+      "raw_path": "data/raw/yahoo_finance/20260727T233758Z/XLC.json",
+      "sha256": "93f2f2b2c3c087f304a0096a0d010cf5ba33ba0452b3b0fa17d8f9b91aaf3d95",
+      "source": "yahoo_finance_chart",
+      "source_snapshot_id": "20260727T233758Z"
+    },
+    {
+      "dataset_id": "XLE",
+      "raw_path": "data/raw/yahoo_finance/20260727T233758Z/XLE.json",
+      "sha256": "47145e87ff1423a2e892315556b5c765443f6435dd603833fcb83b00c35455bf",
+      "source": "yahoo_finance_chart",
+      "source_snapshot_id": "20260727T233758Z"
+    },
+    {
+      "dataset_id": "XLF",
+      "raw_path": "data/raw/yahoo_finance/20260727T233758Z/XLF.json",
+      "sha256": "0c9eef3dfda816e997fb6dab394ecef4fa192bdb4ad2b0cdbd58fe5fd18c8436",
+      "source": "yahoo_finance_chart",
+      "source_snapshot_id": "20260727T233758Z"
+    },
+    {
+      "dataset_id": "XLI",
+      "raw_path": "data/raw/yahoo_finance/20260727T233758Z/XLI.json",
+      "sha256": "e31ad81f1e3fb25b6dea07bb11d044ea0c5c886b5df5a7f91d6d1b40f96e9d5d",
+      "source": "yahoo_finance_chart",
+      "source_snapshot_id": "20260727T233758Z"
+    },
+    {
+      "dataset_id": "XLK",
+      "raw_path": "data/raw/yahoo_finance/20260727T233758Z/XLK.json",
+      "sha256": "d11170be72a323cc65b324375ee3de4c033e71069a41ad843f790a5b34ed868e",
+      "source": "yahoo_finance_chart",
+      "source_snapshot_id": "20260727T233758Z"
+    },
+    {
+      "dataset_id": "XLP",
+      "raw_path": "data/raw/yahoo_finance/20260727T233758Z/XLP.json",
+      "sha256": "c4c63dae997c73f3316a28f94b5bb6789a804ce11a3ac557fb257e706823bfd8",
+      "source": "yahoo_finance_chart",
+      "source_snapshot_id": "20260727T233758Z"
+    },
+    {
+      "dataset_id": "XLRE",
+      "raw_path": "data/raw/yahoo_finance/20260727T233758Z/XLRE.json",
+      "sha256": "83ee0e544ac316488166f00415a3216ffd211e01cfb1f8a26917ca58fbe12521",
+      "source": "yahoo_finance_chart",
+      "source_snapshot_id": "20260727T233758Z"
+    },
+    {
+      "dataset_id": "XLU",
+      "raw_path": "data/raw/yahoo_finance/20260727T233758Z/XLU.json",
+      "sha256": "2aba40f560a62cc250461c3e2c8b8b04f75bcceb2a9e6aae882f0c4eae093d57",
+      "source": "yahoo_finance_chart",
+      "source_snapshot_id": "20260727T233758Z"
+    },
+    {
+      "dataset_id": "XLV",
+      "raw_path": "data/raw/yahoo_finance/20260727T233758Z/XLV.json",
+      "sha256": "e670e1e1d515d918fdf078aee51ff0f63ac42c721d7a7e688836ba1eb4e76dfe",
+      "source": "yahoo_finance_chart",
+      "source_snapshot_id": "20260727T233758Z"
+    },
+    {
+      "dataset_id": "XLY",
+      "raw_path": "data/raw/yahoo_finance/20260727T233758Z/XLY.json",
+      "sha256": "6217bebb764090dcfdd6eeee6012bcc5147da9bfe4b18521daabf820b340d118",
+      "source": "yahoo_finance_chart",
+      "source_snapshot_id": "20260727T233758Z"
+    },
+    {
+      "dataset_id": "SPY",
+      "raw_path": "data/raw/yahoo_finance/20260727T233758Z/SPY.json",
+      "sha256": "85194f919c431957dfe1988e2d96da2a6d75a605f374d8a022c669103c021b0e",
+      "source": "yahoo_finance_chart",
+      "source_snapshot_id": "20260727T233758Z"
+    },
+    {
+      "dataset_id": "DGS2",
+      "raw_path": "data/raw/alfred_initial_release/20260728T231348Z/DGS2/realtime_2004-01-01_2008-12-31.json",
+      "sha256": "6bfb55bb4a1682e00b9a231843f37c07eef55104b91021332dceda75a3720ffc",
+      "source": "alfred_initial_release_json",
+      "source_snapshot_id": "20260728T231348Z"
+    },
+    {
+      "dataset_id": "DGS2",
+      "raw_path": "data/raw/alfred_initial_release/20260728T231348Z/DGS2/realtime_2009-01-01_2013-12-31.json",
+      "sha256": "76e2ba50aad93f98d2ae4b402c03e6114fdde6f27d26c64ba33ffcef0f869fc6",
+      "source": "alfred_initial_release_json",
+      "source_snapshot_id": "20260728T231348Z"
+    },
+    {
+      "dataset_id": "DGS2",
+      "raw_path": "data/raw/alfred_initial_release/20260728T231348Z/DGS2/realtime_2014-01-01_2018-12-31.json",
+      "sha256": "53a3125a2b3034efeddbaaf1ec06fadf336c100b4fd34fdd99f59ff9d630ac9e",
+      "source": "alfred_initial_release_json",
+      "source_snapshot_id": "20260728T231348Z"
+    },
+    {
+      "dataset_id": "DGS2",
+      "raw_path": "data/raw/alfred_initial_release/20260728T231348Z/DGS2/realtime_2019-01-01_2023-12-31.json",
+      "sha256": "9af22041f0ed45603304a0effbf8a364d6079dc3e71c3ce75bfedf65ede66e66",
+      "source": "alfred_initial_release_json",
+      "source_snapshot_id": "20260728T231348Z"
+    },
+    {
+      "dataset_id": "DGS2",
+      "raw_path": "data/raw/alfred_initial_release/20260728T231348Z/DGS2/realtime_2024-01-01_2026-07-28.json",
+      "sha256": "05a758230bf9a92e1846bc5cc7ec62e218be336143a95173c4b212364485a356",
+      "source": "alfred_initial_release_json",
+      "source_snapshot_id": "20260728T231348Z"
+    },
+    {
+      "dataset_id": "DGS10",
+      "raw_path": "data/raw/alfred_initial_release/20260728T231348Z/DGS10/realtime_2004-01-01_2008-12-31.json",
+      "sha256": "f9c78a8d76367ff04b1cc08c8ef277e3a5df6ada768a97a5711136f763f06004",
+      "source": "alfred_initial_release_json",
+      "source_snapshot_id": "20260728T231348Z"
+    },
+    {
+      "dataset_id": "DGS10",
+      "raw_path": "data/raw/alfred_initial_release/20260728T231348Z/DGS10/realtime_2009-01-01_2013-12-31.json",
+      "sha256": "757ce0a9a00e4aa25b47dd9d1c34348d22a3c52fca5f286303b29e92dfbb6cca",
+      "source": "alfred_initial_release_json",
+      "source_snapshot_id": "20260728T231348Z"
+    },
+    {
+      "dataset_id": "DGS10",
+      "raw_path": "data/raw/alfred_initial_release/20260728T231348Z/DGS10/realtime_2014-01-01_2018-12-31.json",
+      "sha256": "a471dbbfaa92ab9516e1b8d416bef2ecb9f73b43586c802767bc43a7b700060c",
+      "source": "alfred_initial_release_json",
+      "source_snapshot_id": "20260728T231348Z"
+    },
+    {
+      "dataset_id": "DGS10",
+      "raw_path": "data/raw/alfred_initial_release/20260728T231348Z/DGS10/realtime_2019-01-01_2023-12-31.json",
+      "sha256": "0bba8d92e26324024d821fec1347cd1988f987ea564e93ffe8a69bcef38de210",
+      "source": "alfred_initial_release_json",
+      "source_snapshot_id": "20260728T231348Z"
+    },
+    {
+      "dataset_id": "DGS10",
+      "raw_path": "data/raw/alfred_initial_release/20260728T231348Z/DGS10/realtime_2024-01-01_2026-07-28.json",
+      "sha256": "0077d0d90c22b28bda8955d367abf930f0d24c241c5e775159cfa2425e3a77c7",
+      "source": "alfred_initial_release_json",
+      "source_snapshot_id": "20260728T231348Z"
+    },
+    {
+      "dataset_id": "T10YIE",
+      "raw_path": "data/raw/alfred_initial_release/20260728T231348Z/T10YIE/realtime_2004-01-01_2008-12-31.json",
+      "sha256": "e2286131fd919f96a029454c721c90fb39d700bb135a68598479cf7fef827dbf",
+      "source": "alfred_initial_release_json",
+      "source_snapshot_id": "20260728T231348Z"
+    },
+    {
+      "dataset_id": "T10YIE",
+      "raw_path": "data/raw/alfred_initial_release/20260728T231348Z/T10YIE/realtime_2009-01-01_2013-12-31.json",
+      "sha256": "e2286131fd919f96a029454c721c90fb39d700bb135a68598479cf7fef827dbf",
+      "source": "alfred_initial_release_json",
+      "source_snapshot_id": "20260728T231348Z"
+    },
+    {
+      "dataset_id": "T10YIE",
+      "raw_path": "data/raw/alfred_initial_release/20260728T231348Z/T10YIE/realtime_2014-01-01_2018-12-31.json",
+      "sha256": "818e29e72a36418d107610bb77a11de3e31dca79cb9b4b58387540e4e26682bf",
+      "source": "alfred_initial_release_json",
+      "source_snapshot_id": "20260728T231348Z"
+    },
+    {
+      "dataset_id": "T10YIE",
+      "raw_path": "data/raw/alfred_initial_release/20260728T231348Z/T10YIE/realtime_2019-01-01_2023-12-31.json",
+      "sha256": "0e188e96a5b975577b91c9fa4e31b3899cf14c3b46f9b8388d62e02b3d15a238",
+      "source": "alfred_initial_release_json",
+      "source_snapshot_id": "20260728T231348Z"
+    },
+    {
+      "dataset_id": "T10YIE",
+      "raw_path": "data/raw/alfred_initial_release/20260728T231348Z/T10YIE/realtime_2024-01-01_2026-07-28.json",
+      "sha256": "45121f1f820be3509fc11c2e8a5528dc7894d344ce2bbc0b2632a223c4e557e5",
+      "source": "alfred_initial_release_json",
+      "source_snapshot_id": "20260728T231348Z"
+    },
+    {
+      "dataset_id": "DTWEXBGS",
+      "raw_path": "data/raw/alfred_initial_release/20260728T231348Z/DTWEXBGS/realtime_2004-01-01_2008-12-31.json",
+      "sha256": "e2286131fd919f96a029454c721c90fb39d700bb135a68598479cf7fef827dbf",
+      "source": "alfred_initial_release_json",
+      "source_snapshot_id": "20260728T231348Z"
+    },
+    {
+      "dataset_id": "DTWEXBGS",
+      "raw_path": "data/raw/alfred_initial_release/20260728T231348Z/DTWEXBGS/realtime_2009-01-01_2013-12-31.json",
+      "sha256": "e2286131fd919f96a029454c721c90fb39d700bb135a68598479cf7fef827dbf",
+      "source": "alfred_initial_release_json",
+      "source_snapshot_id": "20260728T231348Z"
+    },
+    {
+      "dataset_id": "DTWEXBGS",
+      "raw_path": "data/raw/alfred_initial_release/20260728T231348Z/DTWEXBGS/realtime_2014-01-01_2018-12-31.json",
+      "sha256": "e2286131fd919f96a029454c721c90fb39d700bb135a68598479cf7fef827dbf",
+      "source": "alfred_initial_release_json",
+      "source_snapshot_id": "20260728T231348Z"
+    },
+    {
+      "dataset_id": "DTWEXBGS",
+      "raw_path": "data/raw/alfred_initial_release/20260728T231348Z/DTWEXBGS/realtime_2019-01-01_2023-12-31.json",
+      "sha256": "e194c6e88c574c6b3ce91611820dba05dd39a9660a473b0af72f56892fdaf0bc",
+      "source": "alfred_initial_release_json",
+      "source_snapshot_id": "20260728T231348Z"
+    },
+    {
+      "dataset_id": "DTWEXBGS",
+      "raw_path": "data/raw/alfred_initial_release/20260728T231348Z/DTWEXBGS/realtime_2024-01-01_2026-07-28.json",
+      "sha256": "11ae3391062c7f1028f6bbf79c2c0b3928cfa024fd65694602ae6b1860a65e3d",
+      "source": "alfred_initial_release_json",
+      "source_snapshot_id": "20260728T231348Z"
+    },
+    {
+      "dataset_id": "DCOILWTICO",
+      "raw_path": "data/raw/alfred_initial_release/20260728T231348Z/DCOILWTICO/realtime_2004-01-01_2008-12-31.json",
+      "sha256": "e2286131fd919f96a029454c721c90fb39d700bb135a68598479cf7fef827dbf",
+      "source": "alfred_initial_release_json",
+      "source_snapshot_id": "20260728T231348Z"
+    },
+    {
+      "dataset_id": "DCOILWTICO",
+      "raw_path": "data/raw/alfred_initial_release/20260728T231348Z/DCOILWTICO/realtime_2009-01-01_2013-12-31.json",
+      "sha256": "aae6d7ad8ca14a4cc513c3f46ab8f6d520345b4f8baf3fc776ff1492fd0276a1",
+      "source": "alfred_initial_release_json",
+      "source_snapshot_id": "20260728T231348Z"
+    },
+    {
+      "dataset_id": "DCOILWTICO",
+      "raw_path": "data/raw/alfred_initial_release/20260728T231348Z/DCOILWTICO/realtime_2014-01-01_2018-12-31.json",
+      "sha256": "09abdfecbe58c7dbcfa87186dbd51b05badd52fc381040868d853e3f62d0860e",
+      "source": "alfred_initial_release_json",
+      "source_snapshot_id": "20260728T231348Z"
+    },
+    {
+      "dataset_id": "DCOILWTICO",
+      "raw_path": "data/raw/alfred_initial_release/20260728T231348Z/DCOILWTICO/realtime_2019-01-01_2023-12-31.json",
+      "sha256": "12271a256f8e3dc7825e79bb1409ee7743c1fc077acb0f3e2b474de58f9d0421",
+      "source": "alfred_initial_release_json",
+      "source_snapshot_id": "20260728T231348Z"
+    },
+    {
+      "dataset_id": "DCOILWTICO",
+      "raw_path": "data/raw/alfred_initial_release/20260728T231348Z/DCOILWTICO/realtime_2024-01-01_2026-07-28.json",
+      "sha256": "cfae565d9e95ed973f675565f2c1366bf388db61661eda9f9b33577a36681668",
+      "source": "alfred_initial_release_json",
+      "source_snapshot_id": "20260728T231348Z"
+    },
+    {
+      "dataset_id": "NFCI",
+      "raw_path": "data/raw/alfred_initial_release/20260728T231348Z/NFCI/realtime_2004-01-01_2008-12-31.json",
+      "sha256": "e2286131fd919f96a029454c721c90fb39d700bb135a68598479cf7fef827dbf",
+      "source": "alfred_initial_release_json",
+      "source_snapshot_id": "20260728T231348Z"
+    },
+    {
+      "dataset_id": "NFCI",
+      "raw_path": "data/raw/alfred_initial_release/20260728T231348Z/NFCI/realtime_2009-01-01_2013-12-31.json",
+      "sha256": "abf751ef4f65927da5a2e1e3e4261d60e60512283e3ef4bc225300875f2c95eb",
+      "source": "alfred_initial_release_json",
+      "source_snapshot_id": "20260728T231348Z"
+    },
+    {
+      "dataset_id": "NFCI",
+      "raw_path": "data/raw/alfred_initial_release/20260728T231348Z/NFCI/realtime_2014-01-01_2018-12-31.json",
+      "sha256": "2221b98036ff886847a67b61aaaf4b863c38fe375803dee336dd6b9b6b5b1903",
+      "source": "alfred_initial_release_json",
+      "source_snapshot_id": "20260728T231348Z"
+    },
+    {
+      "dataset_id": "NFCI",
+      "raw_path": "data/raw/alfred_initial_release/20260728T231348Z/NFCI/realtime_2019-01-01_2023-12-31.json",
+      "sha256": "ab3ef243382057cbcd4a668cfe2694b3b0d0acfcc2cba2f0fb368bd3f49d5370",
+      "source": "alfred_initial_release_json",
+      "source_snapshot_id": "20260728T231348Z"
+    },
+    {
+      "dataset_id": "NFCI",
+      "raw_path": "data/raw/alfred_initial_release/20260728T231348Z/NFCI/realtime_2024-01-01_2026-07-28.json",
+      "sha256": "8966321e3895a2bd7df2e62bc1a67d287247a7731ac7b855caf7c332618b8267",
+      "source": "alfred_initial_release_json",
+      "source_snapshot_id": "20260728T231348Z"
+    },
+    {
+      "dataset_id": "DFF",
+      "raw_path": "data/raw/alfred_initial_release/20260728T231348Z/DFF/realtime_2004-01-01_2008-12-31.json",
+      "sha256": "9ece190ac67ba199e65313e5eb8f3ac32f031df1b83f396930a9789acb5368f3",
+      "source": "alfred_initial_release_json",
+      "source_snapshot_id": "20260728T231348Z"
+    },
+    {
+      "dataset_id": "DFF",
+      "raw_path": "data/raw/alfred_initial_release/20260728T231348Z/DFF/realtime_2009-01-01_2013-12-31.json",
+      "sha256": "bf134eff7f826be2e7a5e3d2684c513f4da0dceeff3e8b86fe95645c6070db6d",
+      "source": "alfred_initial_release_json",
+      "source_snapshot_id": "20260728T231348Z"
+    },
+    {
+      "dataset_id": "DFF",
+      "raw_path": "data/raw/alfred_initial_release/20260728T231348Z/DFF/realtime_2014-01-01_2018-12-31.json",
+      "sha256": "cea6f75cd2e051f99192d01cc668e6e3c54cac5427f77ec5783d59243d1b4f0a",
+      "source": "alfred_initial_release_json",
+      "source_snapshot_id": "20260728T231348Z"
+    },
+    {
+      "dataset_id": "DFF",
+      "raw_path": "data/raw/alfred_initial_release/20260728T231348Z/DFF/realtime_2019-01-01_2023-12-31.json",
+      "sha256": "18822ecd0cb25ca603e985fb86ce703ad98c14ee64e142f65210be418f8d050a",
+      "source": "alfred_initial_release_json",
+      "source_snapshot_id": "20260728T231348Z"
+    },
+    {
+      "dataset_id": "DFF",
+      "raw_path": "data/raw/alfred_initial_release/20260728T231348Z/DFF/realtime_2024-01-01_2026-07-28.json",
+      "sha256": "f8fc08549b7d1dffbeb416d278ea49cd43f685a303723f89ed9bb1ca7c191344",
+      "source": "alfred_initial_release_json",
+      "source_snapshot_id": "20260728T231348Z"
+    }
+  ]
+}

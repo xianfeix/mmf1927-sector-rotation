@@ -37,13 +37,19 @@ evaluation plan.
 
 ## Day 2 status
 
-- [ ] ALFRED initial-release composite snapshot pulled and validated.
+- [x] ALFRED initial-release composite snapshot pulled and validated.
 - [x] Dated security master and permanent instrument identifiers added.
 - [x] Corporate actions reconciled without overwriting raw prices.
 - [x] Causal macro as-of joins and maximum-staleness rules implemented.
 - [x] Next-open primary target and cross-sectional outlier treatment fixed.
 - [x] Parquet, schema, quality, and derived-lineage outputs implemented.
-- [ ] Real analysis-ready panel built from the committed ALFRED snapshot.
+- [x] Real analysis-ready panel built from the committed ALFRED snapshot.
+
+The accepted build uses composite snapshot `20260728T231348Z` and producing
+commit `3c132ad`. It contains 55,834 ETF-date rows and 127 columns, with 20,324
+feature-ready rows and 20,095 training-ready rows. See
+[docs/DAY2_DATA_QUALITY.md](docs/DAY2_DATA_QUALITY.md) for the quality results
+and limitations.
 
 ## Repository map
 
@@ -104,7 +110,8 @@ Copy-Item .env.example .env
 # Add FRED_API_KEY to .env; never commit that file.
 .\.venv\Scripts\python.exe scripts\pull_alfred.py `
   --base-snapshot-id 20260727T233758Z
-.\.venv\Scripts\python.exe scripts\validate_raw.py
+.\.venv\Scripts\python.exe scripts\validate_raw.py `
+  --snapshot-id 20260728T231348Z
 ```
 
 Each pull creates a new UTC-stamped snapshot. Existing raw files are never
@@ -122,7 +129,7 @@ To rebuild from a specific ALFRED composite snapshot, pass its ID:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\build_alpha_panel.py `
-  --snapshot-id YYYYMMDDTHHMMSSZ
+  --snapshot-id 20260728T231348Z
 ```
 
 The Zstandard-compressed Parquet panel, schema, and quality report are written

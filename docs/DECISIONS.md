@@ -98,3 +98,21 @@ Zstandard-compressed Parquet.
 **Reason:** The Day 1 panel occupies about 34 MB in memory, so distributed
 compute would add operational complexity without solving a real constraint.
 Parquet preserves dtypes and supports column-selective Day 3 reads.
+
+## 2026-07-28 - Preserve ALFRED coverage gaps and floor anomalous releases
+
+**Decision:** Split ALFRED downloads into contiguous five-year real-time
+windows, preserve exact vendor no-vintage responses, and leave those periods
+missing. If a vendor release date precedes its observation date, retain both
+dates and use the later date as the conservative availability basis.
+
+**Reason:** The FRED JSON API limits a request to 2,000 vintage dates, and some
+series genuinely do not exist in ALFRED for early real-time windows. Filling
+those gaps from current FRED would reintroduce look-ahead. The later-date floor
+also prevents a malformed release date from making an observation knowable
+before the period it describes.
+
+**Observed impact:** The common macro-ready window begins in February 2019
+because DTWEXBGS is unavailable earlier. One DCOILWTICO record is conservatively
+floored from release date 2012-12-26 to observation date 2012-12-27 before
+next-session alignment.
