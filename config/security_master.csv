@@ -1,0 +1,13 @@
+instrument_id,ticker,sector,cusip,isin,listing_date,delisting_date,source_url
+US81369Y1001,XLB,Materials,81369Y100,US81369Y1001,1998-12-22,,https://www.ssga.com/us/en/individual/etfs/state-street-materials-select-sector-spdr-etf-xlb
+US81369Y8527,XLC,Communication Services,81369Y852,US81369Y8527,2018-06-19,,https://www.ssga.com/us/en/individual/etfs/state-street-communication-services-select-sector-spdr-etf-xlc
+US81369Y5069,XLE,Energy,81369Y506,US81369Y5069,1998-12-22,,https://www.ssga.com/us/en/individual/etfs/state-street-energy-select-sector-spdr-etf-xle
+US81369Y6059,XLF,Financials,81369Y605,US81369Y6059,1998-12-22,,https://www.ssga.com/us/en/individual/etfs/state-street-financial-select-sector-spdr-etf-xlf
+US81369Y7040,XLI,Industrials,81369Y704,US81369Y7040,1998-12-22,,https://www.ssga.com/us/en/individual/etfs/state-street-industrial-select-sector-spdr-etf-xli
+US81369Y8030,XLK,Technology,81369Y803,US81369Y8030,1998-12-22,,https://www.ssga.com/us/en/individual/etfs/state-street-technology-select-sector-spdr-etf-xlk
+US81369Y3080,XLP,Consumer Staples,81369Y308,US81369Y3080,1998-12-22,,https://www.ssga.com/us/en/individual/etfs/state-street-consumer-staples-select-sector-spdr-etf-xlp
+US81369Y8600,XLRE,Real Estate,81369Y860,US81369Y8600,2015-10-08,,https://www.ssga.com/us/en/individual/etfs/state-street-real-estate-select-sector-spdr-etf-xlre
+US81369Y8865,XLU,Utilities,81369Y886,US81369Y8865,1998-12-22,,https://www.ssga.com/us/en/individual/etfs/state-street-utilities-select-sector-spdr-etf-xlu
+US81369Y2090,XLV,Health Care,81369Y209,US81369Y2090,1998-12-22,,https://www.ssga.com/us/en/individual/etfs/state-street-health-care-select-sector-spdr-etf-xlv
+US81369Y4070,XLY,Consumer Discretionary,81369Y407,US81369Y4070,1998-12-22,,https://www.ssga.com/us/en/individual/etfs/state-street-consumer-discretionary-select-sector-spdr-etf-xly
+US78462F1030,SPY,Benchmark,78462F103,US78462F1030,1993-01-29,,https://www.ssga.com/us/en/individual/etfs/state-street-spdr-sp-500-etf-trust-spy

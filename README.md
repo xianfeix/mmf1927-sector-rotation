@@ -35,14 +35,28 @@ evaluation plan.
 - [x] Alpha research panel built from that snapshot.
 - [x] Private GitHub repository created; protection plan limitation documented.
 
-The last three boxes are updated after a successful source pull and GitHub
-authentication.
+## Day 2 status
+
+- [x] ALFRED initial-release composite snapshot pulled and validated.
+- [x] Dated security master and permanent instrument identifiers added.
+- [x] Corporate actions reconciled without overwriting raw prices.
+- [x] Causal macro as-of joins and maximum-staleness rules implemented.
+- [x] Next-open primary target and cross-sectional outlier treatment fixed.
+- [x] Parquet, schema, quality, and derived-lineage outputs implemented.
+- [x] Real analysis-ready panel built from the committed ALFRED snapshot.
+
+The accepted build uses composite snapshot `20260728T231348Z` and producing
+commit `3c132ad`. It contains 55,834 ETF-date rows and 127 columns, with 20,324
+feature-ready rows and 20,095 training-ready rows. See
+[docs/DAY2_DATA_QUALITY.md](docs/DAY2_DATA_QUALITY.md) for the quality results
+and limitations.
 
 ## Repository map
 
 ```text
 config/                  Research universe and source configuration
 data/raw/                Immutable vendor responses and pull manifests (committed)
+data/derived/            Committed lineage manifests for rebuilt artifacts
 data/processed/          Rebuildable analysis panels (not committed)
 docs/                    Charter, provenance, decisions, and team workflow
 notebooks/               Exploration only; production logic belongs in src/
@@ -80,24 +94,48 @@ If `requirements.lock` is not present during the initial scaffold, install
 `requirements-dev.txt`; the lock is generated from the verified Day 1
 environment before the first project commit.
 
-## Run the Day 1 pipeline
+## Run the source pipelines
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\pull_data.py
 .\.venv\Scripts\python.exe scripts\validate_raw.py
-.\.venv\Scripts\python.exe scripts\build_alpha_panel.py
-.\.venv\Scripts\python.exe -m pytest
+```
+
+The first command creates the preserved Day 1 latest-vintage snapshot. Day 2
+uses a personal FRED API key to add ALFRED initial-release observations without
+repulling Yahoo prices:
+
+```powershell
+Copy-Item .env.example .env
+# Add FRED_API_KEY to .env; never commit that file.
+.\.venv\Scripts\python.exe scripts\pull_alfred.py `
+  --base-snapshot-id 20260727T233758Z
+.\.venv\Scripts\python.exe scripts\validate_raw.py `
+  --snapshot-id 20260728T231348Z
 ```
 
 Each pull creates a new UTC-stamped snapshot. Existing raw files are never
-overwritten. To rebuild from a specific pull, pass its ID:
+overwritten.
+
+## Build the Day 2 panel
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\build_alpha_panel.py --snapshot-id 20260727T220000Z
+.\.venv\Scripts\python.exe scripts\build_alpha_panel.py
+.\.venv\Scripts\python.exe -m ruff check .
+.\.venv\Scripts\python.exe -m pytest
 ```
 
-Generated panels are written to `data/processed/`. They can always be rebuilt
-from a committed raw snapshot and are therefore ignored by Git.
+To rebuild from a specific ALFRED composite snapshot, pass its ID:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\build_alpha_panel.py `
+  --snapshot-id 20260728T231348Z
+```
+
+The Zstandard-compressed Parquet panel, schema, and quality report are written
+to `data/processed/` and ignored by Git. A lightweight derived manifest is
+committed under `data/derived/manifests/`; it records the producing Git commit,
+input hashes, parameters, environment, and output hash.
 
 ## Collaboration rules
 
@@ -112,6 +150,7 @@ Start with [CONTRIBUTING.md](CONTRIBUTING.md) and
 ## Data-use note
 
 Yahoo Finance data is accessed for educational research through a public,
-unofficial chart endpoint and is subject to Yahoo's terms. FRED data is public,
-but this no-key prototype downloads the latest revised vintage. Do not use this
-repository or its outputs as investment advice.
+unofficial chart endpoint and is subject to Yahoo's terms. The Day 1 FRED files
+are latest-vintage prototypes; the Day 2 analysis panel uses ALFRED
+initial-release observations. Do not use this repository or its outputs as
+investment advice.

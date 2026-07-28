@@ -9,10 +9,12 @@ from sector_rotation.validation import find_manifest, validate_snapshot
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build the alpha-research panel.")
+    parser = argparse.ArgumentParser(
+        description="Build the point-in-time Day 2 analysis panel."
+    )
     parser.add_argument("--config", default="config/project.toml")
     parser.add_argument("--snapshot-id", help="Defaults to the latest complete snapshot.")
-    parser.add_argument("--output", help="Optional output .csv.gz path.")
+    parser.add_argument("--output", help="Optional output .parquet path.")
     args = parser.parse_args()
     config = load_config(args.config)
     manifest_path = find_manifest(config, args.snapshot_id)
