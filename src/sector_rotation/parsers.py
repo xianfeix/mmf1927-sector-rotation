@@ -6,7 +6,7 @@ from pathlib import Path
 import pandas as pd
 
 
-def parse_yahoo_prices(path: str | Path, ticker: str, snapshot_id: str) -> pd.DataFrame:
+def _load_yahoo_result(path: str | Path, ticker: str) -> dict:
     raw_path = Path(path)
     payload = json.loads(raw_path.read_text(encoding="utf-8"))
     chart = payload.get("chart", {})
@@ -15,8 +15,11 @@ def parse_yahoo_prices(path: str | Path, ticker: str, snapshot_id: str) -> pd.Da
     results = chart.get("result") or []
     if len(results) != 1:
         raise ValueError(f"{ticker}: expected one Yahoo chart result, got {len(results)}")
+    return results[0]
 
-    result = results[0]
+
+def parse_yahoo_prices(path: str | Path, ticker: str, snapshot_id: str) -> pd.DataFrame:
+    result = _load_yahoo_result(path, ticker)
     timestamps = result.get("timestamp") or []
     quote_blocks = result.get("indicators", {}).get("quote") or []
     adjusted_blocks = result.get("indicators", {}).get("adjclose") or []
@@ -51,6 +54,63 @@ def parse_yahoo_prices(path: str | Path, ticker: str, snapshot_id: str) -> pd.Da
     return frame
 
 
+def parse_yahoo_actions(path: str | Path, ticker: str, snapshot_id: str) -> pd.DataFrame:
+    result = _load_yahoo_result(path, ticker)
+    exchange_timezone = result.get("meta", {}).get(
+        "exchangeTimezoneName", "America/New_York"
+    )
+    actions: list[dict] = []
+    event_groups = result.get("events") or {}
+    for event in (event_groups.get("dividends") or {}).values():
+        timestamp = pd.to_datetime(event["date"], unit="s", utc=True)
+        actions.append(
+            {
+                "ticker": ticker,
+                "date": timestamp.tz_convert(exchange_timezone).date(),
+                "vendor_timestamp_utc": timestamp,
+                "action_type": "dividend",
+                "cash_dividend": pd.to_numeric(event.get("amount"), errors="coerce"),
+                "split_numerator": pd.NA,
+                "split_denominator": pd.NA,
+                "split_ratio": pd.NA,
+                "source_snapshot_id": snapshot_id,
+            }
+        )
+    for event in (event_groups.get("splits") or {}).values():
+        timestamp = pd.to_datetime(event["date"], unit="s", utc=True)
+        numerator = pd.to_numeric(event.get("numerator"), errors="coerce")
+        denominator = pd.to_numeric(event.get("denominator"), errors="coerce")
+        actions.append(
+            {
+                "ticker": ticker,
+                "date": timestamp.tz_convert(exchange_timezone).date(),
+                "vendor_timestamp_utc": timestamp,
+                "action_type": "split",
+                "cash_dividend": pd.NA,
+                "split_numerator": numerator,
+                "split_denominator": denominator,
+                "split_ratio": (
+                    numerator / denominator
+                    if pd.notna(numerator) and pd.notna(denominator) and denominator != 0
+                    else pd.NA
+                ),
+                "source_snapshot_id": snapshot_id,
+            }
+        )
+    columns = [
+        "ticker",
+        "date",
+        "vendor_timestamp_utc",
+        "action_type",
+        "cash_dividend",
+        "split_numerator",
+        "split_denominator",
+        "split_ratio",
+        "source_snapshot_id",
+    ]
+    return pd.DataFrame(actions, columns=columns)
+
+
 def parse_fred_series(path: str | Path, series_id: str, snapshot_id: str) -> pd.DataFrame:
     frame = pd.read_csv(path, na_values=["."])
     date_candidates = [name for name in ("observation_date", "DATE", "date") if name in frame]
@@ -76,4 +136,42 @@ def parse_fred_series(path: str | Path, series_id: str, snapshot_id: str) -> pd.
     )
     if parsed["observation_date"].isna().any():
         raise ValueError(f"{series_id}: invalid observation dates")
+    return parsed
+
+
+def parse_alfred_initial_release(
+    path: str | Path, series_id: str, snapshot_id: str
+) -> pd.DataFrame:
+    payload = json.loads(Path(path).read_text(encoding="utf-8"))
+    if payload.get("error_code") or payload.get("error_message"):
+        message = payload.get("error_message", "unknown ALFRED error")
+        raise ValueError(f"{series_id}: ALFRED API error: {message}")
+    observations = payload.get("observations")
+    if not isinstance(observations, list):
+        raise ValueError(f"{series_id}: ALFRED response has no observations list")
+
+    parsed = pd.DataFrame(
+        {
+            "observation_date": pd.to_datetime(
+                [item.get("date") for item in observations], errors="coerce"
+            ),
+            "release_date": pd.to_datetime(
+                [item.get("realtime_start") for item in observations], errors="coerce"
+            ),
+            "vintage_end_date": pd.to_datetime(
+                [item.get("realtime_end") for item in observations], errors="coerce"
+            ),
+            "series_id": series_id,
+            "value": pd.to_numeric(
+                [item.get("value") for item in observations], errors="coerce"
+            ),
+            "source_snapshot_id": snapshot_id,
+        }
+    )
+    if parsed.empty:
+        raise ValueError(f"{series_id}: ALFRED response contains no observations")
+    if parsed[["observation_date", "release_date"]].isna().any().any():
+        raise ValueError(f"{series_id}: invalid ALFRED observation or release dates")
+    if (parsed["release_date"] < parsed["observation_date"]).any():
+        raise ValueError(f"{series_id}: release date precedes observation date")
     return parsed

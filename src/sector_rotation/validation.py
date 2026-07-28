@@ -6,7 +6,11 @@ from pathlib import Path
 from typing import Any
 
 from sector_rotation.config import ProjectConfig
-from sector_rotation.parsers import parse_fred_series, parse_yahoo_prices
+from sector_rotation.parsers import (
+    parse_alfred_initial_release,
+    parse_fred_series,
+    parse_yahoo_prices,
+)
 
 
 def find_manifest(
@@ -33,7 +37,7 @@ def find_manifest(
 def load_manifest(path: str | Path) -> dict[str, Any]:
     manifest_path = Path(path)
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    if manifest.get("schema_version") != 1:
+    if manifest.get("schema_version") not in {1, 2}:
         raise ValueError(f"Unsupported manifest schema: {manifest.get('schema_version')}")
     return manifest
 
@@ -46,9 +50,14 @@ def validate_snapshot(config: ProjectConfig, manifest_path: str | Path) -> dict[
 
     entries = manifest.get("entries", [])
     observed_keys = {(item["source"], item["dataset_id"]) for item in entries}
+    macro_source = (
+        "alfred_initial_release_json"
+        if manifest.get("schema_version") == 2
+        else "fred_graph_csv"
+    )
     expected_keys = {
         *(("yahoo_finance_chart", ticker) for ticker in config.price_tickers),
-        *(("fred_graph_csv", series_id) for series_id in config.fred_series),
+        *((macro_source, series_id) for series_id in config.fred_series),
     }
     missing = sorted(expected_keys - observed_keys)
     extra = sorted(observed_keys - expected_keys)
@@ -117,6 +126,44 @@ def validate_snapshot(config: ProjectConfig, manifest_path: str | Path) -> dict[
                         "non_null_values": int(valid.sum()),
                         "first_date": str(frame.loc[valid, "observation_date"].min().date()),
                         "last_date": str(frame.loc[valid, "observation_date"].max().date()),
+                        "bytes": len(body),
+                    }
+                )
+            elif source == "alfred_initial_release_json":
+                source_snapshot_id = entry.get("source_snapshot_id", snapshot_id)
+                frame = parse_alfred_initial_release(
+                    raw_path, dataset_id, source_snapshot_id
+                )
+                valid = frame["value"].notna()
+                if valid.sum() < 20:
+                    errors.append(f"{dataset_id}: fewer than 20 valid observations")
+                duplicate_count = int(
+                    frame.duplicated(
+                        ["series_id", "observation_date", "release_date"]
+                    ).sum()
+                )
+                if duplicate_count:
+                    errors.append(
+                        f"{dataset_id}: {duplicate_count} duplicate initial releases"
+                    )
+                entry_summaries.append(
+                    {
+                        "source": source,
+                        "dataset_id": dataset_id,
+                        "rows": len(frame),
+                        "non_null_values": int(valid.sum()),
+                        "first_date": str(
+                            frame.loc[valid, "observation_date"].min().date()
+                        ),
+                        "last_date": str(
+                            frame.loc[valid, "observation_date"].max().date()
+                        ),
+                        "first_release_date": str(
+                            frame.loc[valid, "release_date"].min().date()
+                        ),
+                        "last_release_date": str(
+                            frame.loc[valid, "release_date"].max().date()
+                        ),
                         "bytes": len(body),
                     }
                 )
