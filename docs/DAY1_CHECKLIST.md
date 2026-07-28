@@ -12,7 +12,7 @@
 - [x] Real ETF and macro responses pulled.
 - [x] Raw responses validated.
 - [x] Raw-data commit created with descriptive message.
-- [ ] Remote repository URL shared with the team.
+- [x] Private remote created; teammates can be invited when selected.
 
 ## Pull verification
 

@@ -8,9 +8,24 @@ Start private while the project contains course work and raw educational-use
 data. Add teammates and the instructor explicitly. Revisit visibility only
 after checking course and data-use expectations.
 
+Current remote: <https://github.com/xianfeix/mmf1927-sector-rotation>
+
+## Current plan limitation
+
+GitHub returned HTTP 403 when branch protection was requested for this private
+repository: the account's current plan requires GitHub Pro or a public
+repository for that feature. The repository remains private; it was not made
+public merely to bypass the restriction.
+
+Until the plan or visibility changes, treat the pull-request and no-force-push
+rules below as team policy. The `test` GitHub Actions workflow still runs on
+every push to `main` and on every pull request. Reapply the protection settings
+after upgrading the plan, or after an explicit decision that public visibility
+is compatible with course and data-use requirements.
+
 ## Required settings
 
-After the remote exists:
+When branch protection becomes available:
 
 1. Set the default branch to `main`.
 2. Add every teammate as a collaborator under their own GitHub account.

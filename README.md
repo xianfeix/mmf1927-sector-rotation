@@ -3,6 +3,8 @@
 Reproducible research pipeline for a macro-regime-aware extension of **Option 2:
 Sector ETF Rotation** in MMF1927H, Workshop in Mathematical Finance.
 
+Private course repository: <https://github.com/xianfeix/mmf1927-sector-rotation>
+
 ## Research question
 
 Can market-observable macro and financial-condition signals improve 21-trading-day
@@ -31,7 +33,7 @@ evaluation plan.
 - [x] Reproducible Python environment and tests.
 - [x] Initial raw snapshot pulled and validated.
 - [x] Alpha research panel built from that snapshot.
-- [ ] Remote GitHub repository created and branch protection enabled.
+- [x] Private GitHub repository created; protection plan limitation documented.
 
 The last three boxes are updated after a successful source pull and GitHub
 authentication.
