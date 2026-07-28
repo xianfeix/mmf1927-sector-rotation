@@ -59,3 +59,42 @@ GitHub repository should not redistribute questionable raw data.
 
 **Tradeoff:** NFCI is weekly and broader than a pure credit spread. That
 difference must be reflected in feature interpretation.
+
+## 2026-07-28 - Use ALFRED initial releases for the analysis panel
+
+**Decision:** Replace the Day 1 latest-vintage macro prototype with ALFRED
+`output_type=4` initial-release observations. Make each value available on the
+first SPY session strictly after its release date.
+
+**Reason:** This removes revision and unknown intraday-release look-ahead while
+remaining feasible for a one-week project.
+
+**Tradeoff:** The conservative panel does not incorporate later revisions once
+they become public. A full vintage replay is deferred.
+
+## 2026-07-28 - Fix next-open execution as the primary target
+
+**Decision:** Predict sector return from adjusted open on \(t+1\) through
+adjusted close on \(t+21\), relative to SPY. Keep the existing close-to-close
+label only for robustness.
+
+**Reason:** Features are observed at the close of \(t\), so a next-session
+entry is implementable and prevents an unrealistic same-close fill.
+
+## 2026-07-28 - Preserve magnitudes and rank the small cross-section
+
+**Decision:** Keep every raw characteristic, add per-date p1/p99 winsorized
+copies, and use percentile ranks as the primary standardized inputs.
+
+**Reason:** The universe has only 9-11 members. Ranks match the planned IC and
+portfolio sorts, while retained raw values and review flags prevent genuine
+economic tails from being silently erased.
+
+## 2026-07-28 - Use pandas and Parquet on one machine
+
+**Decision:** Keep the eager pandas pipeline and store the cleaned panel as
+Zstandard-compressed Parquet.
+
+**Reason:** The Day 1 panel occupies about 34 MB in memory, so distributed
+compute would add operational complexity without solving a real constraint.
+Parquet preserves dtypes and supports column-selective Day 3 reads.

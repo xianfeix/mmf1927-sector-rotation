@@ -6,6 +6,7 @@
 | --- | --- | --- | --- | --- |
 | Yahoo Finance chart endpoint | Daily OHLC, adjusted close, volume, splits, dividends | Public unofficial endpoint; educational/personal-use constraints | Adjusted history can change after corporate actions; no vendor guarantee | Exact JSON response per ticker |
 | FRED graph CSV | Treasury yields, breakeven inflation, dollar, oil, NFCI, fed funds | Public no-key CSV | Latest revised vintage; release timing and revisions are not reconstructed | Exact CSV response per series |
+| ALFRED initial-release API | First-published values plus observation and real-time dates | Public API with a personal key | Conservative first-release-only history does not incorporate later revisions once known | Exact JSON response per series |
 
 Universe names are checked against State Street's official Select Sector ETF
 list. SPY is added only as a benchmark.
@@ -28,6 +29,7 @@ list. SPY is added only as a benchmark.
 data/raw/
   yahoo_finance/<snapshot_id>/<ticker>.json
   fred/<snapshot_id>/<series_id>.csv
+  alfred_initial_release/<snapshot_id>/<series_id>.json
   manifests/<snapshot_id>.json
 ```
 
@@ -45,18 +47,23 @@ manifest records:
 The pull script refuses to reuse an existing snapshot ID. A retry creates a new
 snapshot, so the raw layer is append-only.
 
+Schema-v2 manifests are composite snapshots. They reference the immutable Yahoo
+responses from the Day 1 parent snapshot and new ALFRED files, so a Day 2 macro
+upgrade never silently changes the price history under study.
+
 ## Timestamp convention
 
 Raw timestamps remain exactly as supplied. The processed price table includes
 the vendor epoch converted to UTC and a New York trading date. The model's
-information set is defined at the US equity close. FRED series are shifted by a
-configured publication-delay assumption: one trading day for daily rates,
-breakeven inflation, the dollar, and fed funds; three for the Friday NFCI value
-released the following Wednesday; and five for delayed WTI spot observations.
-These are conservative prototype rules, not substitutes for release timestamps.
+information set is defined at the US equity close.
 
-No weekend/holiday rows are invented. Macro values are carried forward only
-onto an observed SPY trading calendar, then lagged.
+The Day 1 FRED CSV prototype retains its documented lag assumptions. The Day 2
+panel instead uses ALFRED's initial-release `realtime_start` date and makes a
+value usable on the first observed SPY session strictly after that date. It
+therefore never assumes an unknown same-day release time. A daily series may be
+carried for at most five trading sessions; weekly NFCI may be carried for ten.
+Older values are flagged stale and set missing. No backward interpolation,
+weekend rows, or future observations are introduced.
 
 ## Licensing and redistribution
 
@@ -70,8 +77,11 @@ credentials or paid/licensed raw data may be committed.
 If the group later adds Bloomberg, WRDS, or other licensed data, only code and
 permitted aggregates belong in Git unless redistribution is explicitly allowed.
 
-## Day 2 point-in-time upgrade
+## Day 2 point-in-time policy
 
-The highest-value upgrade is an ALFRED/FRED vintage pull using a team member's
-own `FRED_API_KEY`, plus a release-aware as-of join. The no-key latest-vintage
-snapshot remains preserved as the Day 1 record and is never overwritten.
+The ALFRED pull uses each team member's own `FRED_API_KEY`; the key is loaded
+from an ignored `.env` or the process environment and is removed from stored
+URLs and errors. Initial-release-only values are conservative and
+point-in-time-safe, but they do not incorporate a later revision after that
+revision becomes public. Full vintage replay remains a possible extension, not
+a claim made by the current panel.
