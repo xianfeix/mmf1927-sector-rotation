@@ -50,6 +50,7 @@ def _request_with_urllib(
     safe_url: str | None = None,
     timeout: float = 30.0,
     attempts: int = 3,
+    allow_alfred_absence: bool = False,
 ) -> Response:
     request = urllib.request.Request(
         url,
@@ -68,6 +69,27 @@ def _request_with_urllib(
                     etag=response.headers.get("ETag"),
                     last_modified=response.headers.get("Last-Modified"),
                 )
+        except urllib.error.HTTPError as exc:
+            body = exc.read()
+            if allow_alfred_absence:
+                try:
+                    payload = json.loads(body)
+                except (json.JSONDecodeError, UnicodeDecodeError):
+                    payload = {}
+                message = str(payload.get("error_message", ""))
+                if (
+                    exc.code == 400
+                    and "does not exist in ALFRED" in message
+                ):
+                    return Response(
+                        body=body,
+                        content_type=exc.headers.get("Content-Type"),
+                        etag=exc.headers.get("ETag"),
+                        last_modified=exc.headers.get("Last-Modified"),
+                    )
+            last_error = exc
+            if attempt + 1 < attempts:
+                time.sleep(2**attempt)
         except (TimeoutError, urllib.error.URLError) as exc:
             last_error = exc
             if attempt + 1 < attempts:
@@ -190,6 +212,9 @@ def _alfred_initial_release_urls(
     start: date,
     end: date,
     api_key: str,
+    *,
+    realtime_start: date | None = None,
+    realtime_end: date | None = None,
 ) -> tuple[str, str]:
     public_params = {
         "series_id": series_id,
@@ -197,6 +222,8 @@ def _alfred_initial_release_urls(
         "output_type": 4,
         "observation_start": start.isoformat(),
         "observation_end": end.isoformat(),
+        "realtime_start": (realtime_start or start).isoformat(),
+        "realtime_end": (realtime_end or end).isoformat(),
         "limit": 100000,
     }
     safe_url = (
@@ -209,6 +236,26 @@ def _alfred_initial_release_urls(
         f"{urllib.parse.urlencode(request_params)}"
     )
     return request_url, safe_url
+
+
+def _realtime_chunks(
+    start: date,
+    end: date,
+    *,
+    years: int = 5,
+) -> tuple[tuple[date, date], ...]:
+    if end < start:
+        raise ValueError("observation end date must be on or after start date")
+    if years < 1:
+        raise ValueError("chunk years must be at least one")
+
+    chunks: list[tuple[date, date]] = []
+    chunk_start = start
+    while chunk_start <= end:
+        chunk_end = min(date(chunk_start.year + years - 1, 12, 31), end)
+        chunks.append((chunk_start, chunk_end))
+        chunk_start = chunk_end + timedelta(days=1)
+    return tuple(chunks)
 
 
 def _validate_snapshot_id(snapshot_id: str) -> None:
@@ -392,17 +439,37 @@ def pull_alfred_snapshot(
 
     entries = list(base_yahoo_entries)
     errors: list[dict[str, str]] = []
+    chunks = _realtime_chunks(config.start_date, config.end_date)
     for series_id in config.fred_series:
-        request_url, safe_url = _alfred_initial_release_urls(
-            series_id, config.start_date, config.end_date, api_key
-        )
-        try:
-            response = _request_with_urllib(request_url, safe_url=safe_url)
-            raw_path = source_dir / f"{series_id}.json"
-            _write_new(raw_path, response.body)
-            parse_alfred_initial_release(raw_path, series_id, snapshot_id)
-            entries.append(
-                _entry(
+        valid_observations = 0
+        for chunk_index, (chunk_start, chunk_end) in enumerate(chunks, start=1):
+            request_url, safe_url = _alfred_initial_release_urls(
+                series_id,
+                config.start_date,
+                config.end_date,
+                api_key,
+                realtime_start=chunk_start,
+                realtime_end=chunk_end,
+            )
+            try:
+                response = _request_with_urllib(
+                    request_url,
+                    safe_url=safe_url,
+                    timeout=60.0,
+                    attempts=2,
+                    allow_alfred_absence=True,
+                )
+                raw_path = (
+                    source_dir
+                    / series_id
+                    / f"realtime_{chunk_start.isoformat()}_{chunk_end.isoformat()}.json"
+                )
+                _write_new(raw_path, response.body)
+                parsed = parse_alfred_initial_release(
+                    raw_path, series_id, snapshot_id
+                )
+                valid_observations += int(parsed["value"].notna().sum())
+                entry = _entry(
                     source="alfred_initial_release_json",
                     dataset_id=series_id,
                     url=safe_url,
@@ -421,13 +488,36 @@ def pull_alfred_snapshot(
                     ),
                     source_snapshot_id=snapshot_id,
                 )
-            )
-        except Exception as exc:  # noqa: BLE001 - preserve failure without secret URL
+                entry.update(
+                    {
+                        "chunk_index": chunk_index,
+                        "chunk_count": len(chunks),
+                        "requested_realtime_start": chunk_start.isoformat(),
+                        "requested_realtime_end": chunk_end.isoformat(),
+                        "no_alfred_vintage_in_chunk": parsed.empty,
+                    }
+                )
+                entries.append(entry)
+            except Exception as exc:  # noqa: BLE001 - preserve sanitized failure
+                errors.append(
+                    {
+                        "source": "alfred_initial_release_json",
+                        "dataset_id": series_id,
+                        "realtime_range": (
+                            f"{chunk_start.isoformat()}..{chunk_end.isoformat()}"
+                        ),
+                        "error": f"{type(exc).__name__}: {exc}",
+                    }
+                )
+        if valid_observations < 20:
             errors.append(
                 {
                     "source": "alfred_initial_release_json",
                     "dataset_id": series_id,
-                    "error": f"{type(exc).__name__}: {exc}",
+                    "error": (
+                        "ValueError: fewer than 20 initial-release observations "
+                        f"across all chunks ({valid_observations})"
+                    ),
                 }
             )
 
@@ -445,6 +535,7 @@ def pull_alfred_snapshot(
             "universe": config.universe,
             "fred_series": config.fred_series,
             "macro_vintage_policy": "initial_release_only",
+            "alfred_realtime_chunk_years": 5,
         },
         "entries": entries,
         "errors": errors,

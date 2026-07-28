@@ -6,6 +6,7 @@ import pytest
 from sector_rotation.config import ProjectConfig
 from sector_rotation.sources import (
     _alfred_initial_release_urls,
+    _realtime_chunks,
     pull_alfred_snapshot,
 )
 
@@ -34,6 +35,38 @@ def test_alfred_url_keeps_api_key_out_of_safe_url() -> None:
     assert secret not in safe_url
     assert "api_key" not in safe_url
     assert "output_type=4" in safe_url
+    assert "realtime_start=2024-01-01" in safe_url
+    assert "realtime_end=2024-12-31" in safe_url
+
+
+def test_alfred_url_can_chunk_realtime_separately_from_observations() -> None:
+    _, safe_url = _alfred_initial_release_urls(
+        "DGS10",
+        date(2004, 1, 1),
+        date(2026, 7, 28),
+        "a" * 32,
+        realtime_start=date(2019, 1, 1),
+        realtime_end=date(2023, 12, 31),
+    )
+
+    assert "observation_start=2004-01-01" in safe_url
+    assert "observation_end=2026-07-28" in safe_url
+    assert "realtime_start=2019-01-01" in safe_url
+    assert "realtime_end=2023-12-31" in safe_url
+
+
+def test_realtime_chunks_are_contiguous_and_bounded() -> None:
+    chunks = _realtime_chunks(
+        date(2004, 1, 1),
+        date(2014, 3, 15),
+        years=5,
+    )
+
+    assert chunks == (
+        (date(2004, 1, 1), date(2008, 12, 31)),
+        (date(2009, 1, 1), date(2013, 12, 31)),
+        (date(2014, 1, 1), date(2014, 3, 15)),
+    )
 
 
 def test_missing_fred_key_fails_before_creating_raw_directories(

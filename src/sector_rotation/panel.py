@@ -334,19 +334,31 @@ def _align_macro(
             raise ValueError(f"Missing maximum staleness for {series_id}")
         events = series_frame.loc[
             series_frame["value"].notna(),
-            ["observation_date", "release_date", "value"],
+            [
+                "observation_date",
+                "release_date",
+                "release_before_observation",
+                "value",
+            ],
         ].copy()
         events["observation_date"] = pd.to_datetime(events["observation_date"])
         events["release_date"] = pd.to_datetime(events["release_date"])
+        events["availability_basis_date"] = events[
+            ["observation_date", "release_date"]
+        ].max(axis=1)
         release_positions = calendar.searchsorted(
-            events["release_date"].to_numpy(), side="right"
+            events["availability_basis_date"].to_numpy(), side="right"
         )
         in_sample = release_positions < len(calendar)
         events = events.loc[in_sample].copy()
         events["available_date"] = calendar[release_positions[in_sample]]
         events = (
             events.sort_values(
-                ["available_date", "release_date", "observation_date"]
+                [
+                    "available_date",
+                    "availability_basis_date",
+                    "observation_date",
+                ]
             )
             .drop_duplicates("available_date", keep="last")
             .reset_index(drop=True)
@@ -370,7 +382,13 @@ def _align_macro(
         aligned[f"macro_level_{series_id}_asof"] = merged["value"].mask(stale)
         aligned[f"{prefix}_observation_date"] = merged["observation_date"]
         aligned[f"{prefix}_release_date"] = merged["release_date"]
+        aligned[f"{prefix}_availability_basis_date"] = merged[
+            "availability_basis_date"
+        ]
         aligned[f"{prefix}_available_date"] = merged["available_date"]
+        aligned[f"{prefix}_release_before_observation"] = merged[
+            "release_before_observation"
+        ].fillna(False).astype(bool)
         aligned[f"{prefix}_age_trading_days"] = pd.array(age, dtype="Int16")
         aligned[f"{prefix}_carried_forward"] = carried.astype(bool)
         aligned[f"{prefix}_stale"] = stale.astype(bool)

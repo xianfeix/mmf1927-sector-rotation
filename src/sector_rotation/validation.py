@@ -2,8 +2,12 @@ from __future__ import annotations
 
 import hashlib
 import json
+from collections import defaultdict
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
+
+import pandas as pd
 
 from sector_rotation.config import ProjectConfig
 from sector_rotation.parsers import (
@@ -47,6 +51,8 @@ def validate_snapshot(config: ProjectConfig, manifest_path: str | Path) -> dict[
     snapshot_id = manifest["snapshot_id"]
     errors: list[str] = []
     entry_summaries: list[dict[str, Any]] = []
+    alfred_frames: list[pd.DataFrame] = []
+    alfred_ranges: dict[str, list[tuple[date, date]]] = defaultdict(list)
 
     entries = manifest.get("entries", [])
     observed_keys = {(item["source"], item["dataset_id"]) for item in entries}
@@ -65,8 +71,14 @@ def validate_snapshot(config: ProjectConfig, manifest_path: str | Path) -> dict[
         errors.append(f"Missing expected datasets: {missing}")
     if extra:
         errors.append(f"Unexpected datasets: {extra}")
-    if len(observed_keys) != len(entries):
-        errors.append("Manifest contains duplicate source/dataset entries")
+    non_chunked_entries = [
+        item for item in entries if item["source"] != "alfred_initial_release_json"
+    ]
+    non_chunked_keys = {
+        (item["source"], item["dataset_id"]) for item in non_chunked_entries
+    }
+    if len(non_chunked_keys) != len(non_chunked_entries):
+        errors.append("Manifest contains duplicate non-chunked source/dataset entries")
 
     root = config.root.resolve()
     for entry in entries:
@@ -135,8 +147,6 @@ def validate_snapshot(config: ProjectConfig, manifest_path: str | Path) -> dict[
                     raw_path, dataset_id, source_snapshot_id
                 )
                 valid = frame["value"].notna()
-                if valid.sum() < 20:
-                    errors.append(f"{dataset_id}: fewer than 20 valid observations")
                 duplicate_count = int(
                     frame.duplicated(
                         ["series_id", "observation_date", "release_date"]
@@ -146,6 +156,23 @@ def validate_snapshot(config: ProjectConfig, manifest_path: str | Path) -> dict[
                     errors.append(
                         f"{dataset_id}: {duplicate_count} duplicate initial releases"
                     )
+                alfred_frames.append(frame)
+                if (
+                    entry["requested_observation_start"]
+                    != config.start_date.isoformat()
+                    or entry["requested_observation_end"]
+                    != config.end_date.isoformat()
+                ):
+                    errors.append(
+                        f"{dataset_id}: ALFRED observation window differs from project window"
+                    )
+                requested_start = date.fromisoformat(
+                    entry["requested_realtime_start"]
+                )
+                requested_end = date.fromisoformat(
+                    entry["requested_realtime_end"]
+                )
+                alfred_ranges[dataset_id].append((requested_start, requested_end))
                 entry_summaries.append(
                     {
                         "source": source,
@@ -164,6 +191,8 @@ def validate_snapshot(config: ProjectConfig, manifest_path: str | Path) -> dict[
                         "last_release_date": str(
                             frame.loc[valid, "release_date"].max().date()
                         ),
+                        "requested_realtime_start": requested_start.isoformat(),
+                        "requested_realtime_end": requested_end.isoformat(),
                         "bytes": len(body),
                     }
                 )
@@ -171,6 +200,38 @@ def validate_snapshot(config: ProjectConfig, manifest_path: str | Path) -> dict[
                 errors.append(f"Unsupported source in manifest: {source}")
         except (KeyError, TypeError, ValueError) as exc:
             errors.append(f"{source}:{dataset_id}: {type(exc).__name__}: {exc}")
+
+    if manifest.get("schema_version") == 2:
+        for series_id in config.fred_series:
+            ranges = sorted(alfred_ranges.get(series_id, []))
+            if not ranges:
+                continue
+            if ranges[0][0] != config.start_date or ranges[-1][1] != config.end_date:
+                errors.append(f"{series_id}: chunk coverage does not span project window")
+            for previous, current in zip(ranges, ranges[1:], strict=False):
+                if current[0] != previous[1] + timedelta(days=1):
+                    errors.append(
+                        f"{series_id}: ALFRED chunks contain a gap or overlap"
+                    )
+                    break
+
+        if alfred_frames:
+            alfred = pd.concat(alfred_frames, ignore_index=True)
+            duplicate_count = int(
+                alfred.duplicated(
+                    ["series_id", "observation_date", "release_date"]
+                ).sum()
+            )
+            if duplicate_count:
+                errors.append(
+                    f"ALFRED chunks contain {duplicate_count} duplicate initial releases"
+                )
+            valid_counts = alfred.groupby("series_id")["value"].count()
+            for series_id in config.fred_series:
+                if int(valid_counts.get(series_id, 0)) < 20:
+                    errors.append(
+                        f"{series_id}: fewer than 20 valid observations across all chunks"
+                    )
 
     return {
         "snapshot_id": snapshot_id,

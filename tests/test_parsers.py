@@ -90,8 +90,36 @@ def test_parse_alfred_preserves_initial_release_dates(tmp_path) -> None:
         "2024-01-03",
         "2024-01-04",
     ]
+    assert not frame["release_before_observation"].any()
     assert frame["value"].iloc[0] == 3.95
     assert pd.isna(frame["value"].iloc[1])
+
+
+def test_parse_alfred_accepts_empty_realtime_chunk(tmp_path) -> None:
+    path = tmp_path / "DGS10.json"
+    path.write_text(json.dumps({"observations": []}), encoding="utf-8")
+
+    frame = parse_alfred_initial_release(path, "DGS10", "test")
+
+    assert frame.empty
+    assert "release_before_observation" in frame
+
+
+def test_parse_alfred_treats_pre_series_vendor_error_as_empty_chunk(
+    tmp_path,
+) -> None:
+    payload = {
+        "error_code": 400,
+        "error_message": (
+            "Bad Request. The series does not exist in ALFRED but may exist in FRED."
+        ),
+    }
+    path = tmp_path / "DGS10.json"
+    path.write_text(json.dumps(payload), encoding="utf-8")
+
+    frame = parse_alfred_initial_release(path, "DGS10", "test")
+
+    assert frame.empty
 
 
 def test_parse_yahoo_actions_preserves_dividends_and_splits(tmp_path) -> None:

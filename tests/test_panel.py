@@ -72,6 +72,7 @@ def test_macro_alignment_waits_until_next_session_and_expires_stale_values() -> 
         {
             "observation_date": pd.to_datetime(["2024-01-02"]),
             "release_date": pd.to_datetime(["2024-01-03"]),
+            "release_before_observation": [False],
             "series_id": ["DGS10"],
             "value": [4.0],
             "source_snapshot_id": ["test"],

@@ -145,8 +145,15 @@ def parse_alfred_initial_release(
     payload = json.loads(Path(path).read_text(encoding="utf-8"))
     if payload.get("error_code") or payload.get("error_message"):
         message = payload.get("error_message", "unknown ALFRED error")
-        raise ValueError(f"{series_id}: ALFRED API error: {message}")
-    observations = payload.get("observations")
+        if (
+            payload.get("error_code") == 400
+            and "does not exist in ALFRED" in message
+        ):
+            observations = []
+        else:
+            raise ValueError(f"{series_id}: ALFRED API error: {message}")
+    else:
+        observations = payload.get("observations")
     if not isinstance(observations, list):
         raise ValueError(f"{series_id}: ALFRED response has no observations list")
 
@@ -168,10 +175,9 @@ def parse_alfred_initial_release(
             "source_snapshot_id": snapshot_id,
         }
     )
-    if parsed.empty:
-        raise ValueError(f"{series_id}: ALFRED response contains no observations")
     if parsed[["observation_date", "release_date"]].isna().any().any():
         raise ValueError(f"{series_id}: invalid ALFRED observation or release dates")
-    if (parsed["release_date"] < parsed["observation_date"]).any():
-        raise ValueError(f"{series_id}: release date precedes observation date")
+    parsed["release_before_observation"] = (
+        parsed["release_date"] < parsed["observation_date"]
+    )
     return parsed
