@@ -48,13 +48,13 @@ pre-inception values will be fabricated.
 
 - Observation unit: ETF-date.
 - Forecast origin: information available by the close of trading day \(t\).
-- Label: adjusted-close return from \(t\) through \(t+21\), minus SPY's return
-  over the same interval.
-- Intended later execution: positions formed no earlier than \(t+1\), with the
-  exact close-to-close or open-to-close convention fixed before backtesting.
-- Macro prototype: FRED observations aligned to trading days and lagged one
-  trading day. This is conservative for daily market series but does not make
-  revised latest-vintage values historically point-in-time correct.
+- Primary label: adjusted open on \(t+1\) through adjusted close on \(t+21\),
+  minus SPY's return over the same interval.
+- Robustness label: adjusted close on \(t\) through adjusted close on \(t+21\),
+  kept separate from the primary next-open convention.
+- Macro panel: ALFRED initial-release values become usable on the first SPY
+  trading session strictly after their release date and expire at a documented
+  maximum staleness.
 
 ## Hypotheses
 

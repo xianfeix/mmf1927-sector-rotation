@@ -6,6 +6,13 @@ target_horizon_trading_days = 21
 benchmark = "SPY"
 canonical_timezone = "UTC"
 
+[cleaning]
+security_master_path = "config/security_master.csv"
+minimum_history_observations = 126
+winsor_lower_quantile = 0.01
+winsor_upper_quantile = 0.99
+price_tail_threshold = 0.40
+
 [universe]
 XLB = "Materials"
 XLC = "Communication Services"
@@ -36,3 +43,12 @@ DTWEXBGS = 1
 DCOILWTICO = 5
 NFCI = 3
 DFF = 1
+
+[fred_max_staleness_trading_days]
+DGS2 = 5
+DGS10 = 5
+T10YIE = 5
+DTWEXBGS = 5
+DCOILWTICO = 5
+NFCI = 10
+DFF = 5

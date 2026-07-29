@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import tomllib
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 
@@ -17,6 +17,12 @@ class ProjectConfig:
     universe: dict[str, str]
     fred_series: dict[str, str]
     fred_availability_lags: dict[str, int]
+    security_master_path: Path | None = None
+    fred_max_staleness: dict[str, int] = field(default_factory=dict)
+    minimum_history: int = 126
+    winsor_lower: float = 0.01
+    winsor_upper: float = 0.99
+    price_tail_threshold: float = 0.40
 
     @property
     def price_tickers(self) -> tuple[str, ...]:
@@ -59,6 +65,33 @@ def load_config(path: str | Path = "config/project.toml") -> ProjectConfig:
     if any(lag < 0 for lag in fred_availability_lags.values()):
         raise ValueError("FRED availability lags cannot be negative")
 
+    cleaning = raw.get("cleaning", {})
+    security_master_path = (
+        config_path.parent.parent
+        / cleaning.get("security_master_path", "config/security_master.csv")
+    ).resolve()
+    fred_max_staleness = {
+        series_id: int(days)
+        for series_id, days in raw.get(
+            "fred_max_staleness_trading_days", {}
+        ).items()
+    }
+    if set(fred_max_staleness) != set(fred_series):
+        raise ValueError("Every FRED series must have one maximum staleness rule")
+    if any(days <= 0 for days in fred_max_staleness.values()):
+        raise ValueError("FRED maximum staleness values must be positive")
+
+    minimum_history = int(cleaning.get("minimum_history_observations", 126))
+    winsor_lower = float(cleaning.get("winsor_lower_quantile", 0.01))
+    winsor_upper = float(cleaning.get("winsor_upper_quantile", 0.99))
+    price_tail_threshold = float(cleaning.get("price_tail_threshold", 0.40))
+    if minimum_history <= 0:
+        raise ValueError("minimum_history_observations must be positive")
+    if not 0 <= winsor_lower < winsor_upper <= 1:
+        raise ValueError("Winsor quantiles must satisfy 0 <= lower < upper <= 1")
+    if price_tail_threshold <= 0:
+        raise ValueError("price_tail_threshold must be positive")
+
     return ProjectConfig(
         root=config_path.parent.parent,
         start_date=start_date,
@@ -69,4 +102,10 @@ def load_config(path: str | Path = "config/project.toml") -> ProjectConfig:
         universe=universe,
         fred_series=fred_series,
         fred_availability_lags=fred_availability_lags,
+        security_master_path=security_master_path,
+        fred_max_staleness=fred_max_staleness,
+        minimum_history=minimum_history,
+        winsor_lower=winsor_lower,
+        winsor_upper=winsor_upper,
+        price_tail_threshold=price_tail_threshold,
     )
