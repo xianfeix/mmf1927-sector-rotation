@@ -1,0 +1,480 @@
+# Day 3 feature registry.
+#
+# This file is the single source of truth for the feature set. It drives
+# construction in src/sector_rotation/features.py, the generated feature table in
+# docs/DAY3_FEATURES.md, and the feature-search log. Rejected candidates stay in
+# this file on purpose: the Day 3 multiple-testing discipline asks for a record of
+# every feature tried, not only the survivors.
+#
+# Field reference
+#   name              Output column name. Must not collide with a panel label column.
+#   block             Computation block in features.py.
+#   category          internal | external | cross  (physical-model framing)
+#   risk_model        statistical | fundamental | macro  (industry risk-model bucket)
+#   construction      Formula, in terms of panel columns.
+#   rationale         Why it should predict. Economic story, not correlation.
+#   expected_sign     +, -, or none, for the relative-return target.
+#   min_periods       Trailing observations required before the feature is defined.
+#   winsorize         Apply per-date cross-sectional winsorization to the raw feature.
+#   normalize         none | pct_rank | zscore, computed per date.
+#   status            kept | rejected
+#   source            internal | paper
+
+[registry]
+version = 1
+target = "target_relative_return_21d_next_open"
+notes = """
+Every feature is computed from information available at the close of date t, using
+only trailing windows. Cross-sectional normalization is per date, over that date's
+panel cross-section, which is the same basis the Day 2 panel uses for its own rank
+columns; model eligibility is applied separately through the readiness flags rather
+than by narrowing the ranking basis. Winsorization is recorded with a clipped-value
+count because at N=11 the 1st and 99th percentiles sit close to the observed
+extremes, and a rank is invariant to any monotone clip, so the effect is measured
+rather than assumed.
+"""
+
+# ---------------------------------------------------------------------------
+# Trend block
+# ---------------------------------------------------------------------------
+
+[[feature]]
+name = "momentum_252_21d"
+block = "trend"
+category = "internal"
+risk_model = "fundamental"
+construction = "adjusted_close[t-21] / adjusted_close[t-252] - 1"
+rationale = """
+Intermediate-term trend continuation with the most recent month skipped, so the
+signal is not contaminated by short-horizon reversal and bid-ask bounce
+(Jegadeesh-Titman). The Day 2 panel carries only unskipped momentum.
+"""
+expected_sign = "+"
+min_periods = 253
+winsorize = true
+normalize = "pct_rank"
+status = "kept"
+source = "internal"
+
+[[feature]]
+name = "momentum_acceleration_21_126d"
+block = "trend"
+category = "internal"
+risk_model = "fundamental"
+construction = "momentum_21d - momentum_126d"
+rationale = """
+Separates sectors whose recent trend is strengthening from those coasting on a
+stale six-month move. Rotation timing depends on the change in leadership, not
+its level.
+"""
+expected_sign = "+"
+min_periods = 127
+winsorize = true
+normalize = "pct_rank"
+status = "kept"
+source = "internal"
+
+[[feature]]
+name = "distance_from_252d_high"
+block = "trend"
+category = "internal"
+risk_model = "fundamental"
+construction = "adjusted_close[t] / max(adjusted_close[t-251..t]) - 1"
+rationale = """
+Proximity to a 52-week high is a bounded, scale-free trend measure that behaves
+differently from a return-based momentum column near turning points.
+"""
+expected_sign = "+"
+min_periods = 252
+winsorize = true
+normalize = "pct_rank"
+status = "kept"
+source = "internal"
+
+# ---------------------------------------------------------------------------
+# Risk block
+# ---------------------------------------------------------------------------
+
+[[feature]]
+name = "volatility_126d"
+block = "risk"
+category = "internal"
+risk_model = "statistical"
+construction = "std(return_1d[t-125..t]) * sqrt(252)"
+rationale = """
+Six-month realized volatility. Slower-moving companion to the panel's 21-day
+volatility and the denominator for risk-scaled momentum.
+"""
+expected_sign = "-"
+min_periods = 126
+winsorize = true
+normalize = "pct_rank"
+status = "kept"
+source = "internal"
+
+[[feature]]
+name = "volatility_ratio_21_126d"
+block = "risk"
+category = "internal"
+risk_model = "statistical"
+construction = "volatility_21d / volatility_126d"
+rationale = """
+Volatility regime change at the sector level. A ratio above one means risk is
+being repriced now, which is when defensive rotation tends to pay.
+"""
+expected_sign = "-"
+min_periods = 126
+winsorize = true
+normalize = "pct_rank"
+status = "kept"
+source = "internal"
+
+[[feature]]
+name = "downside_volatility_63d"
+block = "risk"
+category = "internal"
+risk_model = "statistical"
+construction = "sqrt(mean(min(return_1d, 0)^2)[t-62..t]) * sqrt(252)"
+rationale = """
+Semi-deviation isolates left-tail risk, which total volatility blurs. Sector
+drawdown risk is not symmetric around zero.
+"""
+expected_sign = "-"
+min_periods = 63
+winsorize = true
+normalize = "pct_rank"
+status = "kept"
+source = "internal"
+
+[[feature]]
+name = "vol_scaled_momentum_126d"
+block = "risk"
+category = "internal"
+risk_model = "fundamental"
+construction = "momentum_126d / volatility_126d"
+rationale = """
+Risk-scaled momentum in the spirit of Barroso and Santa-Clara (2015): momentum
+per unit of realized risk is more stable through volatility regimes than the raw
+return, and it directly targets the momentum-crash problem.
+"""
+expected_sign = "+"
+min_periods = 126
+winsorize = true
+normalize = "pct_rank"
+status = "kept"
+source = "internal"
+
+# ---------------------------------------------------------------------------
+# Market-relative block (requires the benchmark trailing return series)
+# ---------------------------------------------------------------------------
+
+[[feature]]
+name = "market_beta_252d"
+block = "market_relative"
+category = "internal"
+risk_model = "statistical"
+construction = "cov(return_1d, benchmark_return_1d) / var(benchmark_return_1d), 252d"
+rationale = """
+Systematic market exposure. On an 11-sector cross-section this is the primary
+axis separating cyclical from defensive sectors, and it is the exposure a
+market-relative target does not remove.
+"""
+expected_sign = "none"
+min_periods = 252
+winsorize = true
+normalize = "pct_rank"
+status = "kept"
+source = "internal"
+
+[[feature]]
+name = "idiosyncratic_volatility_252d"
+block = "market_relative"
+category = "internal"
+risk_model = "statistical"
+construction = "sqrt(var(return_1d) - cov(return_1d, benchmark_return_1d)^2 / var(benchmark_return_1d)) * sqrt(252), 252d"
+rationale = """
+Residual volatility from a rolling one-factor market model: the part of sector
+risk the benchmark does not explain. Closed-form residual variance avoids fitting
+a regression per date.
+"""
+expected_sign = "-"
+min_periods = 252
+winsorize = true
+normalize = "pct_rank"
+status = "kept"
+source = "internal"
+
+[[feature]]
+name = "bab_shrunk_beta"
+block = "market_relative"
+category = "internal"
+risk_model = "statistical"
+construction = """
+beta_hat = rho * (sigma_i / sigma_m), then beta = 0.6 * beta_hat + 0.4 * 1.0.
+sigma from 1-day log returns over 252 trading days; rho from 3-day overlapping log
+returns over the same 252-day window.
+"""
+rationale = """
+Paper-derived feature. Frazzini and Pedersen estimate beta from separate
+volatility and correlation components because the two converge at different
+speeds, use overlapping 3-day returns to correct for non-synchronous trading, and
+shrink toward one to damp estimation noise. The estimator is what this project
+borrows; the BAB portfolio weighting scheme, which is what the Novy-Marx and
+Velikov (2022) critique targets, is not used.
+"""
+expected_sign = "none"
+min_periods = 254
+winsorize = true
+normalize = "pct_rank"
+status = "kept"
+source = "paper"
+source_paper = "Frazzini, A. and Pedersen, L. H. (2014). Betting against beta. Journal of Financial Economics, 111(1), 1-25."
+source_url = "https://doi.org/10.1016/j.jfineco.2013.10.005"
+paper_section = "Section 3.1, equations for beta estimation and shrinkage"
+deviations = """
+The paper uses a 5-year correlation window and a 1-year volatility window. This
+project uses 1 year for both. A 5-year window would leave XLC, which lists
+2018-06-19, with no value until 2023 and would shrink the ranked cross-section
+from 11 back to 10 for five of the sample's years. The shrinkage weights 0.6/0.4
+and the 3-day overlapping correlation are as published.
+"""
+
+[[feature]]
+name = "relative_strength_126d"
+block = "market_relative"
+category = "internal"
+risk_model = "fundamental"
+construction = "momentum_126d - benchmark_momentum_126d"
+rationale = """
+Six-month return in excess of the benchmark, matching the market-relative target.
+"""
+expected_sign = "+"
+min_periods = 126
+winsorize = true
+normalize = "pct_rank"
+status = "rejected"
+source = "internal"
+rejected_reason = """
+Rank-identical to momentum_126d. The benchmark term is one number per date, so
+subtracting it is a constant shift within each cross-section and cannot change the
+within-date ordering. It would add a redundant column and dilute feature-importance
+attribution without adding information to a ranking model.
+"""
+
+# ---------------------------------------------------------------------------
+# Macro-beta block: sector exposures to macro series, not the series themselves
+# ---------------------------------------------------------------------------
+
+[[feature]]
+name = "beta_dgs10_change_126d"
+block = "macro_beta"
+category = "external"
+risk_model = "macro"
+construction = "rolling 126d beta of return_1d on the daily change in macro_level_DGS10_asof"
+rationale = """
+Duration-like exposure. Utilities and real estate trade against long rates while
+financials often trade with them, so the sensitivity itself separates sectors even
+though the yield series does not.
+"""
+expected_sign = "none"
+min_periods = 126
+winsorize = true
+normalize = "pct_rank"
+status = "kept"
+source = "internal"
+
+[[feature]]
+name = "beta_nfci_change_126d"
+block = "macro_beta"
+category = "external"
+risk_model = "macro"
+construction = "rolling 126d beta of return_1d on the daily change in macro_level_NFCI_asof"
+rationale = """
+Sensitivity to tightening financial conditions, which is the transmission channel
+this project argues drives sector leadership in stress.
+"""
+expected_sign = "none"
+min_periods = 126
+winsorize = true
+normalize = "pct_rank"
+status = "kept"
+source = "internal"
+
+[[feature]]
+name = "beta_oil_return_126d"
+block = "macro_beta"
+category = "external"
+risk_model = "macro"
+construction = "rolling 126d beta of return_1d on the daily return of macro_level_DCOILWTICO_asof"
+rationale = """
+Energy input and output exposure. Positive for energy and materials, negative for
+transport-heavy and consumer sectors.
+"""
+expected_sign = "none"
+min_periods = 126
+winsorize = true
+normalize = "pct_rank"
+status = "kept"
+source = "internal"
+
+[[feature]]
+name = "beta_usd_return_126d"
+block = "macro_beta"
+category = "external"
+risk_model = "macro"
+construction = "rolling 126d beta of return_1d on the daily return of macro_level_DTWEXBGS_asof"
+rationale = """
+Dollar exposure proxies foreign revenue share, which the ETF price series reveals
+without holdings look-through data.
+"""
+expected_sign = "none"
+min_periods = 126
+winsorize = true
+normalize = "pct_rank"
+status = "kept"
+source = "internal"
+
+[[feature]]
+name = "macro_level_NFCI_direct"
+block = "macro_beta"
+category = "external"
+risk_model = "macro"
+construction = "macro_level_NFCI_asof, used directly as a ranking feature"
+rationale = """
+Financial-conditions level as a standalone predictor.
+"""
+expected_sign = "none"
+min_periods = 1
+winsorize = false
+normalize = "none"
+status = "rejected"
+source = "internal"
+rejected_reason = """
+Zero cross-sectional variance. Every macro level column takes one identical value
+across all 11 ETFs on a given date, so it is constant within each cross-section and
+contributes nothing to a within-date ranking; per-date demeaning sends it to exactly
+zero. This is why the macro overlay enters this project as per-sector rolling betas
+and as regime interactions instead. The same argument rejects every raw
+macro_level_*, macro_change_*, and macro_return_* column as a direct ranking feature.
+"""
+
+# ---------------------------------------------------------------------------
+# Statistical block: rolling PCA of the sector return covariance
+# ---------------------------------------------------------------------------
+
+[[feature]]
+name = "pca_loading_pc1_252d"
+block = "statistical"
+category = "internal"
+risk_model = "statistical"
+construction = "loading on the 1st principal component of the trailing 252d sector return covariance, refit monthly"
+rationale = """
+Statistical risk model. PC1 behaves like a broad market factor and captures
+systematic co-movement that a pre-specified characteristic list can miss. Refit on
+trailing data only; loadings are held constant between refits and signed so the
+loading vector sums positive, because eigenvector sign is arbitrary.
+"""
+expected_sign = "none"
+min_periods = 252
+winsorize = true
+normalize = "pct_rank"
+status = "kept"
+source = "internal"
+
+[[feature]]
+name = "pca_loading_pc2_252d"
+block = "statistical"
+category = "internal"
+risk_model = "statistical"
+construction = "loading on the 2nd principal component of the trailing 252d sector return covariance, refit monthly"
+rationale = """
+PC2 typically separates cyclical from defensive sectors. Statistically optimal but
+economically unlabelled, so it is carried as a risk control rather than an alpha
+story.
+"""
+expected_sign = "none"
+min_periods = 252
+winsorize = true
+normalize = "pct_rank"
+status = "kept"
+source = "internal"
+
+[[feature]]
+name = "pca_loading_pc3_252d"
+block = "statistical"
+category = "internal"
+risk_model = "statistical"
+construction = "loading on the 3rd principal component of the trailing 252d sector return covariance, refit monthly"
+rationale = """
+Included to test whether the data supports a third factor. Expected to be the
+least stable across refits, which is itself a reportable diagnostic.
+"""
+expected_sign = "none"
+min_periods = 252
+winsorize = true
+normalize = "pct_rank"
+status = "kept"
+source = "internal"
+
+# ---------------------------------------------------------------------------
+# Interaction block: computed from normalized ranks and regime dummies
+# ---------------------------------------------------------------------------
+
+[[feature]]
+name = "momentum_126d_rank_x_tight_conditions"
+block = "interaction"
+category = "cross"
+risk_model = "macro"
+construction = "(momentum_126d_rank - 0.5) * regime_tight_financial_conditions_asof"
+rationale = """
+Momentum's payoff is regime-dependent, and momentum crashes cluster in stressed,
+high-volatility states (Daniel and Moskowitz, 2016). This term lets the model give
+momentum a different slope when NFCI signals tight conditions, which is the
+mechanism behind Hypothesis 3 in the project charter.
+"""
+expected_sign = "none"
+min_periods = 126
+winsorize = false
+normalize = "pct_rank"
+status = "kept"
+source = "internal"
+interaction_inputs = ["momentum_126d_rank", "regime_tight_financial_conditions_asof"]
+
+[[feature]]
+name = "bab_shrunk_beta_rank_x_tight_conditions"
+block = "interaction"
+category = "cross"
+risk_model = "macro"
+construction = "(bab_shrunk_beta_rank - 0.5) * regime_tight_financial_conditions_asof"
+rationale = """
+The defensive-rotation hypothesis in one term: low-beta sectors should be favoured
+when financial conditions tighten and high-beta sectors when they loosen. Beta is
+close to a static sector characteristic on this universe, so the regime interaction
+is where its time variation comes from.
+"""
+expected_sign = "none"
+min_periods = 254
+winsorize = false
+normalize = "pct_rank"
+status = "kept"
+source = "internal"
+interaction_inputs = ["bab_shrunk_beta_rank", "regime_tight_financial_conditions_asof"]
+
+[[feature]]
+name = "momentum_126d_rank_x_curve_inverted"
+block = "interaction"
+category = "cross"
+risk_model = "macro"
+construction = "(momentum_126d_rank - 0.5) * regime_curve_inverted_asof"
+rationale = """
+An inverted curve is a distinct late-cycle regime from tight financial conditions.
+Carried to test whether the momentum slope shifts with the curve as well as with
+credit and funding stress.
+"""
+expected_sign = "none"
+min_periods = 126
+winsorize = false
+normalize = "pct_rank"
+status = "kept"
+source = "internal"
+interaction_inputs = ["momentum_126d_rank", "regime_curve_inverted_asof"]

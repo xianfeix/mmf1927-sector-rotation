@@ -51,18 +51,45 @@ feature-ready rows and 20,095 training-ready rows. See
 [docs/DAY2_DATA_QUALITY.md](docs/DAY2_DATA_QUALITY.md) for the quality results
 and limitations.
 
+## Day 3 status
+
+Feature construction is complete; model fitting is not yet started.
+
+- [x] Registry-driven feature layer added without modifying the cleaning layer.
+- [x] Twenty features kept, each tagged internal/external and mapped to a
+      statistical, fundamental, or macroeconomic risk-model bucket.
+- [x] Paper-derived feature reproduced from Frazzini and Pedersen (2014), with
+      its one deviation stated.
+- [x] Two candidates rejected with written reasons, forming the feature-search
+      log.
+- [x] Feature-level cleaning applied and its effect measured.
+- [x] Look-ahead guards enforced by tests, including a full recompute on a
+      truncated panel.
+- [x] Per-family readiness flags so price-only models are not capped by the
+      shortest macro history.
+- [ ] Multicollinearity diagnostic, penalized regression, gradient boosting, and
+      the first IC and hit-rate read.
+
+The accepted feature matrix has 55,834 rows and 120 columns. The price-only
+feature families give 52,625 trainable rows from 2005-02-01; including the macro
+families reduces that to 10,439 rows from 2019-08-13, because ALFRED has no
+initial-release history for DTWEXBGS before February 2019. See
+[docs/DAY3_FEATURES.md](docs/DAY3_FEATURES.md) for the generated feature table
+and [docs/DAY3_FEATURE_QUALITY.md](docs/DAY3_FEATURE_QUALITY.md) for coverage,
+measured cleaning effects, limitations, and open work.
+
 ## Repository map
 
 ```text
-config/                  Research universe and source configuration
+config/                  Research universe, source, and feature configuration
 data/raw/                Immutable vendor responses and pull manifests (committed)
 data/derived/            Committed lineage manifests for rebuilt artifacts
-data/processed/          Rebuildable analysis panels (not committed)
+data/processed/          Rebuildable analysis and feature panels (not committed)
 docs/                    Charter, provenance, decisions, and team workflow
 notebooks/               Exploration only; production logic belongs in src/
 reports/                 Final report assets and figures
 scripts/                 Thin command-line entry points
-src/sector_rotation/     Ingestion, validation, and panel-building code
+src/sector_rotation/     Ingestion, validation, panel, and feature code
 tests/                   Unit tests using synthetic fixtures only
 ```
 
@@ -136,6 +163,26 @@ The Zstandard-compressed Parquet panel, schema, and quality report are written
 to `data/processed/` and ignored by Git. A lightweight derived manifest is
 committed under `data/derived/manifests/`; it records the producing Git commit,
 input hashes, parameters, environment, and output hash.
+
+Note that `config/project.toml` sets `end_date = "today"`, so `validate_raw.py`
+fails one day after a pull because ALFRED chunk coverage no longer spans the
+project window. Pin `end_date` to the snapshot date to rebuild an older accepted
+snapshot through the scripts.
+
+## Build the Day 3 feature matrix
+
+```powershell
+.\.venv\Scripts\python.exe scripts\build_features.py `
+  --snapshot-id 20260728T231348Z
+```
+
+Features are declared in [config/features.toml](config/features.toml), which is
+the single source of truth for construction, rationale, risk-model bucket,
+cleaning rule, and citations. The build regenerates
+[docs/DAY3_FEATURES.md](docs/DAY3_FEATURES.md) from that registry, so edit the
+registry rather than the generated table. Alongside the feature-matrix Parquet it
+writes a schema, a coverage report, and a derived lineage manifest, using the same
+conventions as the Day 2 panel.
 
 ## Collaboration rules
 

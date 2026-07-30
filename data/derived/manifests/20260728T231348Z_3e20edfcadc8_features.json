@@ -1,0 +1,1503 @@
+{
+  "artifact_type": "feature_matrix",
+  "code_commit": "3e20edfcadc806f0ca786dbd5981ddf95512cf6d",
+  "configuration": {
+    "pca_components": 3,
+    "pca_refit_frequency": "M",
+    "pca_window": 252,
+    "target": "target_relative_return_21d_next_open",
+    "winsor_quantiles": [
+      0.01,
+      0.99
+    ]
+  },
+  "coverage": {
+    "all_features_available_rows": 10622,
+    "all_features_first_date": "2019-08-13",
+    "all_features_last_date": "2026-07-27",
+    "all_features_trainable_rows": 10439,
+    "columns": 120,
+    "families": {
+      "interaction": {
+        "eligibility_base": "feature_ready",
+        "eligible_rows": 20233,
+        "feature_columns": [
+          "momentum_126d_rank_x_tight_conditions_rank",
+          "bab_shrunk_beta_rank_x_tight_conditions_rank",
+          "momentum_126d_rank_x_curve_inverted_rank"
+        ],
+        "first_date": "2019-02-12",
+        "last_date": "2026-07-27",
+        "trainable_rows": 20004
+      },
+      "macro_beta": {
+        "eligibility_base": "feature_ready",
+        "eligible_rows": 10622,
+        "feature_columns": [
+          "beta_dgs10_change_126d_rank",
+          "beta_nfci_change_126d_rank",
+          "beta_oil_return_126d_rank",
+          "beta_usd_return_126d_rank"
+        ],
+        "first_date": "2019-08-13",
+        "last_date": "2026-07-27",
+        "trainable_rows": 10439
+      },
+      "market_relative": {
+        "eligibility_base": "price_base_ready",
+        "eligible_rows": 53036,
+        "feature_columns": [
+          "market_beta_252d_rank",
+          "idiosyncratic_volatility_252d_rank",
+          "bab_shrunk_beta_rank"
+        ],
+        "first_date": "2005-01-05",
+        "last_date": "2026-07-27",
+        "trainable_rows": 52807
+      },
+      "price_only": {
+        "eligibility_base": "price_base_ready",
+        "eligible_rows": 52854,
+        "feature_columns": [
+          "momentum_252_21d_rank",
+          "momentum_acceleration_21_126d_rank",
+          "distance_from_252d_high_rank",
+          "volatility_126d_rank",
+          "volatility_ratio_21_126d_rank",
+          "downside_volatility_63d_rank",
+          "vol_scaled_momentum_126d_rank",
+          "market_beta_252d_rank",
+          "idiosyncratic_volatility_252d_rank",
+          "bab_shrunk_beta_rank",
+          "pca_loading_pc1_252d_rank",
+          "pca_loading_pc2_252d_rank",
+          "pca_loading_pc3_252d_rank"
+        ],
+        "first_date": "2005-02-01",
+        "last_date": "2026-07-27",
+        "trainable_rows": 52625
+      },
+      "risk": {
+        "eligibility_base": "price_base_ready",
+        "eligible_rows": 54444,
+        "feature_columns": [
+          "volatility_126d_rank",
+          "volatility_ratio_21_126d_rank",
+          "downside_volatility_63d_rank",
+          "vol_scaled_momentum_126d_rank"
+        ],
+        "first_date": "2004-07-06",
+        "last_date": "2026-07-27",
+        "trainable_rows": 54215
+      },
+      "statistical": {
+        "eligibility_base": "price_base_ready",
+        "eligible_rows": 52854,
+        "feature_columns": [
+          "pca_loading_pc1_252d_rank",
+          "pca_loading_pc2_252d_rank",
+          "pca_loading_pc3_252d_rank"
+        ],
+        "first_date": "2005-02-01",
+        "last_date": "2026-07-27",
+        "trainable_rows": 52625
+      },
+      "trend": {
+        "eligibility_base": "price_base_ready",
+        "eligible_rows": 53058,
+        "feature_columns": [
+          "momentum_252_21d_rank",
+          "momentum_acceleration_21_126d_rank",
+          "distance_from_252d_high_rank"
+        ],
+        "first_date": "2005-01-03",
+        "last_date": "2026-07-27",
+        "trainable_rows": 52829
+      }
+    },
+    "features": {
+      "bab_shrunk_beta": {
+        "first_date": "2005-01-05",
+        "last_date": "2026-07-27",
+        "min_periods": 254,
+        "non_null_and_feature_ready_rows": 20233,
+        "non_null_rows": 53036,
+        "normalized_column": "bab_shrunk_beta_rank",
+        "per_ticker": {
+          "XLB": {
+            "first_date": "2005-01-05",
+            "last_date": "2026-07-27",
+            "rows": 5422
+          },
+          "XLC": {
+            "first_date": "2019-06-24",
+            "last_date": "2026-07-27",
+            "rows": 1782
+          },
+          "XLE": {
+            "first_date": "2005-01-05",
+            "last_date": "2026-07-23",
+            "rows": 5420
+          },
+          "XLF": {
+            "first_date": "2005-01-05",
+            "last_date": "2026-07-27",
+            "rows": 5422
+          },
+          "XLI": {
+            "first_date": "2005-01-05",
+            "last_date": "2026-07-27",
+            "rows": 5422
+          },
+          "XLK": {
+            "first_date": "2005-01-05",
+            "last_date": "2026-07-27",
+            "rows": 5422
+          },
+          "XLP": {
+            "first_date": "2005-01-05",
+            "last_date": "2026-07-27",
+            "rows": 5422
+          },
+          "XLRE": {
+            "first_date": "2016-10-11",
+            "last_date": "2026-07-23",
+            "rows": 2458
+          },
+          "XLU": {
+            "first_date": "2005-01-05",
+            "last_date": "2026-07-27",
+            "rows": 5422
+          },
+          "XLV": {
+            "first_date": "2005-01-05",
+            "last_date": "2026-07-27",
+            "rows": 5422
+          },
+          "XLY": {
+            "first_date": "2005-01-05",
+            "last_date": "2026-07-27",
+            "rows": 5422
+          }
+        },
+        "winsorized_values_clipped": 10844
+      },
+      "bab_shrunk_beta_rank_x_tight_conditions": {
+        "first_date": "2005-01-05",
+        "last_date": "2026-07-27",
+        "min_periods": 254,
+        "non_null_and_feature_ready_rows": 20233,
+        "non_null_rows": 53036,
+        "normalized_column": "bab_shrunk_beta_rank_x_tight_conditions_rank",
+        "per_ticker": {
+          "XLB": {
+            "first_date": "2005-01-05",
+            "last_date": "2026-07-27",
+            "rows": 5422
+          },
+          "XLC": {
+            "first_date": "2019-06-24",
+            "last_date": "2026-07-27",
+            "rows": 1782
+          },
+          "XLE": {
+            "first_date": "2005-01-05",
+            "last_date": "2026-07-23",
+            "rows": 5420
+          },
+          "XLF": {
+            "first_date": "2005-01-05",
+            "last_date": "2026-07-27",
+            "rows": 5422
+          },
+          "XLI": {
+            "first_date": "2005-01-05",
+            "last_date": "2026-07-27",
+            "rows": 5422
+          },
+          "XLK": {
+            "first_date": "2005-01-05",
+            "last_date": "2026-07-27",
+            "rows": 5422
+          },
+          "XLP": {
+            "first_date": "2005-01-05",
+            "last_date": "2026-07-27",
+            "rows": 5422
+          },
+          "XLRE": {
+            "first_date": "2016-10-11",
+            "last_date": "2026-07-23",
+            "rows": 2458
+          },
+          "XLU": {
+            "first_date": "2005-01-05",
+            "last_date": "2026-07-27",
+            "rows": 5422
+          },
+          "XLV": {
+            "first_date": "2005-01-05",
+            "last_date": "2026-07-27",
+            "rows": 5422
+          },
+          "XLY": {
+            "first_date": "2005-01-05",
+            "last_date": "2026-07-27",
+            "rows": 5422
+          }
+        },
+        "winsorized_values_clipped": 0
+      },
+      "beta_dgs10_change_126d": {
+        "first_date": "2006-01-05",
+        "last_date": "2026-07-27",
+        "min_periods": 126,
+        "non_null_and_feature_ready_rows": 20324,
+        "non_null_rows": 51024,
+        "normalized_column": "beta_dgs10_change_126d_rank",
+        "per_ticker": {
+          "XLB": {
+            "first_date": "2006-01-05",
+            "last_date": "2026-07-27",
+            "rows": 5170
+          },
+          "XLC": {
+            "first_date": "2018-12-18",
+            "last_date": "2026-07-27",
+            "rows": 1910
+          },
+          "XLE": {
+            "first_date": "2006-01-05",
+            "last_date": "2026-07-23",
+            "rows": 5168
+          },
+          "XLF": {
+            "first_date": "2006-01-05",
+            "last_date": "2026-07-27",
+            "rows": 5170
+          },
+          "XLI": {
+            "first_date": "2006-01-05",
+            "last_date": "2026-07-27",
+            "rows": 5170
+          },
+          "XLK": {
+            "first_date": "2006-01-05",
+            "last_date": "2026-07-27",
+            "rows": 5170
+          },
+          "XLP": {
+            "first_date": "2006-01-05",
+            "last_date": "2026-07-27",
+            "rows": 5170
+          },
+          "XLRE": {
+            "first_date": "2016-04-11",
+            "last_date": "2026-07-23",
+            "rows": 2586
+          },
+          "XLU": {
+            "first_date": "2006-01-05",
+            "last_date": "2026-07-27",
+            "rows": 5170
+          },
+          "XLV": {
+            "first_date": "2006-01-05",
+            "last_date": "2026-07-27",
+            "rows": 5170
+          },
+          "XLY": {
+            "first_date": "2006-01-05",
+            "last_date": "2026-07-27",
+            "rows": 5170
+          }
+        },
+        "winsorized_values_clipped": 10340
+      },
+      "beta_nfci_change_126d": {
+        "first_date": "2011-12-01",
+        "last_date": "2026-07-27",
+        "min_periods": 126,
+        "non_null_and_feature_ready_rows": 18938,
+        "non_null_rows": 36213,
+        "normalized_column": "beta_nfci_change_126d_rank",
+        "per_ticker": {
+          "XLB": {
+            "first_date": "2011-12-01",
+            "last_date": "2026-07-27",
+            "rows": 3553
+          },
+          "XLC": {
+            "first_date": "2018-12-18",
+            "last_date": "2026-07-27",
+            "rows": 1781
+          },
+          "XLE": {
+            "first_date": "2011-12-01",
+            "last_date": "2026-07-23",
+            "rows": 3551
+          },
+          "XLF": {
+            "first_date": "2011-12-01",
+            "last_date": "2026-07-27",
+            "rows": 3553
+          },
+          "XLI": {
+            "first_date": "2011-12-01",
+            "last_date": "2026-07-27",
+            "rows": 3553
+          },
+          "XLK": {
+            "first_date": "2011-12-01",
+            "last_date": "2026-07-27",
+            "rows": 3553
+          },
+          "XLP": {
+            "first_date": "2011-12-01",
+            "last_date": "2026-07-27",
+            "rows": 3553
+          },
+          "XLRE": {
+            "first_date": "2016-04-11",
+            "last_date": "2026-07-23",
+            "rows": 2457
+          },
+          "XLU": {
+            "first_date": "2011-12-01",
+            "last_date": "2026-07-27",
+            "rows": 3553
+          },
+          "XLV": {
+            "first_date": "2011-12-01",
+            "last_date": "2026-07-27",
+            "rows": 3553
+          },
+          "XLY": {
+            "first_date": "2011-12-01",
+            "last_date": "2026-07-27",
+            "rows": 3553
+          }
+        },
+        "winsorized_values_clipped": 7106
+      },
+      "beta_oil_return_126d": {
+        "first_date": "2011-10-13",
+        "last_date": "2026-07-27",
+        "min_periods": 126,
+        "non_null_and_feature_ready_rows": 13394,
+        "non_null_rows": 27976,
+        "normalized_column": "beta_oil_return_126d_rank",
+        "per_ticker": {
+          "XLB": {
+            "first_date": "2011-10-13",
+            "last_date": "2026-07-27",
+            "rows": 2754
+          },
+          "XLC": {
+            "first_date": "2018-12-18",
+            "last_date": "2026-07-27",
+            "rows": 1258
+          },
+          "XLE": {
+            "first_date": "2011-10-13",
+            "last_date": "2026-07-23",
+            "rows": 2752
+          },
+          "XLF": {
+            "first_date": "2011-10-13",
+            "last_date": "2026-07-27",
+            "rows": 2754
+          },
+          "XLI": {
+            "first_date": "2011-10-13",
+            "last_date": "2026-07-27",
+            "rows": 2754
+          },
+          "XLK": {
+            "first_date": "2011-10-13",
+            "last_date": "2026-07-27",
+            "rows": 2754
+          },
+          "XLP": {
+            "first_date": "2011-10-13",
+            "last_date": "2026-07-27",
+            "rows": 2754
+          },
+          "XLRE": {
+            "first_date": "2016-04-11",
+            "last_date": "2026-07-23",
+            "rows": 1934
+          },
+          "XLU": {
+            "first_date": "2011-10-13",
+            "last_date": "2026-07-27",
+            "rows": 2754
+          },
+          "XLV": {
+            "first_date": "2011-10-13",
+            "last_date": "2026-07-27",
+            "rows": 2754
+          },
+          "XLY": {
+            "first_date": "2011-10-13",
+            "last_date": "2026-07-27",
+            "rows": 2754
+          }
+        },
+        "winsorized_values_clipped": 5508
+      },
+      "beta_usd_return_126d": {
+        "first_date": "2019-08-13",
+        "last_date": "2026-07-27",
+        "min_periods": 126,
+        "non_null_and_feature_ready_rows": 18938,
+        "non_null_rows": 19213,
+        "normalized_column": "beta_usd_return_126d_rank",
+        "per_ticker": {
+          "XLB": {
+            "first_date": "2019-08-13",
+            "last_date": "2026-07-27",
+            "rows": 1747
+          },
+          "XLC": {
+            "first_date": "2019-08-13",
+            "last_date": "2026-07-27",
+            "rows": 1747
+          },
+          "XLE": {
+            "first_date": "2019-08-13",
+            "last_date": "2026-07-23",
+            "rows": 1745
+          },
+          "XLF": {
+            "first_date": "2019-08-13",
+            "last_date": "2026-07-27",
+            "rows": 1747
+          },
+          "XLI": {
+            "first_date": "2019-08-13",
+            "last_date": "2026-07-27",
+            "rows": 1747
+          },
+          "XLK": {
+            "first_date": "2019-08-13",
+            "last_date": "2026-07-27",
+            "rows": 1747
+          },
+          "XLP": {
+            "first_date": "2019-08-13",
+            "last_date": "2026-07-27",
+            "rows": 1747
+          },
+          "XLRE": {
+            "first_date": "2019-08-13",
+            "last_date": "2026-07-23",
+            "rows": 1745
+          },
+          "XLU": {
+            "first_date": "2019-08-13",
+            "last_date": "2026-07-27",
+            "rows": 1747
+          },
+          "XLV": {
+            "first_date": "2019-08-13",
+            "last_date": "2026-07-27",
+            "rows": 1747
+          },
+          "XLY": {
+            "first_date": "2019-08-13",
+            "last_date": "2026-07-27",
+            "rows": 1747
+          }
+        },
+        "winsorized_values_clipped": 3494
+      },
+      "distance_from_252d_high": {
+        "first_date": "2004-12-31",
+        "last_date": "2026-07-27",
+        "min_periods": 252,
+        "non_null_and_feature_ready_rows": 20236,
+        "non_null_rows": 53069,
+        "normalized_column": "distance_from_252d_high_rank",
+        "per_ticker": {
+          "XLB": {
+            "first_date": "2004-12-31",
+            "last_date": "2026-07-27",
+            "rows": 5425
+          },
+          "XLC": {
+            "first_date": "2019-06-19",
+            "last_date": "2026-07-27",
+            "rows": 1785
+          },
+          "XLE": {
+            "first_date": "2004-12-31",
+            "last_date": "2026-07-23",
+            "rows": 5423
+          },
+          "XLF": {
+            "first_date": "2004-12-31",
+            "last_date": "2026-07-27",
+            "rows": 5425
+          },
+          "XLI": {
+            "first_date": "2004-12-31",
+            "last_date": "2026-07-27",
+            "rows": 5425
+          },
+          "XLK": {
+            "first_date": "2004-12-31",
+            "last_date": "2026-07-27",
+            "rows": 5425
+          },
+          "XLP": {
+            "first_date": "2004-12-31",
+            "last_date": "2026-07-27",
+            "rows": 5425
+          },
+          "XLRE": {
+            "first_date": "2016-10-06",
+            "last_date": "2026-07-23",
+            "rows": 2461
+          },
+          "XLU": {
+            "first_date": "2004-12-31",
+            "last_date": "2026-07-27",
+            "rows": 5425
+          },
+          "XLV": {
+            "first_date": "2004-12-31",
+            "last_date": "2026-07-27",
+            "rows": 5425
+          },
+          "XLY": {
+            "first_date": "2004-12-31",
+            "last_date": "2026-07-27",
+            "rows": 5425
+          }
+        },
+        "winsorized_values_clipped": 9538
+      },
+      "downside_volatility_63d": {
+        "first_date": "2004-04-02",
+        "last_date": "2026-07-27",
+        "min_periods": 63,
+        "non_null_and_feature_ready_rows": 20324,
+        "non_null_rows": 55137,
+        "normalized_column": "downside_volatility_63d_rank",
+        "per_ticker": {
+          "XLB": {
+            "first_date": "2004-04-02",
+            "last_date": "2026-07-27",
+            "rows": 5613
+          },
+          "XLC": {
+            "first_date": "2018-09-18",
+            "last_date": "2026-07-27",
+            "rows": 1973
+          },
+          "XLE": {
+            "first_date": "2004-04-02",
+            "last_date": "2026-07-23",
+            "rows": 5611
+          },
+          "XLF": {
+            "first_date": "2004-04-02",
+            "last_date": "2026-07-27",
+            "rows": 5613
+          },
+          "XLI": {
+            "first_date": "2004-04-02",
+            "last_date": "2026-07-27",
+            "rows": 5613
+          },
+          "XLK": {
+            "first_date": "2004-04-02",
+            "last_date": "2026-07-27",
+            "rows": 5613
+          },
+          "XLP": {
+            "first_date": "2004-04-02",
+            "last_date": "2026-07-27",
+            "rows": 5613
+          },
+          "XLRE": {
+            "first_date": "2016-01-08",
+            "last_date": "2026-07-23",
+            "rows": 2649
+          },
+          "XLU": {
+            "first_date": "2004-04-02",
+            "last_date": "2026-07-27",
+            "rows": 5613
+          },
+          "XLV": {
+            "first_date": "2004-04-02",
+            "last_date": "2026-07-27",
+            "rows": 5613
+          },
+          "XLY": {
+            "first_date": "2004-04-02",
+            "last_date": "2026-07-27",
+            "rows": 5613
+          }
+        },
+        "winsorized_values_clipped": 11226
+      },
+      "idiosyncratic_volatility_252d": {
+        "first_date": "2005-01-03",
+        "last_date": "2026-07-27",
+        "min_periods": 252,
+        "non_null_and_feature_ready_rows": 20235,
+        "non_null_rows": 53058,
+        "normalized_column": "idiosyncratic_volatility_252d_rank",
+        "per_ticker": {
+          "XLB": {
+            "first_date": "2005-01-03",
+            "last_date": "2026-07-27",
+            "rows": 5424
+          },
+          "XLC": {
+            "first_date": "2019-06-20",
+            "last_date": "2026-07-27",
+            "rows": 1784
+          },
+          "XLE": {
+            "first_date": "2005-01-03",
+            "last_date": "2026-07-23",
+            "rows": 5422
+          },
+          "XLF": {
+            "first_date": "2005-01-03",
+            "last_date": "2026-07-27",
+            "rows": 5424
+          },
+          "XLI": {
+            "first_date": "2005-01-03",
+            "last_date": "2026-07-27",
+            "rows": 5424
+          },
+          "XLK": {
+            "first_date": "2005-01-03",
+            "last_date": "2026-07-27",
+            "rows": 5424
+          },
+          "XLP": {
+            "first_date": "2005-01-03",
+            "last_date": "2026-07-27",
+            "rows": 5424
+          },
+          "XLRE": {
+            "first_date": "2016-10-07",
+            "last_date": "2026-07-23",
+            "rows": 2460
+          },
+          "XLU": {
+            "first_date": "2005-01-03",
+            "last_date": "2026-07-27",
+            "rows": 5424
+          },
+          "XLV": {
+            "first_date": "2005-01-03",
+            "last_date": "2026-07-27",
+            "rows": 5424
+          },
+          "XLY": {
+            "first_date": "2005-01-03",
+            "last_date": "2026-07-27",
+            "rows": 5424
+          }
+        },
+        "winsorized_values_clipped": 10848
+      },
+      "market_beta_252d": {
+        "first_date": "2005-01-03",
+        "last_date": "2026-07-27",
+        "min_periods": 252,
+        "non_null_and_feature_ready_rows": 20235,
+        "non_null_rows": 53058,
+        "normalized_column": "market_beta_252d_rank",
+        "per_ticker": {
+          "XLB": {
+            "first_date": "2005-01-03",
+            "last_date": "2026-07-27",
+            "rows": 5424
+          },
+          "XLC": {
+            "first_date": "2019-06-20",
+            "last_date": "2026-07-27",
+            "rows": 1784
+          },
+          "XLE": {
+            "first_date": "2005-01-03",
+            "last_date": "2026-07-23",
+            "rows": 5422
+          },
+          "XLF": {
+            "first_date": "2005-01-03",
+            "last_date": "2026-07-27",
+            "rows": 5424
+          },
+          "XLI": {
+            "first_date": "2005-01-03",
+            "last_date": "2026-07-27",
+            "rows": 5424
+          },
+          "XLK": {
+            "first_date": "2005-01-03",
+            "last_date": "2026-07-27",
+            "rows": 5424
+          },
+          "XLP": {
+            "first_date": "2005-01-03",
+            "last_date": "2026-07-27",
+            "rows": 5424
+          },
+          "XLRE": {
+            "first_date": "2016-10-07",
+            "last_date": "2026-07-23",
+            "rows": 2460
+          },
+          "XLU": {
+            "first_date": "2005-01-03",
+            "last_date": "2026-07-27",
+            "rows": 5424
+          },
+          "XLV": {
+            "first_date": "2005-01-03",
+            "last_date": "2026-07-27",
+            "rows": 5424
+          },
+          "XLY": {
+            "first_date": "2005-01-03",
+            "last_date": "2026-07-27",
+            "rows": 5424
+          }
+        },
+        "winsorized_values_clipped": 10848
+      },
+      "momentum_126d_rank_x_curve_inverted": {
+        "first_date": "2004-07-06",
+        "last_date": "2026-07-27",
+        "min_periods": 126,
+        "non_null_and_feature_ready_rows": 20324,
+        "non_null_rows": 54446,
+        "normalized_column": "momentum_126d_rank_x_curve_inverted_rank",
+        "per_ticker": {
+          "XLB": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLC": {
+            "first_date": "2018-12-18",
+            "last_date": "2026-07-27",
+            "rows": 1910
+          },
+          "XLE": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5549
+          },
+          "XLF": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLI": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLK": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLP": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLRE": {
+            "first_date": "2016-04-11",
+            "last_date": "2026-07-27",
+            "rows": 2587
+          },
+          "XLU": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLV": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLY": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          }
+        },
+        "winsorized_values_clipped": 0
+      },
+      "momentum_126d_rank_x_tight_conditions": {
+        "first_date": "2004-07-06",
+        "last_date": "2026-07-27",
+        "min_periods": 126,
+        "non_null_and_feature_ready_rows": 20324,
+        "non_null_rows": 54446,
+        "normalized_column": "momentum_126d_rank_x_tight_conditions_rank",
+        "per_ticker": {
+          "XLB": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLC": {
+            "first_date": "2018-12-18",
+            "last_date": "2026-07-27",
+            "rows": 1910
+          },
+          "XLE": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5549
+          },
+          "XLF": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLI": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLK": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLP": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLRE": {
+            "first_date": "2016-04-11",
+            "last_date": "2026-07-27",
+            "rows": 2587
+          },
+          "XLU": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLV": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLY": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          }
+        },
+        "winsorized_values_clipped": 0
+      },
+      "momentum_252_21d": {
+        "first_date": "2005-01-03",
+        "last_date": "2026-07-27",
+        "min_periods": 253,
+        "non_null_and_feature_ready_rows": 20235,
+        "non_null_rows": 53062,
+        "normalized_column": "momentum_252_21d_rank",
+        "per_ticker": {
+          "XLB": {
+            "first_date": "2005-01-03",
+            "last_date": "2026-07-27",
+            "rows": 5424
+          },
+          "XLC": {
+            "first_date": "2019-06-20",
+            "last_date": "2026-07-27",
+            "rows": 1784
+          },
+          "XLE": {
+            "first_date": "2005-01-03",
+            "last_date": "2026-07-27",
+            "rows": 5424
+          },
+          "XLF": {
+            "first_date": "2005-01-03",
+            "last_date": "2026-07-27",
+            "rows": 5424
+          },
+          "XLI": {
+            "first_date": "2005-01-03",
+            "last_date": "2026-07-27",
+            "rows": 5424
+          },
+          "XLK": {
+            "first_date": "2005-01-03",
+            "last_date": "2026-07-27",
+            "rows": 5424
+          },
+          "XLP": {
+            "first_date": "2005-01-03",
+            "last_date": "2026-07-27",
+            "rows": 5424
+          },
+          "XLRE": {
+            "first_date": "2016-10-07",
+            "last_date": "2026-07-27",
+            "rows": 2462
+          },
+          "XLU": {
+            "first_date": "2005-01-03",
+            "last_date": "2026-07-27",
+            "rows": 5424
+          },
+          "XLV": {
+            "first_date": "2005-01-03",
+            "last_date": "2026-07-27",
+            "rows": 5424
+          },
+          "XLY": {
+            "first_date": "2005-01-03",
+            "last_date": "2026-07-27",
+            "rows": 5424
+          }
+        },
+        "winsorized_values_clipped": 10848
+      },
+      "momentum_acceleration_21_126d": {
+        "first_date": "2004-07-06",
+        "last_date": "2026-07-27",
+        "min_periods": 127,
+        "non_null_and_feature_ready_rows": 20324,
+        "non_null_rows": 54446,
+        "normalized_column": "momentum_acceleration_21_126d_rank",
+        "per_ticker": {
+          "XLB": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLC": {
+            "first_date": "2018-12-18",
+            "last_date": "2026-07-27",
+            "rows": 1910
+          },
+          "XLE": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5549
+          },
+          "XLF": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLI": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLK": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLP": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLRE": {
+            "first_date": "2016-04-11",
+            "last_date": "2026-07-27",
+            "rows": 2587
+          },
+          "XLU": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLV": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLY": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          }
+        },
+        "winsorized_values_clipped": 11100
+      },
+      "pca_loading_pc1_252d": {
+        "first_date": "2005-02-01",
+        "last_date": "2026-07-27",
+        "min_periods": 252,
+        "non_null_and_feature_ready_rows": 20228,
+        "non_null_rows": 52858,
+        "normalized_column": "pca_loading_pc1_252d_rank",
+        "per_ticker": {
+          "XLB": {
+            "first_date": "2005-02-01",
+            "last_date": "2026-07-27",
+            "rows": 5404
+          },
+          "XLC": {
+            "first_date": "2019-07-01",
+            "last_date": "2026-07-27",
+            "rows": 1777
+          },
+          "XLE": {
+            "first_date": "2005-02-01",
+            "last_date": "2026-07-27",
+            "rows": 5404
+          },
+          "XLF": {
+            "first_date": "2005-02-01",
+            "last_date": "2026-07-27",
+            "rows": 5404
+          },
+          "XLI": {
+            "first_date": "2005-02-01",
+            "last_date": "2026-07-27",
+            "rows": 5404
+          },
+          "XLK": {
+            "first_date": "2005-02-01",
+            "last_date": "2026-07-27",
+            "rows": 5404
+          },
+          "XLP": {
+            "first_date": "2005-02-01",
+            "last_date": "2026-07-27",
+            "rows": 5404
+          },
+          "XLRE": {
+            "first_date": "2016-11-01",
+            "last_date": "2026-07-27",
+            "rows": 2445
+          },
+          "XLU": {
+            "first_date": "2005-02-01",
+            "last_date": "2026-07-27",
+            "rows": 5404
+          },
+          "XLV": {
+            "first_date": "2005-02-01",
+            "last_date": "2026-07-27",
+            "rows": 5404
+          },
+          "XLY": {
+            "first_date": "2005-02-01",
+            "last_date": "2026-07-27",
+            "rows": 5404
+          }
+        },
+        "winsorized_values_clipped": 10808
+      },
+      "pca_loading_pc2_252d": {
+        "first_date": "2005-02-01",
+        "last_date": "2026-07-27",
+        "min_periods": 252,
+        "non_null_and_feature_ready_rows": 20228,
+        "non_null_rows": 52858,
+        "normalized_column": "pca_loading_pc2_252d_rank",
+        "per_ticker": {
+          "XLB": {
+            "first_date": "2005-02-01",
+            "last_date": "2026-07-27",
+            "rows": 5404
+          },
+          "XLC": {
+            "first_date": "2019-07-01",
+            "last_date": "2026-07-27",
+            "rows": 1777
+          },
+          "XLE": {
+            "first_date": "2005-02-01",
+            "last_date": "2026-07-27",
+            "rows": 5404
+          },
+          "XLF": {
+            "first_date": "2005-02-01",
+            "last_date": "2026-07-27",
+            "rows": 5404
+          },
+          "XLI": {
+            "first_date": "2005-02-01",
+            "last_date": "2026-07-27",
+            "rows": 5404
+          },
+          "XLK": {
+            "first_date": "2005-02-01",
+            "last_date": "2026-07-27",
+            "rows": 5404
+          },
+          "XLP": {
+            "first_date": "2005-02-01",
+            "last_date": "2026-07-27",
+            "rows": 5404
+          },
+          "XLRE": {
+            "first_date": "2016-11-01",
+            "last_date": "2026-07-27",
+            "rows": 2445
+          },
+          "XLU": {
+            "first_date": "2005-02-01",
+            "last_date": "2026-07-27",
+            "rows": 5404
+          },
+          "XLV": {
+            "first_date": "2005-02-01",
+            "last_date": "2026-07-27",
+            "rows": 5404
+          },
+          "XLY": {
+            "first_date": "2005-02-01",
+            "last_date": "2026-07-27",
+            "rows": 5404
+          }
+        },
+        "winsorized_values_clipped": 10808
+      },
+      "pca_loading_pc3_252d": {
+        "first_date": "2005-02-01",
+        "last_date": "2026-07-27",
+        "min_periods": 252,
+        "non_null_and_feature_ready_rows": 20228,
+        "non_null_rows": 52858,
+        "normalized_column": "pca_loading_pc3_252d_rank",
+        "per_ticker": {
+          "XLB": {
+            "first_date": "2005-02-01",
+            "last_date": "2026-07-27",
+            "rows": 5404
+          },
+          "XLC": {
+            "first_date": "2019-07-01",
+            "last_date": "2026-07-27",
+            "rows": 1777
+          },
+          "XLE": {
+            "first_date": "2005-02-01",
+            "last_date": "2026-07-27",
+            "rows": 5404
+          },
+          "XLF": {
+            "first_date": "2005-02-01",
+            "last_date": "2026-07-27",
+            "rows": 5404
+          },
+          "XLI": {
+            "first_date": "2005-02-01",
+            "last_date": "2026-07-27",
+            "rows": 5404
+          },
+          "XLK": {
+            "first_date": "2005-02-01",
+            "last_date": "2026-07-27",
+            "rows": 5404
+          },
+          "XLP": {
+            "first_date": "2005-02-01",
+            "last_date": "2026-07-27",
+            "rows": 5404
+          },
+          "XLRE": {
+            "first_date": "2016-11-01",
+            "last_date": "2026-07-27",
+            "rows": 2445
+          },
+          "XLU": {
+            "first_date": "2005-02-01",
+            "last_date": "2026-07-27",
+            "rows": 5404
+          },
+          "XLV": {
+            "first_date": "2005-02-01",
+            "last_date": "2026-07-27",
+            "rows": 5404
+          },
+          "XLY": {
+            "first_date": "2005-02-01",
+            "last_date": "2026-07-27",
+            "rows": 5404
+          }
+        },
+        "winsorized_values_clipped": 10808
+      },
+      "vol_scaled_momentum_126d": {
+        "first_date": "2004-07-06",
+        "last_date": "2026-07-27",
+        "min_periods": 126,
+        "non_null_and_feature_ready_rows": 20324,
+        "non_null_rows": 54444,
+        "normalized_column": "vol_scaled_momentum_126d_rank",
+        "per_ticker": {
+          "XLB": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLC": {
+            "first_date": "2018-12-18",
+            "last_date": "2026-07-27",
+            "rows": 1910
+          },
+          "XLE": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-23",
+            "rows": 5548
+          },
+          "XLF": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLI": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLK": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLP": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLRE": {
+            "first_date": "2016-04-11",
+            "last_date": "2026-07-23",
+            "rows": 2586
+          },
+          "XLU": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLV": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLY": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          }
+        },
+        "winsorized_values_clipped": 11100
+      },
+      "volatility_126d": {
+        "first_date": "2004-07-06",
+        "last_date": "2026-07-27",
+        "min_periods": 126,
+        "non_null_and_feature_ready_rows": 20324,
+        "non_null_rows": 54444,
+        "normalized_column": "volatility_126d_rank",
+        "per_ticker": {
+          "XLB": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLC": {
+            "first_date": "2018-12-18",
+            "last_date": "2026-07-27",
+            "rows": 1910
+          },
+          "XLE": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-23",
+            "rows": 5548
+          },
+          "XLF": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLI": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLK": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLP": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLRE": {
+            "first_date": "2016-04-11",
+            "last_date": "2026-07-23",
+            "rows": 2586
+          },
+          "XLU": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLV": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLY": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          }
+        },
+        "winsorized_values_clipped": 11100
+      },
+      "volatility_ratio_21_126d": {
+        "first_date": "2004-07-06",
+        "last_date": "2026-07-27",
+        "min_periods": 126,
+        "non_null_and_feature_ready_rows": 20324,
+        "non_null_rows": 54444,
+        "normalized_column": "volatility_ratio_21_126d_rank",
+        "per_ticker": {
+          "XLB": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLC": {
+            "first_date": "2018-12-18",
+            "last_date": "2026-07-27",
+            "rows": 1910
+          },
+          "XLE": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-23",
+            "rows": 5548
+          },
+          "XLF": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLI": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLK": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLP": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLRE": {
+            "first_date": "2016-04-11",
+            "last_date": "2026-07-23",
+            "rows": 2586
+          },
+          "XLU": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLV": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          },
+          "XLY": {
+            "first_date": "2004-07-06",
+            "last_date": "2026-07-27",
+            "rows": 5550
+          }
+        },
+        "winsorized_values_clipped": 11100
+      }
+    },
+    "kept_features": 20,
+    "median_cross_section_when_all_features_available": 11,
+    "min_cross_section_when_all_features_available": 9,
+    "model_feature_columns": [
+      "momentum_252_21d_rank",
+      "momentum_acceleration_21_126d_rank",
+      "distance_from_252d_high_rank",
+      "volatility_126d_rank",
+      "volatility_ratio_21_126d_rank",
+      "downside_volatility_63d_rank",
+      "vol_scaled_momentum_126d_rank",
+      "market_beta_252d_rank",
+      "idiosyncratic_volatility_252d_rank",
+      "bab_shrunk_beta_rank",
+      "beta_dgs10_change_126d_rank",
+      "beta_nfci_change_126d_rank",
+      "beta_oil_return_126d_rank",
+      "beta_usd_return_126d_rank",
+      "pca_loading_pc1_252d_rank",
+      "pca_loading_pc2_252d_rank",
+      "pca_loading_pc3_252d_rank",
+      "momentum_126d_rank_x_tight_conditions_rank",
+      "bab_shrunk_beta_rank_x_tight_conditions_rank",
+      "momentum_126d_rank_x_curve_inverted_rank"
+    ],
+    "panel_feature_ready_rows": 20324,
+    "rejected_features": 2,
+    "rows": 55834
+  },
+  "environment": {
+    "numpy": "2.5.1",
+    "pandas": "3.0.3",
+    "pyarrow": "25.0.0",
+    "python": "3.12.13"
+  },
+  "generated_at_utc": "2026-07-29T23:59:00.556686Z",
+  "git_worktree_clean_at_build": false,
+  "inputs": {
+    "analysis_panel": {
+      "path": "data/processed/analysis_panel_20260728T231348Z_3e20edfcadc8.parquet",
+      "sha256": "b5c565808ab57b543585c8f42cac99883982898009a452115796abaabbc47ef3"
+    },
+    "feature_registry": {
+      "path": "config/features.toml",
+      "sha256": "85e0c76ea25b892621da9f87c0d1c64fbd46c44d96b5b1b6bc74f626e30ed8b4",
+      "version": 1
+    },
+    "raw_manifest": {
+      "path": "data/raw/manifests/20260728T231348Z.json",
+      "sha256": "8643e935c3b1fb5702883a863cb5138d36ca2a3c98f4208d7150cb260c80399b",
+      "snapshot_id": "20260728T231348Z"
+    }
+  },
+  "output": {
+    "coverage_path": "data/processed/feature_matrix_20260728T231348Z_3e20edfcadc8.coverage.json",
+    "coverage_sha256": "c4e11d9ac7684f322dcea2cfd41d4ca73aebda95293b54355cd63a7d4ef3e801",
+    "docs_path": "docs/DAY3_FEATURES.md",
+    "path": "data/processed/feature_matrix_20260728T231348Z_3e20edfcadc8.parquet",
+    "schema_path": "data/processed/feature_matrix_20260728T231348Z_3e20edfcadc8.schema.json",
+    "schema_sha256": "859ce7995d1c946dfd88a03b8c5a65b2a091e5afdc9c0ee5eee65a18437b6888",
+    "sha256": "c4eff4a9e17d86f95161a270774229ebd3612bb211fd009abd04302259f0debe"
+  },
+  "schema_version": 1
+}
