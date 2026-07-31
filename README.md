@@ -11,7 +11,7 @@ Can market-observable macro and financial-condition signals improve 21-trading-d
 relative-return forecasts across the 11 Select Sector SPDR ETFs beyond a
 price-momentum baseline?
 
-The first candidate model will rank sectors using:
+The completed model comparison ranks sectors using:
 
 - 1-, 3-, and 6-month sector momentum and realized volatility;
 - the Treasury curve, inflation expectations, US dollar, oil, broad financial
@@ -24,6 +24,15 @@ Sharpe ratio, and drawdown will carry more weight than daily IC alone.
 
 See [docs/PROJECT_CHARTER.md](docs/PROJECT_CHARTER.md) for the hypotheses and
 evaluation plan.
+
+## Headline result
+
+The macro extension is **not supported** under the preregistered decision rule.
+Macro-aware models beat the selected price-only model in only 2 of 4
+development folds. On the untouched 2025-2026 holdout, price-only Elastic Net
+also beats macro Elastic Net on rank IC (0.128 versus 0.066) and 5-bp net
+portfolio Sharpe (0.959 versus 0.063). The macro portfolio remains slightly
+positive after costs, but that is not enough to claim incremental value.
 
 ## Day 1 status
 
@@ -50,6 +59,24 @@ commit `3c132ad`. It contains 55,834 ETF-date rows and 127 columns, with 20,324
 feature-ready rows and 20,095 training-ready rows. See
 [docs/DAY2_DATA_QUALITY.md](docs/DAY2_DATA_QUALITY.md) for the quality results
 and limitations.
+
+## Day 3 and Day 4 status
+
+- [x] Feature dictionary, 12-minus-1 momentum, macro interactions, and causal
+  readiness rules implemented.
+- [x] Six-month momentum, price-only Elastic Net, macro Elastic Net, and
+  LightGBM compared on the same information set.
+- [x] Date-grouped expanding folds, 21-session purge, nested tuning, and an
+  untouched 2025-2026 holdout implemented.
+- [x] Non-overlapping 21-session top-three/bottom-three portfolio with 2/5/10
+  bps costs, turnover, drawdown, and realized-beta checks implemented.
+- [x] Out-of-sample residual tests, coefficient stability, permutation
+  importance, figures, hashes, and append-only experiment audit implemented.
+- [x] Ten-slide Day 5 deck and four-member run of show prepared.
+
+See [docs/DAY3_DAY4_COMPLETION.md](docs/DAY3_DAY4_COMPLETION.md) for the
+acceptance evidence and [docs/DAY5_RUN_OF_SHOW.md](docs/DAY5_RUN_OF_SHOW.md)
+for the presentation handoff.
 
 ## Repository map
 
@@ -136,6 +163,45 @@ The Zstandard-compressed Parquet panel, schema, and quality report are written
 to `data/processed/` and ignored by Git. A lightweight derived manifest is
 committed under `data/derived/manifests/`; it records the producing Git commit,
 input hashes, parameters, environment, and output hash.
+
+## Run the complete Day 3 and Day 4 research build
+
+```powershell
+.\.venv\Scripts\python.exe scripts\run_research.py `
+  --panel data\processed\analysis_panel_20260728T231348Z_3c132ad1f29e.parquet `
+  --manifest data\raw\manifests\20260728T231348Z.json
+```
+
+This one command writes:
+
+- the feature manifest, screening audit, fold manifest, selected parameters,
+  and append-only experiment log under `reports/results/`;
+- fold-level OOS predictions, residuals, and daily portfolio paths under
+  `data/processed/`;
+- signal, portfolio, cost, residual, and hypothesis-decision tables under
+  `reports/results/`;
+- presentation-ready figures under `reports/figures/`; and
+- a run manifest containing the input snapshot, Git commit, complete modeling
+  and backtest configuration, and output SHA-256 hashes.
+
+Figures alone can be regenerated without refitting:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\render_research_figures.py `
+  --panel data\processed\analysis_panel_20260728T231348Z_3c132ad1f29e.parquet
+```
+
+## Final deliverables
+
+- [Written report](reports/final/MMF1927_Sector_Rotation_Report.docx) and
+  [static report PDF](reports/final/MMF1927_Sector_Rotation_Report.pdf)
+- [Ten-slide Day 5 deck](reports/final/MMF1927_Sector_Rotation_Day5.pptx) and
+  [static presentation PDF](reports/final/MMF1927_Sector_Rotation_Day5.pdf)
+- [Four-member speaking and Q&A handoff](docs/DAY5_RUN_OF_SHOW.md)
+
+Replace the Member 1–4 placeholders with the four course-registration names
+before submission. The presentation has four equal three-minute speaking
+blocks and source-tagged speaker notes.
 
 ## Collaboration rules
 

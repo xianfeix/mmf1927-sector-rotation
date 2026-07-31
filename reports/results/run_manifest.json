@@ -1,0 +1,81 @@
+{
+  "backtest_configuration": {
+    "beta_hedge_threshold": 0.2,
+    "gross_exposure": 1.0,
+    "primary_transaction_cost_bps": 5,
+    "rebalance_trading_days": 21,
+    "top_n": 3,
+    "transaction_cost_sensitivity_bps": [
+      2,
+      5,
+      10
+    ]
+  },
+  "config_file": "config/project.toml",
+  "config_sha256": "7f10abcd73ea4df1c433008b781159ddbc61904021cd5bfcea30b5c5a308ae0d",
+  "created_at_utc": "2026-07-30T23:57:06.955396+00:00",
+  "figures_directory": "reports\\figures",
+  "git_commit": "5681ac034269ccff55e1010770493b72c3b37d9a",
+  "input_panel": "data\\processed\\analysis_panel_20260728T231348Z_3c132ad1f29e.parquet",
+  "input_panel_sha256": "b5c565808ab57b543585c8f42cac99883982898009a452115796abaabbc47ef3",
+  "last_diagnostics_refresh_utc": "2026-07-30T23:59:59.945814+00:00",
+  "modeling_configuration": {
+    "correlation_threshold": 0.9,
+    "development_start": "2019-02-12",
+    "elastic_alpha_grid": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1
+    ],
+    "elastic_l1_ratio_grid": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "holdout_start": "2025-01-02",
+    "model_tie_ic_tolerance": 0.005,
+    "outer_test_years": [
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "purge_trading_days": 21,
+    "random_seed": 1927
+  },
+  "output_sha256": {
+    "reports\\figures\\cost_sensitivity.png": "b9c32d8e3a166c718bdfd9c8d9b51d921f464f7a856947ef33eecb218df11137",
+    "reports\\figures\\cumulative_returns.png": "8a76d367d0f646115abbf71b89243a0da21650ba2ab55eabba3977f252699ac0",
+    "reports\\figures\\cv_folds.png": "39beb34153e2f3a8d521aedb1057fe451c3a5000912691aa57dac6df88421b7e",
+    "reports\\figures\\drawdown.png": "7e0024d97c51ad46bfbe80e65e75dc7df112de9441a0510edd793945183c6c4e",
+    "reports\\figures\\feature_importance.png": "0c73fd861564bfe248fbd699d161cda85e93bbb98c90113faeb7a36c17917c82",
+    "reports\\figures\\macro_feature_correlation.png": "f4390f3bbdcdb2f475dbef540fa3a5fc66d0ca337a805630578ea186a4568f8b",
+    "reports\\figures\\model_ic_by_fold.png": "99996a103e70a5c26cc6dca37ce9d2c6e64ad7b71eaecada43137dd7b30de96d",
+    "reports\\figures\\residual_acf.png": "f599fc7da224ac4ab82855a81dbcf8b244e6e24357bc047477aa32e6b051b860",
+    "reports\\figures\\sample_timeline.png": "0aa7e1351ff44e2d1dc9b2b346e3933649c4cf1b6eb94cbb3d0b1fd63a3922ec",
+    "reports\\results\\elastic_coefficients.csv": "6f29ce9dc6d72b3559553f1b06f14e0a57163ccbc67f9edb77bbdab9b94532aa",
+    "reports\\results\\experiment_log.csv": "316c81200008b1a6d9d9e171d137c0918bad9dec96ea77de03d20c0ae8045fae",
+    "reports\\results\\feature_manifest.csv": "1961763d61b5121051474551888bc6c67a20b9c145f3ed3559cc54fdafddaa79",
+    "reports\\results\\feature_screening_drops.csv": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+    "reports\\results\\fold_manifest.csv": "97c68daf22648fa2bca7e5d35d1aa1feb3eaf9254877f0df1974967c92c2bd0a",
+    "reports\\results\\headline_summary.json": "5205161c479634fe3b2f981d4d6afa0461c8f61ab49d023b8469bc256d0586be",
+    "reports\\results\\lightgbm_feature_importance.csv": "7b627d02c0637d9c2f8c26cf59905f47ba3c2e5faa4a510acaf1af12a9da008a",
+    "reports\\results\\model_selection.json": "1c02ce552c7ec332a58de8c7a86fc8723b230abe2bfd1f6b1de6e348ef1a0e34",
+    "reports\\results\\portfolio_metrics.csv": "763cf0415b7eaee8104ac17eb7fa9576b91285d2098c4a2b1a5006622ad023b1",
+    "reports\\results\\portfolio_periods.csv": "b1d16361993367028449ea448ad6317362ded83df9967a0104de93b4a6d2580d",
+    "reports\\results\\residual_diagnostics_by_ticker.csv": "834dea82a97d39121152474baff43bde3039cff04ca15473718559f784b511b6",
+    "reports\\results\\residual_diagnostics_pooled.csv": "3c9bdd419239b8a57a23bce96b8e925b309df6837f98644b735305115f3f235f",
+    "reports\\results\\residual_interpretation.json": "a126786ec680dc2e3439fc7dd4ce5a60e26e31d558d29d1b3da835a8e47c79f2",
+    "reports\\results\\sample_summary.json": "ef2ca0edc7a7f8ed9d1cb017ca68ba7dbd7a9dcf0c2345e553609e96865df1f8",
+    "reports\\results\\selected_parameters.csv": "0419aff3355744cedd638bf183b15f9bd86abb3439ff00ede96b0c71a51751fe",
+    "reports\\results\\signal_metrics.csv": "6552c0fdf363bad36828907d4b39e62c74ebe49e06bf3535f5361f78f00f89cb"
+  },
+  "primary_transaction_cost_bps": 5,
+  "raw_manifest": "data\\raw\\manifests\\20260728T231348Z.json",
+  "results_directory": "reports\\results",
+  "schema_version": 1,
+  "selected_macro_model": "elastic_macro",
+  "selected_model": "elastic_macro",
+  "selected_price_model": "elastic_price"
+}

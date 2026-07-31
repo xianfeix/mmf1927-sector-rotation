@@ -1,27 +1,35 @@
 # Team
 
-## Current
+## Four-member roster
 
-| Role | Name | GitHub | Status |
+| Member | Course-registration name | GitHub | Status |
 | --- | --- | --- | --- |
-| Project initiator | To be confirmed | `xianfeix` | Active |
-| Teammate 2 | TBD | TBD | Recruiting |
-| Teammate 3 | TBD | TBD | Recruiting |
-| Teammate 4 | TBD | TBD | Recruiting |
+| Member 1 | REPLACE BEFORE SUBMISSION | `xianfeix` | Data and reproducibility owner |
+| Member 2 | REPLACE BEFORE SUBMISSION | REPLACE | Features and research owner |
+| Member 3 | REPLACE BEFORE SUBMISSION | REPLACE | Modeling and validation owner |
+| Member 4 | REPLACE BEFORE SUBMISSION | REPLACE | Portfolio and interpretation owner |
 
-Replace “To be confirmed” with the student's full course-registration name
-before sharing deliverables. All final slides, the repository, and the written
-report must use the same complete author list.
+The placeholders must be replaced with the four course-registration names
+before submission. The same complete author list must appear on the title
+slide, repository, README, report, and submission form.
 
-## Suggested ownership
+## Ownership and evidence
 
-Ownership coordinates work; it does not prevent cross-review.
+| Member | Primary responsibility | Evidence to maintain | Q&A lead |
+| --- | --- | --- | --- |
+| Member 1 | Accepted panel, sample definitions, point-in-time controls, target convention, rebuild instructions | Data timeline, universe table, quality summary, reproducibility check | Vendors, missingness, survivorship, macro availability, target timing |
+| Member 2 | Feature dictionary, paper-derived feature, macro interactions, feature cleaning and ablations | Feature table, paper method, correlation and price-versus-macro evidence | Economic rationale, feature construction, multicollinearity, macro timing |
+| Member 3 | Benchmarks, Elastic Net, LightGBM, nested purged walk-forward validation, importance | Fold diagram, model comparison, OOS predictions, coefficient and importance results | Hyperparameters, alternatives, leakage, overfitting, holdout design |
+| Member 4 | Portfolio engine, costs, risk metrics, residual diagnostics, narrative integration | Gross/net backtest, drawdown, turnover, diagnostics, final conclusion | Construction, neutrality, costs, performance, limitations, next steps |
 
-| Workstream | Suggested responsibility |
-| --- | --- |
-| Data and provenance | Raw pulls, manifests, point-in-time audit |
-| Cleaning and features | Calendar alignment, missingness, leakage tests |
-| Modeling | Baselines, walk-forward CV, model comparison |
-| Evaluation and presentation | Portfolio, costs, metrics, report/slides |
+Each member owns code or documentation in the assigned workstream, makes an
+attributable commit, reviews one other member's output, and can explain how the
+workstream connects to the full pipeline.
 
-Each member still needs an attributable contribution every session night.
+## Cross-review map
+
+- Member 1 reviews Member 3's fold dates and target timing.
+- Member 2 reviews Member 4's interpretation of feature and ablation evidence.
+- Member 3 reviews Member 1's as-of controls and Member 4's
+  prediction-to-portfolio linkage.
+- Member 4 reviews the final narrative for claims that exceed the evidence.

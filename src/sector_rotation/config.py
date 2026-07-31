@@ -7,6 +7,29 @@ from pathlib import Path
 
 
 @dataclass(frozen=True)
+class ModelingConfig:
+    development_start: date = date(2019, 2, 12)
+    holdout_start: date = date(2025, 1, 2)
+    outer_test_years: tuple[int, ...] = (2021, 2022, 2023, 2024)
+    purge_trading_days: int = 21
+    correlation_threshold: float = 0.90
+    model_tie_ic_tolerance: float = 0.005
+    random_seed: int = 1927
+    elastic_alpha_grid: tuple[float, ...] = (0.0001, 0.001, 0.01, 0.1)
+    elastic_l1_ratio_grid: tuple[float, ...] = (0.0, 0.5, 1.0)
+
+
+@dataclass(frozen=True)
+class BacktestConfig:
+    rebalance_trading_days: int = 21
+    top_n: int = 3
+    gross_exposure: float = 1.0
+    primary_transaction_cost_bps: int = 5
+    transaction_cost_sensitivity_bps: tuple[int, ...] = (2, 5, 10)
+    beta_hedge_threshold: float = 0.20
+
+
+@dataclass(frozen=True)
 class ProjectConfig:
     root: Path
     start_date: date
@@ -23,6 +46,8 @@ class ProjectConfig:
     winsor_lower: float = 0.01
     winsor_upper: float = 0.99
     price_tail_threshold: float = 0.40
+    modeling: ModelingConfig = field(default_factory=ModelingConfig)
+    backtest: BacktestConfig = field(default_factory=BacktestConfig)
 
     @property
     def price_tickers(self) -> tuple[str, ...]:
@@ -92,6 +117,85 @@ def load_config(path: str | Path = "config/project.toml") -> ProjectConfig:
     if price_tail_threshold <= 0:
         raise ValueError("price_tail_threshold must be positive")
 
+    modeling_raw = raw.get("modeling", {})
+    modeling = ModelingConfig(
+        development_start=date.fromisoformat(
+            modeling_raw.get("development_start", "2019-02-12")
+        ),
+        holdout_start=date.fromisoformat(
+            modeling_raw.get("holdout_start", "2025-01-02")
+        ),
+        outer_test_years=tuple(
+            int(year)
+            for year in modeling_raw.get(
+                "outer_test_years", [2021, 2022, 2023, 2024]
+            )
+        ),
+        purge_trading_days=int(
+            modeling_raw.get("purge_trading_days", horizon)
+        ),
+        correlation_threshold=float(
+            modeling_raw.get("correlation_threshold", 0.90)
+        ),
+        model_tie_ic_tolerance=float(
+            modeling_raw.get("model_tie_ic_tolerance", 0.005)
+        ),
+        random_seed=int(modeling_raw.get("random_seed", 1927)),
+        elastic_alpha_grid=tuple(
+            float(value)
+            for value in modeling_raw.get(
+                "elastic_alpha_grid", [0.0001, 0.001, 0.01, 0.1]
+            )
+        ),
+        elastic_l1_ratio_grid=tuple(
+            float(value)
+            for value in modeling_raw.get(
+                "elastic_l1_ratio_grid", [0.0, 0.5, 1.0]
+            )
+        ),
+    )
+    if modeling.development_start >= modeling.holdout_start:
+        raise ValueError("modeling.development_start must precede holdout_start")
+    if modeling.purge_trading_days < horizon:
+        raise ValueError(
+            "modeling.purge_trading_days must cover the target horizon"
+        )
+    if not 0 < modeling.correlation_threshold <= 1:
+        raise ValueError("modeling.correlation_threshold must be in (0, 1]")
+    if not modeling.outer_test_years:
+        raise ValueError("modeling.outer_test_years cannot be empty")
+
+    backtest_raw = raw.get("backtest", {})
+    backtest = BacktestConfig(
+        rebalance_trading_days=int(
+            backtest_raw.get("rebalance_trading_days", horizon)
+        ),
+        top_n=int(backtest_raw.get("top_n", 3)),
+        gross_exposure=float(backtest_raw.get("gross_exposure", 1.0)),
+        primary_transaction_cost_bps=int(
+            backtest_raw.get("primary_transaction_cost_bps", 5)
+        ),
+        transaction_cost_sensitivity_bps=tuple(
+            int(value)
+            for value in backtest_raw.get(
+                "transaction_cost_sensitivity_bps", [2, 5, 10]
+            )
+        ),
+        beta_hedge_threshold=float(
+            backtest_raw.get("beta_hedge_threshold", 0.20)
+        ),
+    )
+    if backtest.rebalance_trading_days <= 0:
+        raise ValueError("backtest.rebalance_trading_days must be positive")
+    if backtest.top_n <= 0 or 2 * backtest.top_n > len(universe):
+        raise ValueError("backtest.top_n is incompatible with the universe")
+    if backtest.gross_exposure <= 0:
+        raise ValueError("backtest.gross_exposure must be positive")
+    if backtest.primary_transaction_cost_bps < 0:
+        raise ValueError("Transaction costs cannot be negative")
+    if any(value < 0 for value in backtest.transaction_cost_sensitivity_bps):
+        raise ValueError("Transaction-cost sensitivities cannot be negative")
+
     return ProjectConfig(
         root=config_path.parent.parent,
         start_date=start_date,
@@ -108,4 +212,6 @@ def load_config(path: str | Path = "config/project.toml") -> ProjectConfig:
         winsor_lower=winsor_lower,
         winsor_upper=winsor_upper,
         price_tail_threshold=price_tail_threshold,
+        modeling=modeling,
+        backtest=backtest,
     )

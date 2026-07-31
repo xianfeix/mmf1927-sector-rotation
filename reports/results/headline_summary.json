@@ -1,0 +1,19 @@
+{
+  "conclusion": "Macro extension not supported under the preregistered rule; report the mixed or negative result.",
+  "development_mean_rank_ic": {
+    "elastic_macro": 0.01414898005099745,
+    "elastic_price": 0.008159958652828925,
+    "lightgbm_macro": 0.012870873233391898,
+    "momentum_126d": 0.00612537956899311
+  },
+  "macro_development_fold_wins": 2,
+  "macro_development_folds": 4,
+  "macro_holdout_ic_improves": false,
+  "macro_holdout_net_sharpe_improves": false,
+  "macro_hypothesis_supported": false,
+  "selected_macro_model": "elastic_macro",
+  "selected_model": "elastic_macro",
+  "selected_price_model": "elastic_price",
+  "selection_metric": "mean outer-fold rank IC",
+  "simpler_model_tolerance": 0.005
+}

@@ -1,0 +1,11 @@
+{
+  "classification": "inconclusive residual structure",
+  "decision": "Report the diagnostics and do not trade a secondary residual signal without a new preregistered out-of-sample test.",
+  "diagnostic_sample_dates": 65,
+  "diagnostic_sample_rows": 715,
+  "diagnostic_sampling": "One date every 21 OOS sessions within each fold to avoid mechanical dependence from overlapping labels.",
+  "heteroskedasticity_detected": false,
+  "non_normality_detected": true,
+  "selected_model": "elastic_macro",
+  "tickers_with_fdr_significant_autocorrelation": 0
+}

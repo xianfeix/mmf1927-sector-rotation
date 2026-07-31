@@ -1,0 +1,286 @@
+run_id,fold,model,inner_mean_rank_ic,parameters,status,selection_metric,information_set,error,selected
+legacy_pre_audit_log,year_2021,elastic_price,0.0937193025985044,"{""alpha"": 0.01, ""l1_ratio"": 0.5}",completed,inner mean rank IC,,,
+legacy_pre_audit_log,year_2021,elastic_macro,0.0557471264367816,"{""alpha"": 0.01, ""l1_ratio"": 1.0}",completed,inner mean rank IC,,,
+legacy_pre_audit_log,year_2021,lightgbm_macro,0.0343260188087774,"{""learning_rate"": 0.03, ""max_depth"": 4, ""min_child_samples"": 80, ""n_estimators"": 300, ""num_leaves"": 15, ""reg_lambda"": 10.0}",completed,inner mean rank IC,,,
+legacy_pre_audit_log,year_2022,elastic_price,0.0,"{""alpha"": 0.1, ""l1_ratio"": 1.0}",completed,inner mean rank IC,,,
+legacy_pre_audit_log,year_2022,elastic_macro,0.0,"{""alpha"": 0.1, ""l1_ratio"": 1.0}",completed,inner mean rank IC,,,
+legacy_pre_audit_log,year_2022,lightgbm_macro,-0.0506438344819375,"{""learning_rate"": 0.03, ""max_depth"": 3, ""min_child_samples"": 100, ""n_estimators"": 200, ""num_leaves"": 7, ""reg_lambda"": 5.0}",completed,inner mean rank IC,,,
+legacy_pre_audit_log,year_2023,elastic_price,0.0,"{""alpha"": 0.1, ""l1_ratio"": 1.0}",completed,inner mean rank IC,,,
+legacy_pre_audit_log,year_2023,elastic_macro,0.0516129032258064,"{""alpha"": 0.01, ""l1_ratio"": 0.5}",completed,inner mean rank IC,,,
+legacy_pre_audit_log,year_2023,lightgbm_macro,0.0202116810648244,"{""learning_rate"": 0.03, ""max_depth"": 3, ""min_child_samples"": 100, ""n_estimators"": 200, ""num_leaves"": 7, ""reg_lambda"": 5.0}",completed,inner mean rank IC,,,
+legacy_pre_audit_log,year_2024,elastic_price,0.0,"{""alpha"": 0.1, ""l1_ratio"": 1.0}",completed,inner mean rank IC,,,
+legacy_pre_audit_log,year_2024,elastic_macro,0.02530438088378,"{""alpha"": 0.1, ""l1_ratio"": 0.0}",completed,inner mean rank IC,,,
+legacy_pre_audit_log,year_2024,lightgbm_macro,-0.0369650744860461,"{""learning_rate"": 0.03, ""max_depth"": 4, ""min_child_samples"": 80, ""n_estimators"": 300, ""num_leaves"": 15, ""reg_lambda"": 10.0}",completed,inner mean rank IC,,,
+legacy_pre_audit_log,holdout_2025_2026,elastic_price,0.0691554088107812,"{""alpha"": 0.001, ""l1_ratio"": 1.0}",completed,inner mean rank IC,,,
+legacy_pre_audit_log,holdout_2025_2026,elastic_macro,0.0331874090170678,"{""alpha"": 0.001, ""l1_ratio"": 1.0}",completed,inner mean rank IC,,,
+legacy_pre_audit_log,holdout_2025_2026,lightgbm_macro,0.0301673130558078,"{""learning_rate"": 0.05, ""max_depth"": 3, ""min_child_samples"": 120, ""n_estimators"": 150, ""num_leaves"": 7, ""reg_lambda"": 10.0}",completed,inner mean rank IC,,,
+2026-07-30T23:37:06.403257+00:00,year_2021,elastic_price,-0.1005747126436781,"{""alpha"": 0.0001, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2021,elastic_price,-0.0944618599791013,"{""alpha"": 0.0001, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2021,elastic_price,-0.0882967607105538,"{""alpha"": 0.0001, ""l1_ratio"": 1.0}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2021,elastic_price,-0.1005224660397074,"{""alpha"": 0.001, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2021,elastic_price,-0.0628526645768025,"{""alpha"": 0.001, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2021,elastic_price,-0.0079937304075235,"{""alpha"": 0.001, ""l1_ratio"": 1.0}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2021,elastic_price,-0.0978056426332288,"{""alpha"": 0.01, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2021,elastic_price,0.0937193025985044,"{""alpha"": 0.01, ""l1_ratio"": 0.5}",completed,,price_only,,True
+2026-07-30T23:37:06.403257+00:00,year_2021,elastic_price,0.0557471264367816,"{""alpha"": 0.01, ""l1_ratio"": 1.0}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2021,elastic_price,-0.0628526645768025,"{""alpha"": 0.1, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2021,elastic_price,0.0,"{""alpha"": 0.1, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2021,elastic_price,0.0,"{""alpha"": 0.1, ""l1_ratio"": 1.0}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2021,elastic_macro,-0.1009404388714733,"{""alpha"": 0.0001, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2021,elastic_macro,-0.107889237199582,"{""alpha"": 0.0001, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2021,elastic_macro,-0.1036572622779519,"{""alpha"": 0.0001, ""l1_ratio"": 1.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2021,elastic_macro,-0.1022988505747126,"{""alpha"": 0.001, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2021,elastic_macro,-0.0634273772204807,"{""alpha"": 0.001, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2021,elastic_macro,-0.023667711598746,"{""alpha"": 0.001, ""l1_ratio"": 1.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2021,elastic_macro,-0.0946708463949843,"{""alpha"": 0.01, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2021,elastic_macro,0.0207731344834275,"{""alpha"": 0.01, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2021,elastic_macro,0.0557471264367816,"{""alpha"": 0.01, ""l1_ratio"": 1.0}",completed,,price_and_macro,,True
+2026-07-30T23:37:06.403257+00:00,year_2021,elastic_macro,-0.0650470219435736,"{""alpha"": 0.1, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2021,elastic_macro,0.0,"{""alpha"": 0.1, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2021,elastic_macro,0.0,"{""alpha"": 0.1, ""l1_ratio"": 1.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2021,lightgbm_macro,-0.0595611285266457,"{""learning_rate"": 0.05, ""max_depth"": 3, ""min_child_samples"": 120, ""n_estimators"": 150, ""num_leaves"": 7, ""reg_lambda"": 10.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2021,lightgbm_macro,-0.0189655172413793,"{""learning_rate"": 0.03, ""max_depth"": 3, ""min_child_samples"": 100, ""n_estimators"": 200, ""num_leaves"": 7, ""reg_lambda"": 5.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2021,lightgbm_macro,0.0343260188087774,"{""learning_rate"": 0.03, ""max_depth"": 4, ""min_child_samples"": 80, ""n_estimators"": 300, ""num_leaves"": 15, ""reg_lambda"": 10.0}",completed,,price_and_macro,,True
+2026-07-30T23:37:06.403257+00:00,year_2022,elastic_price,-0.0133709356337093,"{""alpha"": 0.0001, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2022,elastic_price,-0.0112475116124751,"{""alpha"": 0.0001, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2022,elastic_price,-0.0099203715992037,"{""alpha"": 0.0001, ""l1_ratio"": 1.0}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2022,elastic_price,-0.0134372926343729,"{""alpha"": 0.001, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2022,elastic_price,-0.0065361645653616,"{""alpha"": 0.001, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2022,elastic_price,-0.0182813536828135,"{""alpha"": 0.001, ""l1_ratio"": 1.0}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2022,elastic_price,-0.0124751161247511,"{""alpha"": 0.01, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2022,elastic_price,-0.069142394654077,"{""alpha"": 0.01, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2022,elastic_price,-0.1003649635036496,"{""alpha"": 0.01, ""l1_ratio"": 1.0}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2022,elastic_price,-0.0101526211015261,"{""alpha"": 0.1, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2022,elastic_price,0.0,"{""alpha"": 0.1, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2022,elastic_price,0.0,"{""alpha"": 0.1, ""l1_ratio"": 1.0}",completed,,price_only,,True
+2026-07-30T23:37:06.403257+00:00,year_2022,elastic_macro,-0.1242534837425348,"{""alpha"": 0.0001, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2022,elastic_macro,-0.1164897146648971,"{""alpha"": 0.0001, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2022,elastic_macro,-0.130557398805574,"{""alpha"": 0.0001, ""l1_ratio"": 1.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2022,elastic_macro,-0.1245852687458527,"{""alpha"": 0.001, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2022,elastic_macro,-0.1331121433311214,"{""alpha"": 0.001, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2022,elastic_macro,-0.0906104844061048,"{""alpha"": 0.001, ""l1_ratio"": 1.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2022,elastic_macro,-0.1133709356337093,"{""alpha"": 0.01, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2022,elastic_macro,-0.0198723216613762,"{""alpha"": 0.01, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2022,elastic_macro,-0.1003649635036496,"{""alpha"": 0.01, ""l1_ratio"": 1.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2022,elastic_macro,-0.1110484406104844,"{""alpha"": 0.1, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2022,elastic_macro,0.0,"{""alpha"": 0.1, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2022,elastic_macro,0.0,"{""alpha"": 0.1, ""l1_ratio"": 1.0}",completed,,price_and_macro,,True
+2026-07-30T23:37:06.403257+00:00,year_2022,lightgbm_macro,-0.0562372932824267,"{""learning_rate"": 0.05, ""max_depth"": 3, ""min_child_samples"": 120, ""n_estimators"": 150, ""num_leaves"": 7, ""reg_lambda"": 10.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2022,lightgbm_macro,-0.0506438344819375,"{""learning_rate"": 0.03, ""max_depth"": 3, ""min_child_samples"": 100, ""n_estimators"": 200, ""num_leaves"": 7, ""reg_lambda"": 5.0}",completed,,price_and_macro,,True
+2026-07-30T23:37:06.403257+00:00,year_2022,lightgbm_macro,-0.0578830338733872,"{""learning_rate"": 0.03, ""max_depth"": 4, ""min_child_samples"": 80, ""n_estimators"": 300, ""num_leaves"": 15, ""reg_lambda"": 10.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2023,elastic_price,-0.1197458455522971,"{""alpha"": 0.0001, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2023,elastic_price,-0.1243890518084066,"{""alpha"": 0.0001, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2023,elastic_price,-0.1288123167155425,"{""alpha"": 0.0001, ""l1_ratio"": 1.0}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2023,elastic_price,-0.1194525904203323,"{""alpha"": 0.001, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2023,elastic_price,-0.1285434995112414,"{""alpha"": 0.001, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2023,elastic_price,-0.1310361681329423,"{""alpha"": 0.001, ""l1_ratio"": 1.0}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2023,elastic_price,-0.1227517106549364,"{""alpha"": 0.01, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2023,elastic_price,0.0,"{""alpha"": 0.01, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2023,elastic_price,0.0,"{""alpha"": 0.01, ""l1_ratio"": 1.0}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2023,elastic_price,-0.1308406647116324,"{""alpha"": 0.1, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2023,elastic_price,0.0,"{""alpha"": 0.1, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2023,elastic_price,0.0,"{""alpha"": 0.1, ""l1_ratio"": 1.0}",completed,,price_only,,True
+2026-07-30T23:37:06.403257+00:00,year_2023,elastic_macro,-0.0100684261974584,"{""alpha"": 0.0001, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2023,elastic_macro,-0.00569403714565,"{""alpha"": 0.0001, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2023,elastic_macro,-0.0021016617790811,"{""alpha"": 0.0001, ""l1_ratio"": 1.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2023,elastic_macro,-0.0118035190615835,"{""alpha"": 0.001, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2023,elastic_macro,-0.0194525904203323,"{""alpha"": 0.001, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2023,elastic_macro,0.0368035190615835,"{""alpha"": 0.001, ""l1_ratio"": 1.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2023,elastic_macro,0.004594330400782,"{""alpha"": 0.01, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2023,elastic_macro,0.0516129032258064,"{""alpha"": 0.01, ""l1_ratio"": 0.5}",completed,,price_and_macro,,True
+2026-07-30T23:37:06.403257+00:00,year_2023,elastic_macro,0.0,"{""alpha"": 0.01, ""l1_ratio"": 1.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2023,elastic_macro,0.0412267839687194,"{""alpha"": 0.1, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2023,elastic_macro,0.0,"{""alpha"": 0.1, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2023,elastic_macro,0.0,"{""alpha"": 0.1, ""l1_ratio"": 1.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2023,lightgbm_macro,-0.0024193031556805,"{""learning_rate"": 0.05, ""max_depth"": 3, ""min_child_samples"": 120, ""n_estimators"": 150, ""num_leaves"": 7, ""reg_lambda"": 10.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2023,lightgbm_macro,0.0202116810648244,"{""learning_rate"": 0.03, ""max_depth"": 3, ""min_child_samples"": 100, ""n_estimators"": 200, ""num_leaves"": 7, ""reg_lambda"": 5.0}",completed,,price_and_macro,,True
+2026-07-30T23:37:06.403257+00:00,year_2023,lightgbm_macro,-3.283933113303744e-05,"{""learning_rate"": 0.03, ""max_depth"": 4, ""min_child_samples"": 80, ""n_estimators"": 300, ""num_leaves"": 15, ""reg_lambda"": 10.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2024,elastic_price,-0.1562414338165411,"{""alpha"": 0.0001, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2024,elastic_price,-0.1566262659610299,"{""alpha"": 0.0001, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2024,elastic_price,-0.1568541973048411,"{""alpha"": 0.0001, ""l1_ratio"": 1.0}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2024,elastic_price,-0.1561639004772052,"{""alpha"": 0.001, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2024,elastic_price,-0.1660656582330402,"{""alpha"": 0.001, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2024,elastic_price,-0.1426936082515481,"{""alpha"": 0.001, ""l1_ratio"": 1.0}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2024,elastic_price,-0.1565144678878584,"{""alpha"": 0.01, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2024,elastic_price,0.0,"{""alpha"": 0.01, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2024,elastic_price,0.0,"{""alpha"": 0.01, ""l1_ratio"": 1.0}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2024,elastic_price,-0.1542546628383538,"{""alpha"": 0.1, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2024,elastic_price,0.0,"{""alpha"": 0.1, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,year_2024,elastic_price,0.0,"{""alpha"": 0.1, ""l1_ratio"": 1.0}",completed,,price_only,,True
+2026-07-30T23:37:06.403257+00:00,year_2024,elastic_macro,-0.0330106112294953,"{""alpha"": 0.0001, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2024,elastic_macro,-0.0205079851002597,"{""alpha"": 0.0001, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2024,elastic_macro,-0.0098338952416205,"{""alpha"": 0.0001, ""l1_ratio"": 1.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2024,elastic_macro,-0.031882709565113,"{""alpha"": 0.001, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2024,elastic_macro,-0.0465170023109937,"{""alpha"": 0.001, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2024,elastic_macro,-0.0592203814306818,"{""alpha"": 0.001, ""l1_ratio"": 1.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2024,elastic_macro,-0.0137271526756505,"{""alpha"": 0.01, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2024,elastic_macro,-0.0276631451524155,"{""alpha"": 0.01, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2024,elastic_macro,0.0,"{""alpha"": 0.01, ""l1_ratio"": 1.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2024,elastic_macro,0.02530438088378,"{""alpha"": 0.1, ""l1_ratio"": 0.0}",completed,,price_and_macro,,True
+2026-07-30T23:37:06.403257+00:00,year_2024,elastic_macro,0.0,"{""alpha"": 0.1, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2024,elastic_macro,0.0,"{""alpha"": 0.1, ""l1_ratio"": 1.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2024,lightgbm_macro,-0.047378769589892,"{""learning_rate"": 0.05, ""max_depth"": 3, ""min_child_samples"": 120, ""n_estimators"": 150, ""num_leaves"": 7, ""reg_lambda"": 10.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2024,lightgbm_macro,-0.0448559770857856,"{""learning_rate"": 0.03, ""max_depth"": 3, ""min_child_samples"": 100, ""n_estimators"": 200, ""num_leaves"": 7, ""reg_lambda"": 5.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,year_2024,lightgbm_macro,-0.0369650744860461,"{""learning_rate"": 0.03, ""max_depth"": 4, ""min_child_samples"": 80, ""n_estimators"": 300, ""num_leaves"": 15, ""reg_lambda"": 10.0}",completed,,price_and_macro,,True
+2026-07-30T23:37:06.403257+00:00,holdout_2025_2026,elastic_price,0.0338435996071178,"{""alpha"": 0.0001, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,holdout_2025_2026,elastic_price,0.0408183716956054,"{""alpha"": 0.0001, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,holdout_2025_2026,elastic_price,0.0408977217053336,"{""alpha"": 0.0001, ""l1_ratio"": 1.0}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,holdout_2025_2026,elastic_price,0.0335176433633152,"{""alpha"": 0.001, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,holdout_2025_2026,elastic_price,0.0503146456441884,"{""alpha"": 0.001, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,holdout_2025_2026,elastic_price,0.0691554088107812,"{""alpha"": 0.001, ""l1_ratio"": 1.0}",completed,,price_only,,True
+2026-07-30T23:37:06.403257+00:00,holdout_2025_2026,elastic_price,0.0342191349559648,"{""alpha"": 0.01, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,holdout_2025_2026,elastic_price,0.0,"{""alpha"": 0.01, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,holdout_2025_2026,elastic_price,0.0,"{""alpha"": 0.01, ""l1_ratio"": 1.0}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,holdout_2025_2026,elastic_price,0.0400542908781479,"{""alpha"": 0.1, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,holdout_2025_2026,elastic_price,0.0,"{""alpha"": 0.1, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,holdout_2025_2026,elastic_price,0.0,"{""alpha"": 0.1, ""l1_ratio"": 1.0}",completed,,price_only,,False
+2026-07-30T23:37:06.403257+00:00,holdout_2025_2026,elastic_macro,0.0002193553075428,"{""alpha"": 0.0001, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,holdout_2025_2026,elastic_macro,0.0002351198220309,"{""alpha"": 0.0001, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,holdout_2025_2026,elastic_macro,0.0011185772789393,"{""alpha"": 0.0001, ""l1_ratio"": 1.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,holdout_2025_2026,elastic_macro,0.0014085505788917,"{""alpha"": 0.001, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,holdout_2025_2026,elastic_macro,0.0128181911948447,"{""alpha"": 0.001, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,holdout_2025_2026,elastic_macro,0.0331874090170678,"{""alpha"": 0.001, ""l1_ratio"": 1.0}",completed,,price_and_macro,,True
+2026-07-30T23:37:06.403257+00:00,holdout_2025_2026,elastic_macro,0.0064483896753564,"{""alpha"": 0.01, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,holdout_2025_2026,elastic_macro,0.0284959129470617,"{""alpha"": 0.01, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,holdout_2025_2026,elastic_macro,0.0,"{""alpha"": 0.01, ""l1_ratio"": 1.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,holdout_2025_2026,elastic_macro,0.0129263158388245,"{""alpha"": 0.1, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,holdout_2025_2026,elastic_macro,0.0,"{""alpha"": 0.1, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,holdout_2025_2026,elastic_macro,0.0,"{""alpha"": 0.1, ""l1_ratio"": 1.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,holdout_2025_2026,lightgbm_macro,0.0301673130558078,"{""learning_rate"": 0.05, ""max_depth"": 3, ""min_child_samples"": 120, ""n_estimators"": 150, ""num_leaves"": 7, ""reg_lambda"": 10.0}",completed,,price_and_macro,,True
+2026-07-30T23:37:06.403257+00:00,holdout_2025_2026,lightgbm_macro,-0.0117250431768013,"{""learning_rate"": 0.03, ""max_depth"": 3, ""min_child_samples"": 100, ""n_estimators"": 200, ""num_leaves"": 7, ""reg_lambda"": 5.0}",completed,,price_and_macro,,False
+2026-07-30T23:37:06.403257+00:00,holdout_2025_2026,lightgbm_macro,-0.0117737857791317,"{""learning_rate"": 0.03, ""max_depth"": 4, ""min_child_samples"": 80, ""n_estimators"": 300, ""num_leaves"": 15, ""reg_lambda"": 10.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2021,elastic_price,-0.10057471264367818,"{""alpha"": 0.0001, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2021,elastic_price,-0.09446185997910138,"{""alpha"": 0.0001, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2021,elastic_price,-0.08829676071055384,"{""alpha"": 0.0001, ""l1_ratio"": 1.0}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2021,elastic_price,-0.10052246603970744,"{""alpha"": 0.001, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2021,elastic_price,-0.06285266457680251,"{""alpha"": 0.001, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2021,elastic_price,-0.007993730407523504,"{""alpha"": 0.001, ""l1_ratio"": 1.0}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2021,elastic_price,-0.09780564263322886,"{""alpha"": 0.01, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2021,elastic_price,0.09371930259850442,"{""alpha"": 0.01, ""l1_ratio"": 0.5}",completed,,price_only,,True
+2026-07-30T23:57:06.955396+00:00,year_2021,elastic_price,0.055747126436781605,"{""alpha"": 0.01, ""l1_ratio"": 1.0}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2021,elastic_price,-0.06285266457680254,"{""alpha"": 0.1, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2021,elastic_price,0.0,"{""alpha"": 0.1, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2021,elastic_price,0.0,"{""alpha"": 0.1, ""l1_ratio"": 1.0}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2021,elastic_macro,-0.10094043887147337,"{""alpha"": 0.0001, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2021,elastic_macro,-0.10788923719958206,"{""alpha"": 0.0001, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2021,elastic_macro,-0.10365726227795191,"{""alpha"": 0.0001, ""l1_ratio"": 1.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2021,elastic_macro,-0.10229885057471269,"{""alpha"": 0.001, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2021,elastic_macro,-0.0634273772204807,"{""alpha"": 0.001, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2021,elastic_macro,-0.023667711598746075,"{""alpha"": 0.001, ""l1_ratio"": 1.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2021,elastic_macro,-0.09467084639498431,"{""alpha"": 0.01, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2021,elastic_macro,0.020773134483427543,"{""alpha"": 0.01, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2021,elastic_macro,0.055747126436781605,"{""alpha"": 0.01, ""l1_ratio"": 1.0}",completed,,price_and_macro,,True
+2026-07-30T23:57:06.955396+00:00,year_2021,elastic_macro,-0.06504702194357367,"{""alpha"": 0.1, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2021,elastic_macro,0.0,"{""alpha"": 0.1, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2021,elastic_macro,0.0,"{""alpha"": 0.1, ""l1_ratio"": 1.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2021,lightgbm_macro,-0.05956112852664578,"{""learning_rate"": 0.05, ""max_depth"": 3, ""min_child_samples"": 120, ""n_estimators"": 150, ""num_leaves"": 7, ""reg_lambda"": 10.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2021,lightgbm_macro,-0.01896551724137931,"{""learning_rate"": 0.03, ""max_depth"": 3, ""min_child_samples"": 100, ""n_estimators"": 200, ""num_leaves"": 7, ""reg_lambda"": 5.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2021,lightgbm_macro,0.03432601880877744,"{""learning_rate"": 0.03, ""max_depth"": 4, ""min_child_samples"": 80, ""n_estimators"": 300, ""num_leaves"": 15, ""reg_lambda"": 10.0}",completed,,price_and_macro,,True
+2026-07-30T23:57:06.955396+00:00,year_2022,elastic_price,-0.013370935633709363,"{""alpha"": 0.0001, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2022,elastic_price,-0.011247511612475114,"{""alpha"": 0.0001, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2022,elastic_price,-0.009920371599203726,"{""alpha"": 0.0001, ""l1_ratio"": 1.0}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2022,elastic_price,-0.013437292634372933,"{""alpha"": 0.001, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2022,elastic_price,-0.006536164565361657,"{""alpha"": 0.001, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2022,elastic_price,-0.01828135368281355,"{""alpha"": 0.001, ""l1_ratio"": 1.0}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2022,elastic_price,-0.012475116124751176,"{""alpha"": 0.01, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2022,elastic_price,-0.06914239465407701,"{""alpha"": 0.01, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2022,elastic_price,-0.10036496350364964,"{""alpha"": 0.01, ""l1_ratio"": 1.0}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2022,elastic_price,-0.01015262110152619,"{""alpha"": 0.1, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2022,elastic_price,0.0,"{""alpha"": 0.1, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2022,elastic_price,0.0,"{""alpha"": 0.1, ""l1_ratio"": 1.0}",completed,,price_only,,True
+2026-07-30T23:57:06.955396+00:00,year_2022,elastic_macro,-0.12425348374253484,"{""alpha"": 0.0001, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2022,elastic_macro,-0.11648971466489716,"{""alpha"": 0.0001, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2022,elastic_macro,-0.130557398805574,"{""alpha"": 0.0001, ""l1_ratio"": 1.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2022,elastic_macro,-0.12458526874585271,"{""alpha"": 0.001, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2022,elastic_macro,-0.13311214333112142,"{""alpha"": 0.001, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2022,elastic_macro,-0.09061048440610485,"{""alpha"": 0.001, ""l1_ratio"": 1.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2022,elastic_macro,-0.11337093563370937,"{""alpha"": 0.01, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2022,elastic_macro,-0.019872321661376285,"{""alpha"": 0.01, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2022,elastic_macro,-0.10036496350364964,"{""alpha"": 0.01, ""l1_ratio"": 1.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2022,elastic_macro,-0.11104844061048441,"{""alpha"": 0.1, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2022,elastic_macro,0.0,"{""alpha"": 0.1, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2022,elastic_macro,0.0,"{""alpha"": 0.1, ""l1_ratio"": 1.0}",completed,,price_and_macro,,True
+2026-07-30T23:57:06.955396+00:00,year_2022,lightgbm_macro,-0.056237293282426756,"{""learning_rate"": 0.05, ""max_depth"": 3, ""min_child_samples"": 120, ""n_estimators"": 150, ""num_leaves"": 7, ""reg_lambda"": 10.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2022,lightgbm_macro,-0.050643834481937544,"{""learning_rate"": 0.03, ""max_depth"": 3, ""min_child_samples"": 100, ""n_estimators"": 200, ""num_leaves"": 7, ""reg_lambda"": 5.0}",completed,,price_and_macro,,True
+2026-07-30T23:57:06.955396+00:00,year_2022,lightgbm_macro,-0.0578830338733872,"{""learning_rate"": 0.03, ""max_depth"": 4, ""min_child_samples"": 80, ""n_estimators"": 300, ""num_leaves"": 15, ""reg_lambda"": 10.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2023,elastic_price,-0.11974584555229717,"{""alpha"": 0.0001, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2023,elastic_price,-0.12438905180840666,"{""alpha"": 0.0001, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2023,elastic_price,-0.12881231671554252,"{""alpha"": 0.0001, ""l1_ratio"": 1.0}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2023,elastic_price,-0.11945259042033236,"{""alpha"": 0.001, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2023,elastic_price,-0.12854349951124144,"{""alpha"": 0.001, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2023,elastic_price,-0.13103616813294236,"{""alpha"": 0.001, ""l1_ratio"": 1.0}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2023,elastic_price,-0.12275171065493645,"{""alpha"": 0.01, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2023,elastic_price,0.0,"{""alpha"": 0.01, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2023,elastic_price,0.0,"{""alpha"": 0.01, ""l1_ratio"": 1.0}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2023,elastic_price,-0.13084066471163247,"{""alpha"": 0.1, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2023,elastic_price,0.0,"{""alpha"": 0.1, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2023,elastic_price,0.0,"{""alpha"": 0.1, ""l1_ratio"": 1.0}",completed,,price_only,,True
+2026-07-30T23:57:06.955396+00:00,year_2023,elastic_macro,-0.01006842619745845,"{""alpha"": 0.0001, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2023,elastic_macro,-0.0056940371456500605,"{""alpha"": 0.0001, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2023,elastic_macro,-0.0021016617790811445,"{""alpha"": 0.0001, ""l1_ratio"": 1.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2023,elastic_macro,-0.011803519061583577,"{""alpha"": 0.001, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2023,elastic_macro,-0.019452590420332365,"{""alpha"": 0.001, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2023,elastic_macro,0.03680351906158358,"{""alpha"": 0.001, ""l1_ratio"": 1.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2023,elastic_macro,0.004594330400782019,"{""alpha"": 0.01, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2023,elastic_macro,0.05161290322580645,"{""alpha"": 0.01, ""l1_ratio"": 0.5}",completed,,price_and_macro,,True
+2026-07-30T23:57:06.955396+00:00,year_2023,elastic_macro,0.0,"{""alpha"": 0.01, ""l1_ratio"": 1.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2023,elastic_macro,0.04122678396871946,"{""alpha"": 0.1, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2023,elastic_macro,0.0,"{""alpha"": 0.1, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2023,elastic_macro,0.0,"{""alpha"": 0.1, ""l1_ratio"": 1.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2023,lightgbm_macro,-0.002419303155680515,"{""learning_rate"": 0.05, ""max_depth"": 3, ""min_child_samples"": 120, ""n_estimators"": 150, ""num_leaves"": 7, ""reg_lambda"": 10.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2023,lightgbm_macro,0.020211681064824433,"{""learning_rate"": 0.03, ""max_depth"": 3, ""min_child_samples"": 100, ""n_estimators"": 200, ""num_leaves"": 7, ""reg_lambda"": 5.0}",completed,,price_and_macro,,True
+2026-07-30T23:57:06.955396+00:00,year_2023,lightgbm_macro,-3.283933113303744e-05,"{""learning_rate"": 0.03, ""max_depth"": 4, ""min_child_samples"": 80, ""n_estimators"": 300, ""num_leaves"": 15, ""reg_lambda"": 10.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2024,elastic_price,-0.15624143381654113,"{""alpha"": 0.0001, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2024,elastic_price,-0.1566262659610299,"{""alpha"": 0.0001, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2024,elastic_price,-0.15685419730484113,"{""alpha"": 0.0001, ""l1_ratio"": 1.0}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2024,elastic_price,-0.15616390047720521,"{""alpha"": 0.001, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2024,elastic_price,-0.16606565823304026,"{""alpha"": 0.001, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2024,elastic_price,-0.14269360825154817,"{""alpha"": 0.001, ""l1_ratio"": 1.0}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2024,elastic_price,-0.15651446788785844,"{""alpha"": 0.01, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2024,elastic_price,0.0,"{""alpha"": 0.01, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2024,elastic_price,0.0,"{""alpha"": 0.01, ""l1_ratio"": 1.0}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2024,elastic_price,-0.15425466283835382,"{""alpha"": 0.1, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2024,elastic_price,0.0,"{""alpha"": 0.1, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,year_2024,elastic_price,0.0,"{""alpha"": 0.1, ""l1_ratio"": 1.0}",completed,,price_only,,True
+2026-07-30T23:57:06.955396+00:00,year_2024,elastic_macro,-0.03301061122949535,"{""alpha"": 0.0001, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2024,elastic_macro,-0.02050798510025979,"{""alpha"": 0.0001, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2024,elastic_macro,-0.00983389524162056,"{""alpha"": 0.0001, ""l1_ratio"": 1.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2024,elastic_macro,-0.03188270956511301,"{""alpha"": 0.001, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2024,elastic_macro,-0.04651700231099374,"{""alpha"": 0.001, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2024,elastic_macro,-0.059220381430681854,"{""alpha"": 0.001, ""l1_ratio"": 1.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2024,elastic_macro,-0.013727152675650533,"{""alpha"": 0.01, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2024,elastic_macro,-0.027663145152415546,"{""alpha"": 0.01, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2024,elastic_macro,0.0,"{""alpha"": 0.01, ""l1_ratio"": 1.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2024,elastic_macro,0.025304380883780026,"{""alpha"": 0.1, ""l1_ratio"": 0.0}",completed,,price_and_macro,,True
+2026-07-30T23:57:06.955396+00:00,year_2024,elastic_macro,0.0,"{""alpha"": 0.1, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2024,elastic_macro,0.0,"{""alpha"": 0.1, ""l1_ratio"": 1.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2024,lightgbm_macro,-0.04737876958989201,"{""learning_rate"": 0.05, ""max_depth"": 3, ""min_child_samples"": 120, ""n_estimators"": 150, ""num_leaves"": 7, ""reg_lambda"": 10.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2024,lightgbm_macro,-0.04485597708578565,"{""learning_rate"": 0.03, ""max_depth"": 3, ""min_child_samples"": 100, ""n_estimators"": 200, ""num_leaves"": 7, ""reg_lambda"": 5.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,year_2024,lightgbm_macro,-0.036965074486046176,"{""learning_rate"": 0.03, ""max_depth"": 4, ""min_child_samples"": 80, ""n_estimators"": 300, ""num_leaves"": 15, ""reg_lambda"": 10.0}",completed,,price_and_macro,,True
+2026-07-30T23:57:06.955396+00:00,holdout_2025_2026,elastic_price,0.03384359960711783,"{""alpha"": 0.0001, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,holdout_2025_2026,elastic_price,0.0408183716956054,"{""alpha"": 0.0001, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,holdout_2025_2026,elastic_price,0.04089772170533368,"{""alpha"": 0.0001, ""l1_ratio"": 1.0}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,holdout_2025_2026,elastic_price,0.03351764336331521,"{""alpha"": 0.001, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,holdout_2025_2026,elastic_price,0.05031464564418847,"{""alpha"": 0.001, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,holdout_2025_2026,elastic_price,0.06915540881078129,"{""alpha"": 0.001, ""l1_ratio"": 1.0}",completed,,price_only,,True
+2026-07-30T23:57:06.955396+00:00,holdout_2025_2026,elastic_price,0.034219134955964854,"{""alpha"": 0.01, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,holdout_2025_2026,elastic_price,0.0,"{""alpha"": 0.01, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,holdout_2025_2026,elastic_price,0.0,"{""alpha"": 0.01, ""l1_ratio"": 1.0}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,holdout_2025_2026,elastic_price,0.04005429087814792,"{""alpha"": 0.1, ""l1_ratio"": 0.0}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,holdout_2025_2026,elastic_price,0.0,"{""alpha"": 0.1, ""l1_ratio"": 0.5}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,holdout_2025_2026,elastic_price,0.0,"{""alpha"": 0.1, ""l1_ratio"": 1.0}",completed,,price_only,,False
+2026-07-30T23:57:06.955396+00:00,holdout_2025_2026,elastic_macro,0.00021935530754282678,"{""alpha"": 0.0001, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,holdout_2025_2026,elastic_macro,0.00023511982203093225,"{""alpha"": 0.0001, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,holdout_2025_2026,elastic_macro,0.001118577278939321,"{""alpha"": 0.0001, ""l1_ratio"": 1.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,holdout_2025_2026,elastic_macro,0.0014085505788917368,"{""alpha"": 0.001, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,holdout_2025_2026,elastic_macro,0.012818191194844715,"{""alpha"": 0.001, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,holdout_2025_2026,elastic_macro,0.03318740901706789,"{""alpha"": 0.001, ""l1_ratio"": 1.0}",completed,,price_and_macro,,True
+2026-07-30T23:57:06.955396+00:00,holdout_2025_2026,elastic_macro,0.0064483896753564866,"{""alpha"": 0.01, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,holdout_2025_2026,elastic_macro,0.028495912947061705,"{""alpha"": 0.01, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,holdout_2025_2026,elastic_macro,0.0,"{""alpha"": 0.01, ""l1_ratio"": 1.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,holdout_2025_2026,elastic_macro,0.012926315838824544,"{""alpha"": 0.1, ""l1_ratio"": 0.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,holdout_2025_2026,elastic_macro,0.0,"{""alpha"": 0.1, ""l1_ratio"": 0.5}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,holdout_2025_2026,elastic_macro,0.0,"{""alpha"": 0.1, ""l1_ratio"": 1.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,holdout_2025_2026,lightgbm_macro,0.030167313055807807,"{""learning_rate"": 0.05, ""max_depth"": 3, ""min_child_samples"": 120, ""n_estimators"": 150, ""num_leaves"": 7, ""reg_lambda"": 10.0}",completed,,price_and_macro,,True
+2026-07-30T23:57:06.955396+00:00,holdout_2025_2026,lightgbm_macro,-0.011725043176801312,"{""learning_rate"": 0.03, ""max_depth"": 3, ""min_child_samples"": 100, ""n_estimators"": 200, ""num_leaves"": 7, ""reg_lambda"": 5.0}",completed,,price_and_macro,,False
+2026-07-30T23:57:06.955396+00:00,holdout_2025_2026,lightgbm_macro,-0.011773785779131737,"{""learning_rate"": 0.03, ""max_depth"": 4, ""min_child_samples"": 80, ""n_estimators"": 300, ""num_leaves"": 15, ""reg_lambda"": 10.0}",completed,,price_and_macro,,False

@@ -52,3 +52,22 @@ DTWEXBGS = 5
 DCOILWTICO = 5
 NFCI = 10
 DFF = 5
+
+[modeling]
+development_start = "2019-02-12"
+holdout_start = "2025-01-02"
+outer_test_years = [2021, 2022, 2023, 2024]
+purge_trading_days = 21
+correlation_threshold = 0.90
+model_tie_ic_tolerance = 0.005
+random_seed = 1927
+elastic_alpha_grid = [0.0001, 0.001, 0.01, 0.1]
+elastic_l1_ratio_grid = [0.0, 0.5, 1.0]
+
+[backtest]
+rebalance_trading_days = 21
+top_n = 3
+gross_exposure = 1.0
+primary_transaction_cost_bps = 5
+transaction_cost_sensitivity_bps = [2, 5, 10]
+beta_hedge_threshold = 0.20

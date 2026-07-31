@@ -116,3 +116,45 @@ before the period it describes.
 because DTWEXBGS is unavailable earlier. One DCOILWTICO record is conservatively
 floored from release date 2012-12-26 to observation date 2012-12-27 before
 next-session alignment.
+
+## 2026-07-30 - Freeze leakage-safe validation and the final holdout
+
+**Decision:** Use expanding outer test folds for 2021-2024, keep all sectors
+from a date together, purge 21 sessions between training and test, and reserve
+2025-01-02 onward for a single final evaluation.
+
+**Reason:** The target overlaps for 21 sessions and cross-sectional rows from a
+date share the same macro state. Random rows or unpurged folds would overstate
+the independent evidence.
+
+## 2026-07-30 - Require cross-sectional sector-macro interactions
+
+**Decision:** Add macro main effects and sector-specific macro interactions to
+the pooled linear model.
+
+**Reason:** A macro value repeated across every sector on a date cannot change
+that date's cross-sectional ranking without an interaction or sector-specific
+exposure.
+
+## 2026-07-30 - Select by rank IC, evaluate implementation by Sharpe
+
+**Decision:** Tune inside each outer training window using mean rank IC, prefer
+the simpler model within 0.005 IC, and evaluate the implemented portfolio using
+net return, Sharpe, drawdown, turnover, and realized beta.
+
+**Reason:** Model selection should match the ranking objective, while the
+portfolio metrics answer whether the ranking survives construction and costs.
+
+## 2026-07-30 - Reject the macro hypothesis
+
+**Decision:** Report that the macro extension is not supported.
+
+**Evidence:** Macro-aware models beat the selected price-only model in only 2
+of 4 development folds. In the untouched 2025-2026 holdout, price-only Elastic
+Net has rank IC 0.128 and 5-bp net Sharpe 0.959, versus 0.066 and 0.063 for
+macro Elastic Net.
+
+**Interpretation:** The macro portfolio is slightly positive after costs, but
+the incremental claim fails both the majority-of-development-folds rule and the
+holdout improvement tests. No new residual strategy will be introduced after
+viewing diagnostics.
