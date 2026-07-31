@@ -74,6 +74,41 @@ def _find(directory: Path, pattern: str) -> Path:
     return max(candidates, key=lambda path: path.stat().st_mtime)
 
 
+def _run_inputs(config: ProjectConfig, stem: str) -> dict[str, Path]:
+    """The exact input files the strategy run recorded, by path.
+
+    The run manifest names the analysis panel and factor file it actually
+    consumed, with a SHA-256 for each. Reading them from there is what keeps the
+    report on the same build as the strategy: repeating the newest-by-mtime
+    search would let a later pull substitute a different file underneath a report
+    that claims to describe this run.
+
+    Falls back to the search when no manifest is present, which is the case for
+    a run whose artifacts were produced before manifests existed or copied in by
+    hand.
+    """
+    manifest_path = config.root / "data" / "derived" / "manifests" / (
+        f"{stem.removeprefix('ff_baseline_')}_ff_baseline.json"
+    )
+    if not manifest_path.exists():
+        return {
+            "analysis_panel": find_analysis_panel(config),
+            "ff_factors": find_factor_file(config),
+        }
+    recorded = json.loads(manifest_path.read_text(encoding="utf-8"))["inputs"]
+    resolved = {}
+    for name in ("analysis_panel", "ff_factors"):
+        path = config.root / recorded[name]["path"]
+        if not path.exists():
+            raise FileNotFoundError(
+                f"{manifest_path.name} records {name} at {recorded[name]['path']}, "
+                "which is missing. The report would otherwise silently describe a "
+                "different build than the strategy ran on."
+            )
+        resolved[name] = path
+    return resolved
+
+
 def _factor_snapshot(config: ProjectConfig) -> dict[str, Any]:
     """Retrieval metadata for the raw Fama-French archive.
 
@@ -99,11 +134,7 @@ def load_artifacts(config: ProjectConfig) -> dict[str, Any]:
     processed = config.root / "data" / "processed"
     returns_path = _find(processed, "ff_baseline_*_returns.parquet")
     stem = returns_path.name.replace("_returns.parquet", "")
-    # The stem is ff_baseline_<snapshot>_<commit>, so the run's own snapshot id is
-    # recoverable from it. Pinning the factor file to that id keeps the report on
-    # the same build the strategy used, rather than whichever factor file happens
-    # to be newest on disk.
-    snapshot_id = stem.split("_")[2]
+    inputs = _run_inputs(config, stem)
     weights = pd.read_parquet(processed / f"{stem}_weights.parquet")
     scores = pd.read_parquet(processed / f"{stem}_scores.parquet")
     schema = json.loads((processed / f"{stem}.schema.json").read_text(encoding="utf-8"))
@@ -113,7 +144,7 @@ def load_artifacts(config: ProjectConfig) -> dict[str, Any]:
     series = returns.set_index("date")[RETURN_COLUMN]
 
     panel = pd.read_parquet(
-        find_analysis_panel(config, snapshot_id),
+        inputs["analysis_panel"],
         columns=[
             "date",
             "ticker",
@@ -130,7 +161,7 @@ def load_artifacts(config: ProjectConfig) -> dict[str, Any]:
         ],
     )
     panel["date"] = pd.to_datetime(panel["date"])
-    factors = pd.read_parquet(find_factor_file(config, snapshot_id))
+    factors = pd.read_parquet(inputs["ff_factors"])
     factors["date"] = pd.to_datetime(factors["date"])
 
     return {
@@ -1090,8 +1121,9 @@ nothing about factor revisions, which have no fix short of vintage files.
 * **Capacity is indicative only.** The estimate sums universe ADV, which assumes
   liquidity is transferable between names. The binding constraint is the hardest
   single trade, so the figure is an upper bound.
-* **Lineage.** The panel and the factor file are both pinned to the run's
-  snapshot id, so those cannot cross builds. `load_benchmark_returns` still
+* **Lineage.** The report reads its panel and factor file from the run
+  manifest, which records both by path and SHA-256, so it cannot describe a
+  different build than the strategy ran on. `load_benchmark_returns` still
   selects the newest feature matrix by modification time, so the benchmark
   series could in principle come from a different build than the rest. It feeds
   only the realized-beta diagnostic, not the returns, weights, or scores.

@@ -1,0 +1,2184 @@
+{
+  "artifact_type": "factor_exposure_baseline",
+  "code_commit": "8394be38166ca115aba4933f7595f3e542aeb644",
+  "configuration": {
+    "beta_window_sessions": 252,
+    "execution": "next_session_open",
+    "forecast_window_sessions": 252,
+    "leg_size": 3,
+    "rebalance_frequency": "Q",
+    "regressors": [
+      "mkt_rf",
+      "smb",
+      "hml",
+      "rmw",
+      "cma"
+    ],
+    "scored_factors": [
+      "smb",
+      "hml",
+      "rmw",
+      "cma"
+    ]
+  },
+  "diagnostics": {
+    "beta_vs_benchmark": {
+      "beta": -0.027534428565410586,
+      "correlation": -0.03401007734268996,
+      "observations": 5324
+    },
+    "book": {
+      "leg_size": 3,
+      "max_abs_weight_sum_on_entry_dates": 0.0,
+      "minimum_selectable_pool": 9,
+      "one_way_turnover_per_rebalance": 0.7808765946641414,
+      "selectable_pool_by_rebalance": {
+        "10": 10,
+        "11": 28,
+        "9": 47
+      }
+    },
+    "coverage": {
+      "factor_file_last_date": "2026-05-29",
+      "first_full_beta_date": "2005-01-03",
+      "panel_sessions_after_factor_end_dropped": 39,
+      "warm_up_sessions": 252
+    },
+    "returns": {
+      "annualized_return": -0.018134001122206686,
+      "annualized_volatility": 0.15412727686253505,
+      "first_date": "2005-04-01",
+      "held_days_with_a_missing_constituent_return": 0,
+      "last_date": "2026-05-29",
+      "max_drawdown": -0.6887456742427094,
+      "max_drawdown_peak": "2008-07-14",
+      "max_drawdown_recovered": null,
+      "max_drawdown_trough": "2017-04-18",
+      "sessions": 5324,
+      "sharpe": -0.11765601450533811,
+      "total_return": -0.38311675386757327
+    },
+    "schedule": {
+      "entry_dates": [
+        "2005-04-01",
+        "2005-07-01",
+        "2005-10-03",
+        "2006-01-03",
+        "2006-04-03",
+        "2006-07-03",
+        "2006-10-02",
+        "2007-01-03",
+        "2007-04-02",
+        "2007-07-02",
+        "2007-10-01",
+        "2008-01-02",
+        "2008-04-01",
+        "2008-07-01",
+        "2008-10-01",
+        "2009-01-02",
+        "2009-04-01",
+        "2009-07-01",
+        "2009-10-01",
+        "2010-01-04",
+        "2010-04-01",
+        "2010-07-01",
+        "2010-10-01",
+        "2011-01-03",
+        "2011-04-01",
+        "2011-07-01",
+        "2011-10-03",
+        "2012-01-03",
+        "2012-04-02",
+        "2012-07-02",
+        "2012-10-01",
+        "2013-01-02",
+        "2013-04-01",
+        "2013-07-01",
+        "2013-10-01",
+        "2014-01-02",
+        "2014-04-01",
+        "2014-07-01",
+        "2014-10-01",
+        "2015-01-02",
+        "2015-04-01",
+        "2015-07-01",
+        "2015-10-01",
+        "2016-01-04",
+        "2016-04-01",
+        "2016-07-01",
+        "2016-10-03",
+        "2017-01-03",
+        "2017-04-03",
+        "2017-07-03",
+        "2017-10-02",
+        "2018-01-02",
+        "2018-04-02",
+        "2018-07-02",
+        "2018-10-01",
+        "2019-01-02",
+        "2019-04-01",
+        "2019-07-01",
+        "2019-10-01",
+        "2020-01-02",
+        "2020-04-01",
+        "2020-07-01",
+        "2020-10-01",
+        "2021-01-04",
+        "2021-04-01",
+        "2021-07-01",
+        "2021-10-01",
+        "2022-01-03",
+        "2022-04-01",
+        "2022-07-01",
+        "2022-10-03",
+        "2023-01-03",
+        "2023-04-03",
+        "2023-07-03",
+        "2023-10-02",
+        "2024-01-02",
+        "2024-04-01",
+        "2024-07-01",
+        "2024-10-01",
+        "2025-01-02",
+        "2025-04-01",
+        "2025-07-01",
+        "2025-10-01",
+        "2026-01-02",
+        "2026-04-01"
+      ],
+      "first_entry_date": "2005-04-01",
+      "first_signal_date": "2005-03-31",
+      "frequency": "Q",
+      "last_entry_date": "2026-04-01",
+      "rebalances": 85
+    },
+    "score_dispersion_shares": {
+      "max_share": {
+        "cma": 1.4575732651482902,
+        "hml": 1.3673528265732644,
+        "rmw": 1.111684156558608,
+        "smb": 0.8309443468265563
+      },
+      "mean_share": {
+        "cma": 0.22732455882009214,
+        "hml": 0.5232640912009009,
+        "rmw": 0.1368703922927847,
+        "smb": 0.11254095768622235
+      },
+      "median_share": {
+        "cma": 0.11619249937413977,
+        "hml": 0.48765317091464927,
+        "rmw": 0.05120797976164001,
+        "smb": 0.041966542811112846
+      },
+      "note": "Each factor's share of the cross-sectional variance of the score at a rebalance, via Cov(term_f, score) / Var(score). Shares sum to one; a negative share means that factor partly offsets the others.",
+      "rebalances_where_one_factor_exceeds_half": 69
+    },
+    "selection_log": [
+      {
+        "dispersion_shares": {
+          "cma": 0.19786008654563014,
+          "hml": 0.4654259775935225,
+          "rmw": 0.32458905038041863,
+          "smb": 0.012124885480428834
+        },
+        "entry_date": "2005-04-01",
+        "longs": [
+          "XLE",
+          "XLU",
+          "XLB"
+        ],
+        "max_short_score": 0.010508400809984443,
+        "min_long_score": 0.0844928535844661,
+        "pool_size": 9,
+        "shorts": [
+          "XLY",
+          "XLV",
+          "XLK"
+        ],
+        "signal_date": "2005-03-31"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.10292547769077737,
+          "hml": 0.7697124864081002,
+          "rmw": 0.08186265680099672,
+          "smb": 0.04549937910012571
+        },
+        "entry_date": "2005-07-01",
+        "longs": [
+          "XLE",
+          "XLU",
+          "XLB"
+        ],
+        "max_short_score": -0.01883881452220626,
+        "min_long_score": 0.1218225654843789,
+        "pool_size": 9,
+        "shorts": [
+          "XLP",
+          "XLV",
+          "XLK"
+        ],
+        "signal_date": "2005-06-30"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.06701847916373913,
+          "hml": 0.8305373972039547,
+          "rmw": 0.025032574152110992,
+          "smb": 0.07741154948019507
+        },
+        "entry_date": "2005-10-03",
+        "longs": [
+          "XLE",
+          "XLU",
+          "XLB"
+        ],
+        "max_short_score": -0.05336544045735007,
+        "min_long_score": 0.06808626006362713,
+        "pool_size": 9,
+        "shorts": [
+          "XLP",
+          "XLV",
+          "XLK"
+        ],
+        "signal_date": "2005-09-30"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.24327536242038822,
+          "hml": 0.7210559561318066,
+          "rmw": 0.0412643002549768,
+          "smb": -0.00559561880717175
+        },
+        "entry_date": "2006-01-03",
+        "longs": [
+          "XLE",
+          "XLU",
+          "XLF"
+        ],
+        "max_short_score": -0.05261787977781203,
+        "min_long_score": 0.0314065668087783,
+        "pool_size": 9,
+        "shorts": [
+          "XLP",
+          "XLV",
+          "XLK"
+        ],
+        "signal_date": "2005-12-30"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.3392589908143472,
+          "hml": 0.6454871300262411,
+          "rmw": -0.3662982877770192,
+          "smb": 0.38155216693643096
+        },
+        "entry_date": "2006-04-03",
+        "longs": [
+          "XLE",
+          "XLB",
+          "XLF"
+        ],
+        "max_short_score": -0.0415048714487841,
+        "min_long_score": -0.0062775023009882,
+        "pool_size": 9,
+        "shorts": [
+          "XLU",
+          "XLV",
+          "XLP"
+        ],
+        "signal_date": "2006-03-31"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.03813856412847046,
+          "hml": 0.932765485392491,
+          "rmw": -0.1261908513045278,
+          "smb": 0.15528680178356644
+        },
+        "entry_date": "2006-07-03",
+        "longs": [
+          "XLE",
+          "XLU",
+          "XLB"
+        ],
+        "max_short_score": -0.04435123562501096,
+        "min_long_score": 0.03895558276888134,
+        "pool_size": 9,
+        "shorts": [
+          "XLK",
+          "XLP",
+          "XLV"
+        ],
+        "signal_date": "2006-06-30"
+      },
+      {
+        "dispersion_shares": {
+          "cma": -0.2887218751421238,
+          "hml": 1.0517561600674157,
+          "rmw": 0.2503042935972363,
+          "smb": -0.013338578522528262
+        },
+        "entry_date": "2006-10-02",
+        "longs": [
+          "XLU",
+          "XLE",
+          "XLB"
+        ],
+        "max_short_score": -0.01364817657933276,
+        "min_long_score": 0.0204841093624685,
+        "pool_size": 9,
+        "shorts": [
+          "XLY",
+          "XLI",
+          "XLK"
+        ],
+        "signal_date": "2006-09-29"
+      },
+      {
+        "dispersion_shares": {
+          "cma": -0.4363568873954145,
+          "hml": 1.1095760867481932,
+          "rmw": 0.2916224074166891,
+          "smb": 0.03515839323053238
+        },
+        "entry_date": "2007-01-03",
+        "longs": [
+          "XLU",
+          "XLE",
+          "XLB"
+        ],
+        "max_short_score": -0.010442453082939562,
+        "min_long_score": 0.0715084674351284,
+        "pool_size": 9,
+        "shorts": [
+          "XLY",
+          "XLV",
+          "XLK"
+        ],
+        "signal_date": "2006-12-29"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.11619249937413977,
+          "hml": 0.709394318462153,
+          "rmw": 0.10506702644951171,
+          "smb": 0.06934615571419572
+        },
+        "entry_date": "2007-04-02",
+        "longs": [
+          "XLU",
+          "XLF",
+          "XLP"
+        ],
+        "max_short_score": -0.0012973725086042331,
+        "min_long_score": 0.034702670583871845,
+        "pool_size": 9,
+        "shorts": [
+          "XLE",
+          "XLI",
+          "XLK"
+        ],
+        "signal_date": "2007-03-30"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 1.4575732651482902,
+          "hml": 0.1677994247239141,
+          "rmw": -0.6311985391470067,
+          "smb": 0.005825849274802611
+        },
+        "entry_date": "2007-07-02",
+        "longs": [
+          "XLI",
+          "XLB",
+          "XLP"
+        ],
+        "max_short_score": 0.004135826113963518,
+        "min_long_score": 0.020371218894504994,
+        "pool_size": 9,
+        "shorts": [
+          "XLK",
+          "XLF",
+          "XLE"
+        ],
+        "signal_date": "2007-06-29"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.292399142871072,
+          "hml": 0.6749145973204057,
+          "rmw": 0.08727340397503888,
+          "smb": -0.05458714416651667
+        },
+        "entry_date": "2007-10-01",
+        "longs": [
+          "XLE",
+          "XLK",
+          "XLV"
+        ],
+        "max_short_score": -0.006120682329374214,
+        "min_long_score": 0.037029794190123005,
+        "pool_size": 9,
+        "shorts": [
+          "XLU",
+          "XLY",
+          "XLF"
+        ],
+        "signal_date": "2007-09-28"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.22482562716690835,
+          "hml": 0.6044694243398655,
+          "rmw": 0.15176797064694303,
+          "smb": 0.01893697784628328
+        },
+        "entry_date": "2008-01-02",
+        "longs": [
+          "XLE",
+          "XLK",
+          "XLB"
+        ],
+        "max_short_score": 0.011947931938369353,
+        "min_long_score": 0.08707197610748418,
+        "pool_size": 9,
+        "shorts": [
+          "XLU",
+          "XLY",
+          "XLF"
+        ],
+        "signal_date": "2007-12-31"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.15639710724923295,
+          "hml": 0.469663386463661,
+          "rmw": 0.3291383066203889,
+          "smb": 0.04480119966671711
+        },
+        "entry_date": "2008-04-01",
+        "longs": [
+          "XLE",
+          "XLB",
+          "XLK"
+        ],
+        "max_short_score": 0.006336502882513917,
+        "min_long_score": 0.04589379143165783,
+        "pool_size": 9,
+        "shorts": [
+          "XLV",
+          "XLY",
+          "XLF"
+        ],
+        "signal_date": "2008-03-31"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.24326769531066209,
+          "hml": 0.19637439058485268,
+          "rmw": 0.5513655625013258,
+          "smb": 0.008992351603159393
+        },
+        "entry_date": "2008-07-01",
+        "longs": [
+          "XLE",
+          "XLB",
+          "XLI"
+        ],
+        "max_short_score": -0.02106052415093612,
+        "min_long_score": 0.051663197084833294,
+        "pool_size": 9,
+        "shorts": [
+          "XLP",
+          "XLY",
+          "XLF"
+        ],
+        "signal_date": "2008-06-30"
+      },
+      {
+        "dispersion_shares": {
+          "cma": -0.0042326751774645665,
+          "hml": 0.09630048981387557,
+          "rmw": 0.9347983443120629,
+          "smb": -0.026866158948473783
+        },
+        "entry_date": "2008-10-01",
+        "longs": [
+          "XLE",
+          "XLB",
+          "XLF"
+        ],
+        "max_short_score": -0.007060387803487525,
+        "min_long_score": 0.07580262282516584,
+        "pool_size": 9,
+        "shorts": [
+          "XLU",
+          "XLV",
+          "XLK"
+        ],
+        "signal_date": "2008-09-30"
+      },
+      {
+        "dispersion_shares": {
+          "cma": -0.23309886286577858,
+          "hml": 0.13230597794187932,
+          "rmw": 1.111684156558608,
+          "smb": -0.010891271634708483
+        },
+        "entry_date": "2009-01-02",
+        "longs": [
+          "XLE",
+          "XLY",
+          "XLF"
+        ],
+        "max_short_score": -0.02547772942158583,
+        "min_long_score": 0.06934648978210231,
+        "pool_size": 9,
+        "shorts": [
+          "XLB",
+          "XLK",
+          "XLV"
+        ],
+        "signal_date": "2008-12-31"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.05292239317419983,
+          "hml": 0.5022204034434385,
+          "rmw": 0.47102840193158113,
+          "smb": -0.026171198549219902
+        },
+        "entry_date": "2009-04-01",
+        "longs": [
+          "XLE",
+          "XLB",
+          "XLU"
+        ],
+        "max_short_score": 0.005595725061200622,
+        "min_long_score": 0.06190836266796252,
+        "pool_size": 9,
+        "shorts": [
+          "XLY",
+          "XLV",
+          "XLF"
+        ],
+        "signal_date": "2009-03-31"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.006098791183488489,
+          "hml": 0.6026659081575869,
+          "rmw": 0.30374733955265315,
+          "smb": 0.08748796110627145
+        },
+        "entry_date": "2009-07-01",
+        "longs": [
+          "XLE",
+          "XLY",
+          "XLI"
+        ],
+        "max_short_score": -0.0026071011275075164,
+        "min_long_score": 0.03471436513747429,
+        "pool_size": 9,
+        "shorts": [
+          "XLU",
+          "XLV",
+          "XLF"
+        ],
+        "signal_date": "2009-06-30"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.2621190572686039,
+          "hml": 0.6774551720926145,
+          "rmw": 0.010416842442032151,
+          "smb": 0.05000892819674932
+        },
+        "entry_date": "2009-10-01",
+        "longs": [
+          "XLU",
+          "XLY",
+          "XLP"
+        ],
+        "max_short_score": -0.00245040006233737,
+        "min_long_score": 0.01909584248232126,
+        "pool_size": 9,
+        "shorts": [
+          "XLE",
+          "XLB",
+          "XLF"
+        ],
+        "signal_date": "2009-09-30"
+      },
+      {
+        "dispersion_shares": {
+          "cma": -0.27013419114132525,
+          "hml": 0.6687934362359822,
+          "rmw": 0.03229246124161558,
+          "smb": 0.5690482936637272
+        },
+        "entry_date": "2010-01-04",
+        "longs": [
+          "XLY",
+          "XLI",
+          "XLK"
+        ],
+        "max_short_score": -0.013118890241303124,
+        "min_long_score": 0.005002962927650137,
+        "pool_size": 9,
+        "shorts": [
+          "XLV",
+          "XLP",
+          "XLF"
+        ],
+        "signal_date": "2009-12-31"
+      },
+      {
+        "dispersion_shares": {
+          "cma": -0.3752124845433792,
+          "hml": 1.3673528265732644,
+          "rmw": -0.0025546255510095024,
+          "smb": 0.010414283521124409
+        },
+        "entry_date": "2010-04-01",
+        "longs": [
+          "XLF",
+          "XLY",
+          "XLI"
+        ],
+        "max_short_score": -0.07249452411368468,
+        "min_long_score": 0.031776034929825246,
+        "pool_size": 9,
+        "shorts": [
+          "XLU",
+          "XLK",
+          "XLV"
+        ],
+        "signal_date": "2010-03-31"
+      },
+      {
+        "dispersion_shares": {
+          "cma": -0.08862640139547871,
+          "hml": 0.7316718845703124,
+          "rmw": 0.2548597532831442,
+          "smb": 0.10209476354202224
+        },
+        "entry_date": "2010-07-01",
+        "longs": [
+          "XLE",
+          "XLB",
+          "XLY"
+        ],
+        "max_short_score": -0.03544998390971067,
+        "min_long_score": 0.05320737618085579,
+        "pool_size": 9,
+        "shorts": [
+          "XLP",
+          "XLK",
+          "XLV"
+        ],
+        "signal_date": "2010-06-30"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.042684779675058696,
+          "hml": 0.3900142482795592,
+          "rmw": 0.49523308767615304,
+          "smb": 0.07206788436922892
+        },
+        "entry_date": "2010-10-01",
+        "longs": [
+          "XLP",
+          "XLY",
+          "XLI"
+        ],
+        "max_short_score": -0.0016619659959733399,
+        "min_long_score": 0.022915296500832745,
+        "pool_size": 9,
+        "shorts": [
+          "XLB",
+          "XLE",
+          "XLF"
+        ],
+        "signal_date": "2010-09-30"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.696479470903573,
+          "hml": 0.037668584445019235,
+          "rmw": -0.048525565837689154,
+          "smb": 0.3143775104890968
+        },
+        "entry_date": "2011-01-03",
+        "longs": [
+          "XLY",
+          "XLB",
+          "XLI"
+        ],
+        "max_short_score": -0.04516768168872514,
+        "min_long_score": 0.02036454751616313,
+        "pool_size": 9,
+        "shorts": [
+          "XLV",
+          "XLU",
+          "XLE"
+        ],
+        "signal_date": "2010-12-31"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.3197466999410668,
+          "hml": 0.4668231735443086,
+          "rmw": -0.027745386118536924,
+          "smb": 0.24117551263316164
+        },
+        "entry_date": "2011-04-01",
+        "longs": [
+          "XLB",
+          "XLY",
+          "XLI"
+        ],
+        "max_short_score": -0.05402856771725476,
+        "min_long_score": 0.017588748856579184,
+        "pool_size": 9,
+        "shorts": [
+          "XLE",
+          "XLU",
+          "XLF"
+        ],
+        "signal_date": "2011-03-31"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.15773288746001457,
+          "hml": 0.7607610595098909,
+          "rmw": -0.01901223918438489,
+          "smb": 0.10051829221447936
+        },
+        "entry_date": "2011-07-01",
+        "longs": [
+          "XLB",
+          "XLY",
+          "XLI"
+        ],
+        "max_short_score": -0.02973036196582505,
+        "min_long_score": 0.029305232938870114,
+        "pool_size": 9,
+        "shorts": [
+          "XLV",
+          "XLU",
+          "XLF"
+        ],
+        "signal_date": "2011-06-30"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.003706071116486033,
+          "hml": 0.44647215795140016,
+          "rmw": 0.5590561297048797,
+          "smb": -0.009234358772765993
+        },
+        "entry_date": "2011-10-03",
+        "longs": [
+          "XLY",
+          "XLP",
+          "XLV"
+        ],
+        "max_short_score": 0.012168262067062932,
+        "min_long_score": 0.04779534665177434,
+        "pool_size": 9,
+        "shorts": [
+          "XLU",
+          "XLE",
+          "XLF"
+        ],
+        "signal_date": "2011-09-30"
+      },
+      {
+        "dispersion_shares": {
+          "cma": -0.02600097418656375,
+          "hml": 0.1411857879807175,
+          "rmw": 0.8822977809746011,
+          "smb": 0.0025174052312450157
+        },
+        "entry_date": "2012-01-03",
+        "longs": [
+          "XLP",
+          "XLY",
+          "XLV"
+        ],
+        "max_short_score": -0.03715889300475047,
+        "min_long_score": 0.06334721497366035,
+        "pool_size": 9,
+        "shorts": [
+          "XLB",
+          "XLE",
+          "XLF"
+        ],
+        "signal_date": "2011-12-30"
+      },
+      {
+        "dispersion_shares": {
+          "cma": -0.15671821061663416,
+          "hml": 0.3320190608917522,
+          "rmw": 0.8191106126574681,
+          "smb": 0.005588537067414082
+        },
+        "entry_date": "2012-04-02",
+        "longs": [
+          "XLP",
+          "XLY",
+          "XLU"
+        ],
+        "max_short_score": -0.019151565744614397,
+        "min_long_score": 0.045494237213779404,
+        "pool_size": 9,
+        "shorts": [
+          "XLE",
+          "XLB",
+          "XLF"
+        ],
+        "signal_date": "2012-03-30"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.3821068310297643,
+          "hml": 0.17917683140710033,
+          "rmw": 0.4397345088749092,
+          "smb": -0.0010181713117738982
+        },
+        "entry_date": "2012-07-02",
+        "longs": [
+          "XLP",
+          "XLU",
+          "XLV"
+        ],
+        "max_short_score": -0.023818083782319067,
+        "min_long_score": 0.05666388290119495,
+        "pool_size": 9,
+        "shorts": [
+          "XLB",
+          "XLE",
+          "XLF"
+        ],
+        "signal_date": "2012-06-29"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 1.0395717008192684,
+          "hml": -0.016336738064185268,
+          "rmw": -0.03749622491496302,
+          "smb": 0.014261262159879912
+        },
+        "entry_date": "2012-10-01",
+        "longs": [
+          "XLU",
+          "XLP",
+          "XLV"
+        ],
+        "max_short_score": -0.023080796120408177,
+        "min_long_score": 0.03641742864388576,
+        "pool_size": 9,
+        "shorts": [
+          "XLB",
+          "XLE",
+          "XLK"
+        ],
+        "signal_date": "2012-09-28"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.5919977937051922,
+          "hml": 0.27405829714960395,
+          "rmw": 0.13294295091948954,
+          "smb": 0.0010009582257142348
+        },
+        "entry_date": "2013-01-02",
+        "longs": [
+          "XLF",
+          "XLU",
+          "XLP"
+        ],
+        "max_short_score": -0.025213159049270618,
+        "min_long_score": 0.026798355241459543,
+        "pool_size": 9,
+        "shorts": [
+          "XLB",
+          "XLE",
+          "XLK"
+        ],
+        "signal_date": "2012-12-31"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.9649755033608873,
+          "hml": -0.015115073178106772,
+          "rmw": 0.05013910365995312,
+          "smb": 4.6615726640051796e-07
+        },
+        "entry_date": "2013-04-01",
+        "longs": [
+          "XLU",
+          "XLF",
+          "XLP"
+        ],
+        "max_short_score": -0.042576253653872936,
+        "min_long_score": 0.08145551457048009,
+        "pool_size": 9,
+        "shorts": [
+          "XLB",
+          "XLE",
+          "XLK"
+        ],
+        "signal_date": "2013-03-28"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.23917093872601192,
+          "hml": 0.5643104384749997,
+          "rmw": 0.20033704346073156,
+          "smb": -0.003818420661743088
+        },
+        "entry_date": "2013-07-01",
+        "longs": [
+          "XLF",
+          "XLU",
+          "XLE"
+        ],
+        "max_short_score": -0.021037032912088457,
+        "min_long_score": 0.006479391191190363,
+        "pool_size": 9,
+        "shorts": [
+          "XLV",
+          "XLY",
+          "XLK"
+        ],
+        "signal_date": "2013-06-28"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.1925959415518031,
+          "hml": 0.4665859841578704,
+          "rmw": 0.34367921451751393,
+          "smb": -0.002861140227187479
+        },
+        "entry_date": "2013-10-01",
+        "longs": [
+          "XLF",
+          "XLI",
+          "XLU"
+        ],
+        "max_short_score": -0.01800312559194844,
+        "min_long_score": -0.0036260489316985306,
+        "pool_size": 9,
+        "shorts": [
+          "XLV",
+          "XLP",
+          "XLK"
+        ],
+        "signal_date": "2013-09-30"
+      },
+      {
+        "dispersion_shares": {
+          "cma": -0.14458083567516794,
+          "hml": 0.5075308512299127,
+          "rmw": 0.29912542713212464,
+          "smb": 0.33792455731313054
+        },
+        "entry_date": "2014-01-02",
+        "longs": [
+          "XLF",
+          "XLI",
+          "XLE"
+        ],
+        "max_short_score": -0.021215878451401163,
+        "min_long_score": 0.0007551080589806389,
+        "pool_size": 9,
+        "shorts": [
+          "XLU",
+          "XLK",
+          "XLP"
+        ],
+        "signal_date": "2013-12-31"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.4325794913516319,
+          "hml": 0.4420969599563249,
+          "rmw": -0.02323766772782161,
+          "smb": 0.1485612164198648
+        },
+        "entry_date": "2014-04-01",
+        "longs": [
+          "XLE",
+          "XLF",
+          "XLK"
+        ],
+        "max_short_score": -0.046667533559189456,
+        "min_long_score": 0.014731832432116398,
+        "pool_size": 9,
+        "shorts": [
+          "XLU",
+          "XLV",
+          "XLP"
+        ],
+        "signal_date": "2014-03-31"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.9129993978501434,
+          "hml": 0.06164493949237407,
+          "rmw": 0.011750712725111375,
+          "smb": 0.01360494993237104
+        },
+        "entry_date": "2014-07-01",
+        "longs": [
+          "XLK",
+          "XLE",
+          "XLU"
+        ],
+        "max_short_score": -0.01997084496921403,
+        "min_long_score": 0.0007818841645853339,
+        "pool_size": 9,
+        "shorts": [
+          "XLI",
+          "XLV",
+          "XLP"
+        ],
+        "signal_date": "2014-06-30"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.30951484617754005,
+          "hml": 0.10165561331774191,
+          "rmw": 0.35921661221730217,
+          "smb": 0.2296129282874158
+        },
+        "entry_date": "2014-10-01",
+        "longs": [
+          "XLU",
+          "XLE",
+          "XLK"
+        ],
+        "max_short_score": 0.000700798257244767,
+        "min_long_score": 0.03290494506614796,
+        "pool_size": 9,
+        "shorts": [
+          "XLF",
+          "XLY",
+          "XLI"
+        ],
+        "signal_date": "2014-09-30"
+      },
+      {
+        "dispersion_shares": {
+          "cma": -0.1058280020295089,
+          "hml": 0.48765317091464927,
+          "rmw": -0.02595122630834903,
+          "smb": 0.6441260574232087
+        },
+        "entry_date": "2015-01-02",
+        "longs": [
+          "XLV",
+          "XLU",
+          "XLK"
+        ],
+        "max_short_score": -0.005755979661494063,
+        "min_long_score": 0.021265075965148504,
+        "pool_size": 9,
+        "shorts": [
+          "XLF",
+          "XLI",
+          "XLE"
+        ],
+        "signal_date": "2014-12-31"
+      },
+      {
+        "dispersion_shares": {
+          "cma": -0.3465276408285253,
+          "hml": 1.2085225438363563,
+          "rmw": 0.05474628389329256,
+          "smb": 0.0832588130988768
+        },
+        "entry_date": "2015-04-01",
+        "longs": [
+          "XLK",
+          "XLV",
+          "XLP"
+        ],
+        "max_short_score": -0.028870282279864698,
+        "min_long_score": 0.022444888825553268,
+        "pool_size": 9,
+        "shorts": [
+          "XLB",
+          "XLF",
+          "XLE"
+        ],
+        "signal_date": "2015-03-31"
+      },
+      {
+        "dispersion_shares": {
+          "cma": -0.3643639924172943,
+          "hml": 1.338103842025667,
+          "rmw": 0.019562269924511176,
+          "smb": 0.006697880467115911
+        },
+        "entry_date": "2015-07-01",
+        "longs": [
+          "XLV",
+          "XLK",
+          "XLY"
+        ],
+        "max_short_score": -0.02696133596831706,
+        "min_long_score": 0.015929781010034477,
+        "pool_size": 9,
+        "shorts": [
+          "XLB",
+          "XLF",
+          "XLE"
+        ],
+        "signal_date": "2015-06-30"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.02858462565777898,
+          "hml": 0.872881291139497,
+          "rmw": 0.09553184764547165,
+          "smb": 0.0030022355572525234
+        },
+        "entry_date": "2015-10-01",
+        "longs": [
+          "XLK",
+          "XLY",
+          "XLV"
+        ],
+        "max_short_score": -0.0399236895464988,
+        "min_long_score": 0.023608384942461674,
+        "pool_size": 9,
+        "shorts": [
+          "XLB",
+          "XLU",
+          "XLE"
+        ],
+        "signal_date": "2015-09-30"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.3373421149128144,
+          "hml": 0.6036688326950337,
+          "rmw": 0.017022509581039014,
+          "smb": 0.041966542811112846
+        },
+        "entry_date": "2016-01-04",
+        "longs": [
+          "XLK",
+          "XLV",
+          "XLY"
+        ],
+        "max_short_score": -0.03314730365534982,
+        "min_long_score": 0.025313434434493572,
+        "pool_size": 9,
+        "shorts": [
+          "XLI",
+          "XLB",
+          "XLE"
+        ],
+        "signal_date": "2015-12-31"
+      },
+      {
+        "dispersion_shares": {
+          "cma": -0.007175146428404932,
+          "hml": 0.16462000692590056,
+          "rmw": 0.3841992182978337,
+          "smb": 0.4583559212046708
+        },
+        "entry_date": "2016-04-01",
+        "longs": [
+          "XLU",
+          "XLP",
+          "XLK"
+        ],
+        "max_short_score": -0.018200494306217087,
+        "min_long_score": 0.0439987777491097,
+        "pool_size": 9,
+        "shorts": [
+          "XLF",
+          "XLB",
+          "XLE"
+        ],
+        "signal_date": "2016-03-31"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.29123414120670954,
+          "hml": 0.12516988228311787,
+          "rmw": 0.19431471788930846,
+          "smb": 0.38928125862086416
+        },
+        "entry_date": "2016-07-01",
+        "longs": [
+          "XLU",
+          "XLP",
+          "XLI"
+        ],
+        "max_short_score": 0.004712484248500659,
+        "min_long_score": 0.02921616575282838,
+        "pool_size": 9,
+        "shorts": [
+          "XLV",
+          "XLF",
+          "XLE"
+        ],
+        "signal_date": "2016-06-30"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.8811994765197043,
+          "hml": 0.0024113157105076282,
+          "rmw": -0.0007446575216702233,
+          "smb": 0.11713386529145799
+        },
+        "entry_date": "2016-10-03",
+        "longs": [
+          "XLB",
+          "XLE",
+          "XLU"
+        ],
+        "max_short_score": -0.01063561419655238,
+        "min_long_score": 0.025933651681413372,
+        "pool_size": 9,
+        "shorts": [
+          "XLY",
+          "XLF",
+          "XLK"
+        ],
+        "signal_date": "2016-09-30"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.06016876148911055,
+          "hml": 0.9277931056536937,
+          "rmw": -0.07722861099467583,
+          "smb": 0.08926674385187153
+        },
+        "entry_date": "2017-01-03",
+        "longs": [
+          "XLF",
+          "XLE",
+          "XLB"
+        ],
+        "max_short_score": -0.06980912450124828,
+        "min_long_score": 0.09191762808706608,
+        "pool_size": 10,
+        "shorts": [
+          "XLRE",
+          "XLK",
+          "XLV"
+        ],
+        "signal_date": "2016-12-30"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.02600897801772663,
+          "hml": 0.6775459387169513,
+          "rmw": 0.13606060008055415,
+          "smb": 0.16038448318476747
+        },
+        "entry_date": "2017-04-03",
+        "longs": [
+          "XLF",
+          "XLI",
+          "XLB"
+        ],
+        "max_short_score": -0.07604140544559135,
+        "min_long_score": 0.00827165866712241,
+        "pool_size": 10,
+        "shorts": [
+          "XLRE",
+          "XLP",
+          "XLU"
+        ],
+        "signal_date": "2017-03-31"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.5632955111876671,
+          "hml": 0.25594443058025024,
+          "rmw": -0.00012389791758034304,
+          "smb": 0.1808839561496628
+        },
+        "entry_date": "2017-07-03",
+        "longs": [
+          "XLF",
+          "XLV",
+          "XLY"
+        ],
+        "max_short_score": -0.05262186827236726,
+        "min_long_score": -0.0027227357557846254,
+        "pool_size": 10,
+        "shorts": [
+          "XLP",
+          "XLU",
+          "XLE"
+        ],
+        "signal_date": "2017-06-30"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.6227815311875635,
+          "hml": 0.33253648715488904,
+          "rmw": 0.006834925266291179,
+          "smb": 0.03784705639125611
+        },
+        "entry_date": "2017-10-02",
+        "longs": [
+          "XLF",
+          "XLK",
+          "XLY"
+        ],
+        "max_short_score": -0.0327982506971632,
+        "min_long_score": -0.0036023670896915883,
+        "pool_size": 10,
+        "shorts": [
+          "XLP",
+          "XLU",
+          "XLE"
+        ],
+        "signal_date": "2017-09-29"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.4775927303984496,
+          "hml": 0.38167307695282005,
+          "rmw": 0.13893273601515166,
+          "smb": 0.0018014566335785272
+        },
+        "entry_date": "2018-01-02",
+        "longs": [
+          "XLK",
+          "XLV",
+          "XLU"
+        ],
+        "max_short_score": -0.046831791342554455,
+        "min_long_score": 0.03728707808698273,
+        "pool_size": 10,
+        "shorts": [
+          "XLB",
+          "XLF",
+          "XLE"
+        ],
+        "signal_date": "2017-12-29"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.7326886317417731,
+          "hml": 0.14416228587340452,
+          "rmw": 0.12396570521930435,
+          "smb": -0.0008166228344820551
+        },
+        "entry_date": "2018-04-02",
+        "longs": [
+          "XLK",
+          "XLU",
+          "XLV"
+        ],
+        "max_short_score": -0.028347125348299994,
+        "min_long_score": 0.014511384926149042,
+        "pool_size": 10,
+        "shorts": [
+          "XLI",
+          "XLB",
+          "XLE"
+        ],
+        "signal_date": "2018-03-29"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.568714027727017,
+          "hml": 0.4717457356782562,
+          "rmw": -0.030711790238235753,
+          "smb": -0.009747973167037556
+        },
+        "entry_date": "2018-07-02",
+        "longs": [
+          "XLK",
+          "XLY",
+          "XLRE"
+        ],
+        "max_short_score": -0.04718666080559731,
+        "min_long_score": 0.005817307087167485,
+        "pool_size": 10,
+        "shorts": [
+          "XLP",
+          "XLF",
+          "XLE"
+        ],
+        "signal_date": "2018-06-29"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.20909559365286876,
+          "hml": 0.6920805652456078,
+          "rmw": 0.09793760257729216,
+          "smb": 0.0008862385242313064
+        },
+        "entry_date": "2018-10-01",
+        "longs": [
+          "XLK",
+          "XLU",
+          "XLRE"
+        ],
+        "max_short_score": -0.04114056663637447,
+        "min_long_score": 0.04173390649783184,
+        "pool_size": 10,
+        "shorts": [
+          "XLB",
+          "XLE",
+          "XLF"
+        ],
+        "signal_date": "2018-09-28"
+      },
+      {
+        "dispersion_shares": {
+          "cma": -0.009929255427722427,
+          "hml": 0.9713184558862842,
+          "rmw": -0.019585285483172097,
+          "smb": 0.05819608502461032
+        },
+        "entry_date": "2019-01-02",
+        "longs": [
+          "XLK",
+          "XLU",
+          "XLV"
+        ],
+        "max_short_score": 0.0009165566160281482,
+        "min_long_score": 0.024781120039225245,
+        "pool_size": 10,
+        "shorts": [
+          "XLB",
+          "XLI",
+          "XLF"
+        ],
+        "signal_date": "2018-12-31"
+      },
+      {
+        "dispersion_shares": {
+          "cma": -0.04099868871774849,
+          "hml": 1.0129330706265052,
+          "rmw": -0.03701327498002053,
+          "smb": 0.06507889307126352
+        },
+        "entry_date": "2019-04-01",
+        "longs": [
+          "XLU",
+          "XLK",
+          "XLV"
+        ],
+        "max_short_score": -0.027497987975780916,
+        "min_long_score": 0.045761989362003444,
+        "pool_size": 10,
+        "shorts": [
+          "XLB",
+          "XLI",
+          "XLF"
+        ],
+        "signal_date": "2019-03-29"
+      },
+      {
+        "dispersion_shares": {
+          "cma": -0.050065232882601084,
+          "hml": 0.7718914362173427,
+          "rmw": 0.08838347259411232,
+          "smb": 0.189790324071146
+        },
+        "entry_date": "2019-07-01",
+        "longs": [
+          "XLK",
+          "XLU",
+          "XLC"
+        ],
+        "max_short_score": -0.04558239075619142,
+        "min_long_score": 0.06124614618895763,
+        "pool_size": 11,
+        "shorts": [
+          "XLB",
+          "XLE",
+          "XLF"
+        ],
+        "signal_date": "2019-06-28"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.23551226516246931,
+          "hml": 0.34743478309555625,
+          "rmw": 0.07049009417505425,
+          "smb": 0.34656285756692
+        },
+        "entry_date": "2019-10-01",
+        "longs": [
+          "XLU",
+          "XLP",
+          "XLRE"
+        ],
+        "max_short_score": -0.011801790900128352,
+        "min_long_score": 0.08429408945757548,
+        "pool_size": 11,
+        "shorts": [
+          "XLI",
+          "XLF",
+          "XLE"
+        ],
+        "signal_date": "2019-09-30"
+      },
+      {
+        "dispersion_shares": {
+          "cma": -0.02079702720303843,
+          "hml": 0.8254273990853999,
+          "rmw": 0.13045880893488496,
+          "smb": 0.06491081918275379
+        },
+        "entry_date": "2020-01-02",
+        "longs": [
+          "XLK",
+          "XLC",
+          "XLRE"
+        ],
+        "max_short_score": -0.01928337707147396,
+        "min_long_score": 0.03382581772817671,
+        "pool_size": 11,
+        "shorts": [
+          "XLB",
+          "XLF",
+          "XLE"
+        ],
+        "signal_date": "2019-12-31"
+      },
+      {
+        "dispersion_shares": {
+          "cma": -0.08065494259078143,
+          "hml": 0.9122760945578205,
+          "rmw": 0.004323247339515483,
+          "smb": 0.16405560069344555
+        },
+        "entry_date": "2020-04-01",
+        "longs": [
+          "XLU",
+          "XLK",
+          "XLP"
+        ],
+        "max_short_score": -0.10089992190665198,
+        "min_long_score": 0.10041987960150241,
+        "pool_size": 11,
+        "shorts": [
+          "XLI",
+          "XLF",
+          "XLE"
+        ],
+        "signal_date": "2020-03-31"
+      },
+      {
+        "dispersion_shares": {
+          "cma": -0.025551771545231347,
+          "hml": 1.00699439527228,
+          "rmw": -0.00471665776405672,
+          "smb": 0.023274034037008312
+        },
+        "entry_date": "2020-07-01",
+        "longs": [
+          "XLK",
+          "XLC",
+          "XLV"
+        ],
+        "max_short_score": -0.1243898871808424,
+        "min_long_score": 0.03605114177058045,
+        "pool_size": 11,
+        "shorts": [
+          "XLI",
+          "XLF",
+          "XLE"
+        ],
+        "signal_date": "2020-06-30"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.10613273268029973,
+          "hml": 0.8650000795422982,
+          "rmw": 0.004111986669682995,
+          "smb": 0.024755201107719244
+        },
+        "entry_date": "2020-10-01",
+        "longs": [
+          "XLK",
+          "XLC",
+          "XLY"
+        ],
+        "max_short_score": -0.1677262295282963,
+        "min_long_score": 0.05755794452882031,
+        "pool_size": 11,
+        "shorts": [
+          "XLI",
+          "XLF",
+          "XLE"
+        ],
+        "signal_date": "2020-09-30"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.13338077699480544,
+          "hml": 0.9598827078309028,
+          "rmw": -0.0794363686903365,
+          "smb": -0.013827116135371778
+        },
+        "entry_date": "2021-01-04",
+        "longs": [
+          "XLK",
+          "XLC",
+          "XLY"
+        ],
+        "max_short_score": -0.13859247446829198,
+        "min_long_score": 0.06015389438208374,
+        "pool_size": 11,
+        "shorts": [
+          "XLI",
+          "XLF",
+          "XLE"
+        ],
+        "signal_date": "2020-12-31"
+      },
+      {
+        "dispersion_shares": {
+          "cma": -0.004965470671066569,
+          "hml": 0.13515066311756951,
+          "rmw": 0.03887046072694113,
+          "smb": 0.8309443468265563
+        },
+        "entry_date": "2021-04-01",
+        "longs": [
+          "XLI",
+          "XLB",
+          "XLY"
+        ],
+        "max_short_score": -0.06260973620721247,
+        "min_long_score": 0.0687803277241407,
+        "pool_size": 11,
+        "shorts": [
+          "XLP",
+          "XLU",
+          "XLV"
+        ],
+        "signal_date": "2021-03-31"
+      },
+      {
+        "dispersion_shares": {
+          "cma": -0.03428425779139505,
+          "hml": 0.7541376642025824,
+          "rmw": -0.08269053308254144,
+          "smb": 0.3628371266713541
+        },
+        "entry_date": "2021-07-01",
+        "longs": [
+          "XLE",
+          "XLI",
+          "XLB"
+        ],
+        "max_short_score": -0.03287417705521649,
+        "min_long_score": 0.07777635838373459,
+        "pool_size": 11,
+        "shorts": [
+          "XLV",
+          "XLC",
+          "XLK"
+        ],
+        "signal_date": "2021-06-30"
+      },
+      {
+        "dispersion_shares": {
+          "cma": -0.029271541389305968,
+          "hml": 1.0603128539869249,
+          "rmw": -0.07922532092336083,
+          "smb": 0.0481840083257418
+        },
+        "entry_date": "2021-10-01",
+        "longs": [
+          "XLE",
+          "XLF",
+          "XLB"
+        ],
+        "max_short_score": -0.047397710529286645,
+        "min_long_score": 0.12451042600414716,
+        "pool_size": 11,
+        "shorts": [
+          "XLV",
+          "XLC",
+          "XLK"
+        ],
+        "signal_date": "2021-09-30"
+      },
+      {
+        "dispersion_shares": {
+          "cma": -0.14180335140958167,
+          "hml": 1.1936473839512578,
+          "rmw": -0.051330890624979045,
+          "smb": -0.0005131419166971736
+        },
+        "entry_date": "2022-01-03",
+        "longs": [
+          "XLI",
+          "XLP",
+          "XLB"
+        ],
+        "max_short_score": -0.01116152611654813,
+        "min_long_score": 0.10629994024215692,
+        "pool_size": 11,
+        "shorts": [
+          "XLY",
+          "XLC",
+          "XLK"
+        ],
+        "signal_date": "2021-12-31"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.968563900155215,
+          "hml": 0.2797075919668307,
+          "rmw": -0.30903789370404017,
+          "smb": 0.06076640158199491
+        },
+        "entry_date": "2022-04-01",
+        "longs": [
+          "XLE",
+          "XLP",
+          "XLU"
+        ],
+        "max_short_score": 0.03953180751534483,
+        "min_long_score": 0.1337529087022355,
+        "pool_size": 11,
+        "shorts": [
+          "XLK",
+          "XLC",
+          "XLY"
+        ],
+        "signal_date": "2022-03-31"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.9576447954195195,
+          "hml": 0.3340319981268083,
+          "rmw": -0.31731672335339567,
+          "smb": 0.025639929807068106
+        },
+        "entry_date": "2022-07-01",
+        "longs": [
+          "XLE",
+          "XLP",
+          "XLU"
+        ],
+        "max_short_score": 0.01932646333461778,
+        "min_long_score": 0.17433193310628076,
+        "pool_size": 11,
+        "shorts": [
+          "XLK",
+          "XLC",
+          "XLY"
+        ],
+        "signal_date": "2022-06-30"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.6688441261346904,
+          "hml": 0.5815460280244045,
+          "rmw": -0.27043704543434843,
+          "smb": 0.020046891275253494
+        },
+        "entry_date": "2022-10-03",
+        "longs": [
+          "XLE",
+          "XLU",
+          "XLP"
+        ],
+        "max_short_score": -0.0070274932665717535,
+        "min_long_score": 0.11122067129802339,
+        "pool_size": 11,
+        "shorts": [
+          "XLK",
+          "XLC",
+          "XLY"
+        ],
+        "signal_date": "2022-09-30"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.3992498374655973,
+          "hml": 0.7053389311297397,
+          "rmw": -0.1038101660040598,
+          "smb": -0.0007786025912771182
+        },
+        "entry_date": "2023-01-03",
+        "longs": [
+          "XLE",
+          "XLU",
+          "XLB"
+        ],
+        "max_short_score": -0.04688650575076188,
+        "min_long_score": 0.1157206198056129,
+        "pool_size": 11,
+        "shorts": [
+          "XLK",
+          "XLC",
+          "XLY"
+        ],
+        "signal_date": "2022-12-30"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.11287605793664407,
+          "hml": 0.23195541488364887,
+          "rmw": 0.6483919202407572,
+          "smb": 0.0067766069389497635
+        },
+        "entry_date": "2023-04-03",
+        "longs": [
+          "XLP",
+          "XLV",
+          "XLK"
+        ],
+        "max_short_score": -0.01867418409785868,
+        "min_long_score": 0.02524104796351918,
+        "pool_size": 11,
+        "shorts": [
+          "XLY",
+          "XLF",
+          "XLE"
+        ],
+        "signal_date": "2023-03-31"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.000874928342918367,
+          "hml": 0.8521626534175124,
+          "rmw": 0.1555134407618911,
+          "smb": -0.008551022522322071
+        },
+        "entry_date": "2023-07-03",
+        "longs": [
+          "XLK",
+          "XLY",
+          "XLC"
+        ],
+        "max_short_score": -0.07106128103885315,
+        "min_long_score": 0.056763228139060984,
+        "pool_size": 11,
+        "shorts": [
+          "XLB",
+          "XLF",
+          "XLE"
+        ],
+        "signal_date": "2023-06-30"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.08496552493300775,
+          "hml": 0.3478086360846468,
+          "rmw": 0.5292054036911717,
+          "smb": 0.0380204352911738
+        },
+        "entry_date": "2023-10-02",
+        "longs": [
+          "XLK",
+          "XLC",
+          "XLP"
+        ],
+        "max_short_score": -0.08136297102865772,
+        "min_long_score": -0.0023223504266733606,
+        "pool_size": 11,
+        "shorts": [
+          "XLRE",
+          "XLF",
+          "XLE"
+        ],
+        "signal_date": "2023-09-29"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.8039326538375088,
+          "hml": 0.1697588547917831,
+          "rmw": 0.026810784972195748,
+          "smb": -0.000502293601487495
+        },
+        "entry_date": "2024-01-02",
+        "longs": [
+          "XLK",
+          "XLY",
+          "XLC"
+        ],
+        "max_short_score": -0.13408348020448213,
+        "min_long_score": 0.05899024037599711,
+        "pool_size": 11,
+        "shorts": [
+          "XLP",
+          "XLE",
+          "XLU"
+        ],
+        "signal_date": "2023-12-29"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.9323954783890953,
+          "hml": 0.01562859459532051,
+          "rmw": 0.019572378428120478,
+          "smb": 0.03240354858746389
+        },
+        "entry_date": "2024-04-01",
+        "longs": [
+          "XLK",
+          "XLC",
+          "XLY"
+        ],
+        "max_short_score": -0.09638935837863208,
+        "min_long_score": 0.03896516073323767,
+        "pool_size": 11,
+        "shorts": [
+          "XLRE",
+          "XLP",
+          "XLU"
+        ],
+        "signal_date": "2024-03-28"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.8782618041820601,
+          "hml": -0.008041701902249499,
+          "rmw": 0.05120797976164001,
+          "smb": 0.07857191795854955
+        },
+        "entry_date": "2024-07-01",
+        "longs": [
+          "XLK",
+          "XLC",
+          "XLE"
+        ],
+        "max_short_score": -0.0837571293355579,
+        "min_long_score": 0.01016654051401747,
+        "pool_size": 11,
+        "shorts": [
+          "XLP",
+          "XLU",
+          "XLRE"
+        ],
+        "signal_date": "2024-06-28"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.5799869324726785,
+          "hml": -0.02334601513802159,
+          "rmw": -0.030705200084364836,
+          "smb": 0.4740642827497078
+        },
+        "entry_date": "2024-10-01",
+        "longs": [
+          "XLC",
+          "XLF",
+          "XLK"
+        ],
+        "max_short_score": -0.02620648620752279,
+        "min_long_score": -0.00040329166563779495,
+        "pool_size": 11,
+        "shorts": [
+          "XLRE",
+          "XLU",
+          "XLB"
+        ],
+        "signal_date": "2024-09-30"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.27786842754805247,
+          "hml": 0.4830300745917705,
+          "rmw": 0.012288524966064102,
+          "smb": 0.2268129728941132
+        },
+        "entry_date": "2025-01-02",
+        "longs": [
+          "XLK",
+          "XLC",
+          "XLY"
+        ],
+        "max_short_score": -0.06073205087633876,
+        "min_long_score": 0.00647141692662525,
+        "pool_size": 11,
+        "shorts": [
+          "XLRE",
+          "XLU",
+          "XLB"
+        ],
+        "signal_date": "2024-12-31"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.42784322625931426,
+          "hml": 0.263234318620775,
+          "rmw": -0.09750183390744702,
+          "smb": 0.4064242890273578
+        },
+        "entry_date": "2025-04-01",
+        "longs": [
+          "XLF",
+          "XLC",
+          "XLP"
+        ],
+        "max_short_score": -0.022568935998461475,
+        "min_long_score": 0.01878845524662731,
+        "pool_size": 11,
+        "shorts": [
+          "XLK",
+          "XLRE",
+          "XLB"
+        ],
+        "signal_date": "2025-03-31"
+      },
+      {
+        "dispersion_shares": {
+          "cma": -0.0013808117510201415,
+          "hml": 0.0915155936589063,
+          "rmw": 0.553517726912783,
+          "smb": 0.3563474911793308
+        },
+        "entry_date": "2025-07-01",
+        "longs": [
+          "XLF",
+          "XLV",
+          "XLU"
+        ],
+        "max_short_score": -0.02311715563191367,
+        "min_long_score": 0.016131676004014966,
+        "pool_size": 11,
+        "shorts": [
+          "XLE",
+          "XLB",
+          "XLY"
+        ],
+        "signal_date": "2025-06-30"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.10086897421001889,
+          "hml": 0.08420304916811108,
+          "rmw": 0.4736990621594754,
+          "smb": 0.3412289144623945
+        },
+        "entry_date": "2025-10-01",
+        "longs": [
+          "XLF",
+          "XLU",
+          "XLC"
+        ],
+        "max_short_score": -0.025764064317733572,
+        "min_long_score": 0.017796757016446382,
+        "pool_size": 11,
+        "shorts": [
+          "XLE",
+          "XLY",
+          "XLB"
+        ],
+        "signal_date": "2025-09-30"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.01345525539325578,
+          "hml": 0.493841753103105,
+          "rmw": 0.2524045632131025,
+          "smb": 0.240298428290537
+        },
+        "entry_date": "2026-01-02",
+        "longs": [
+          "XLF",
+          "XLU",
+          "XLE"
+        ],
+        "max_short_score": -0.021832832309342378,
+        "min_long_score": 0.035360731103571484,
+        "pool_size": 11,
+        "shorts": [
+          "XLK",
+          "XLY",
+          "XLB"
+        ],
+        "signal_date": "2025-12-31"
+      },
+      {
+        "dispersion_shares": {
+          "cma": 0.04236931653566153,
+          "hml": 0.8039019813523389,
+          "rmw": 0.2547138008912774,
+          "smb": -0.10098509877927772
+        },
+        "entry_date": "2026-04-01",
+        "longs": [
+          "XLE",
+          "XLF",
+          "XLU"
+        ],
+        "max_short_score": -0.005233713949009305,
+        "min_long_score": 0.03376600648748264,
+        "pool_size": 11,
+        "shorts": [
+          "XLK",
+          "XLC",
+          "XLY"
+        ],
+        "signal_date": "2026-03-31"
+      }
+    ],
+    "specification": {
+      "beta_window_sessions": 252,
+      "fitted_to_target": false,
+      "forecast": "trailing 252-session cumulative factor return, prod(1 + r) - 1",
+      "invalid_price_policy": "price_observation_valid gates both the regression window and selectability",
+      "market_factor": "estimated as a regressor, excluded from the score",
+      "regression": "(r_etf - RF) ~ Mkt-RF + SMB + HML + RMW + CMA, with intercept",
+      "score": "raw sum of beta times forecast; terms are not standardised",
+      "scored_factors": [
+        "smb",
+        "hml",
+        "rmw",
+        "cma"
+      ],
+      "signal_lag_sessions": 0
+    }
+  },
+  "environment": {
+    "numpy": "2.5.1",
+    "pandas": "3.0.3",
+    "pyarrow": "25.0.0",
+    "python": "3.12.13"
+  },
+  "generated_at_utc": "2026-07-31T14:34:21.175585Z",
+  "git_worktree_clean_at_build": false,
+  "inputs": {
+    "analysis_panel": {
+      "path": "data/processed/analysis_panel_20260728T231348Z_3e20edfcadc8.parquet",
+      "sha256": "b5c565808ab57b543585c8f42cac99883982898009a452115796abaabbc47ef3"
+    },
+    "ff_factors": {
+      "path": "data/processed/ff_factors_20260731T032238Z.parquet",
+      "sha256": "f690e4fb45c2dc67b75d9e85fa88a1e2e621d0391c187fb54bf00e90b0addcd1"
+    }
+  },
+  "output": {
+    "returns": {
+      "path": "data/processed/ff_baseline_20260728T231348Z_8394be38166c_returns.parquet",
+      "sha256": "f0710082a62cdcdd7900b3a01ee6ee350e4836d6b379d9fdc7e01563ea607093"
+    },
+    "scores": {
+      "path": "data/processed/ff_baseline_20260728T231348Z_8394be38166c_scores.parquet",
+      "sha256": "11e2275e0398bb20311edfc38f8690119f7d22b3095a98f8448e9507662d91a5"
+    },
+    "weights": {
+      "path": "data/processed/ff_baseline_20260728T231348Z_8394be38166c_weights.parquet",
+      "sha256": "9b9c91df97722666d6e4629bdc8580f3d5f05097052c5807976ff96c60cde7c9"
+    }
+  },
+  "schema_version": 1
+}

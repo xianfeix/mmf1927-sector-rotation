@@ -26,6 +26,13 @@ def main() -> None:
         "--snapshot-id",
         help="Select the analysis panel built from this raw snapshot.",
     )
+    parser.add_argument(
+        "--factor-snapshot-id",
+        help=(
+            "Select the parsed factor file from this Fama-French pull. A separate "
+            "namespace from --snapshot-id, which names the Yahoo/ALFRED pull."
+        ),
+    )
     parser.add_argument("--output", help="Output directory. Defaults to data/processed.")
     parser.add_argument(
         "--leg-size",
@@ -54,6 +61,7 @@ def main() -> None:
             output_dir=args.output,
             leg_size=args.leg_size,
             snapshot_id=args.snapshot_id,
+            factor_snapshot_id=args.factor_snapshot_id,
         )
         print(json_dumps(report))
 

@@ -787,10 +787,24 @@ def run_ff_baseline(
     output_dir: str | Path | None = None,
     leg_size: int = DEFAULT_LEG_SIZE,
     snapshot_id: str | None = None,
+    factor_snapshot_id: str | None = None,
 ) -> dict[str, Any]:
-    """Build the factor-exposure baseline and write its artifacts."""
+    """Build the factor-exposure baseline and write its artifacts.
+
+    ``snapshot_id`` selects the analysis panel and ``factor_snapshot_id`` the
+    parsed factor file. They are separate parameters because they are separate
+    namespaces: the panel is named after the Yahoo/ALFRED pull and the factor
+    file after the Kenneth French pull, which happen on their own schedules.
+    Passing one where the other belongs matches nothing.
+
+    Both default to the newest file of their kind. Whatever is resolved is
+    recorded in the run manifest by path and SHA-256, so the report can consume
+    exactly these files rather than repeating the search.
+    """
     panel_file = Path(panel_path) if panel_path else find_analysis_panel(config, snapshot_id)
-    factor_file = Path(factor_path) if factor_path else find_factor_file(config, snapshot_id)
+    factor_file = (
+        Path(factor_path) if factor_path else find_factor_file(config, factor_snapshot_id)
+    )
     panel = pd.read_parquet(panel_file)
     factors = pd.read_parquet(factor_file)
     benchmark = load_benchmark_returns(config)

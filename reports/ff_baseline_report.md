@@ -1,6 +1,6 @@
 # Factor-exposure baseline: results
 
-Generated from `ff_baseline_20260728T231348Z_2249a5c305a7`. Every number below is computed from the
+Generated from `ff_baseline_20260728T231348Z_8394be38166c`. Every number below is computed from the
 committed artifacts by `src/sector_rotation/ff_report.py`; none is transcribed
 by hand.
 
@@ -409,10 +409,12 @@ nothing about factor revisions, which have no fix short of vintage files.
 * **Capacity is indicative only.** The estimate sums universe ADV, which assumes
   liquidity is transferable between names. The binding constraint is the hardest
   single trade, so the figure is an upper bound.
-* **Lineage.** `find_factor_file` is called without the snapshot id, and
-  `load_benchmark_returns` selects the newest feature matrix by modification
-  time, so inputs from different builds could in principle be combined. The
-  committed run used a single consistent build.
+* **Lineage.** The report reads its panel and factor file from the run
+  manifest, which records both by path and SHA-256, so it cannot describe a
+  different build than the strategy ran on. `load_benchmark_returns` still
+  selects the newest feature matrix by modification time, so the benchmark
+  series could in principle come from a different build than the rest. It feeds
+  only the realized-beta diagnostic, not the returns, weights, or scores.
 * **Inherited from the price panel.** Yahoo adjusted prices are revised after
   later corporate actions, so all returns use current adjustment factors -- a
   project-wide limitation disclosed in the Day 1 charter.
