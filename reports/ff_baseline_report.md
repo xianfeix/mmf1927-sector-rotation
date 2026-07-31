@@ -1,6 +1,6 @@
 # Factor-exposure baseline: results
 
-Generated from `ff_baseline_20260728T231348Z_8394be38166c`. Every number below is computed from the
+Generated from `ff_baseline_20260728T231348Z_4494526f43a5`. Every number below is computed from the
 committed artifacts by `src/sector_rotation/ff_report.py`; none is transcribed
 by hand.
 
