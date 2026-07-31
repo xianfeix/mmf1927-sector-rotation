@@ -37,13 +37,14 @@ from sector_rotation.ff_metrics import (  # noqa: E402
     TRADING_DAYS_PER_YEAR,
     annualized_return,
     annualized_volatility,
+    appraisal_ratio,
+    cagr,
     calmar_ratio,
     capacity,
     cost_summary,
     excluding_years,
     fundamental_law,
     ic_summary,
-    information_ratio,
     linear_ic,
     max_drawdown,
     rank_ic,
@@ -63,6 +64,7 @@ STRESS_QUANTILE = 0.80
 ROLLING_IC_WINDOW = 252
 DEFAULT_AUM = 100e6
 DEFAULT_IMPACT_CONSTANT = 1.0
+PUBLICATION_LAG_SESSIONS = 21
 
 
 def _find(directory: Path, pattern: str) -> Path:
@@ -72,11 +74,36 @@ def _find(directory: Path, pattern: str) -> Path:
     return max(candidates, key=lambda path: path.stat().st_mtime)
 
 
+def _factor_snapshot(config: ProjectConfig) -> dict[str, Any]:
+    """Retrieval metadata for the raw Fama-French archive.
+
+    Read from the snapshot manifest rather than restated here, so the pull date
+    quoted in the limitations cannot drift away from the files it describes.
+    """
+    directory = config.root / "data" / "raw" / "fama_french"
+    manifests = sorted(directory.glob("*/manifest.json"))
+    if not manifests:
+        return {}
+    newest = max(manifests, key=lambda path: path.stat().st_mtime)
+    manifest = json.loads(newest.read_text(encoding="utf-8"))
+    completed = str(manifest.get("completed_at_utc", ""))
+    return {
+        "snapshot_id": newest.parent.name,
+        "retrieved_date": completed[:10],
+        "entries": manifest.get("entries", []),
+    }
+
+
 def load_artifacts(config: ProjectConfig) -> dict[str, Any]:
     """Load everything the report needs, without recomputing the strategy."""
     processed = config.root / "data" / "processed"
     returns_path = _find(processed, "ff_baseline_*_returns.parquet")
     stem = returns_path.name.replace("_returns.parquet", "")
+    # The stem is ff_baseline_<snapshot>_<commit>, so the run's own snapshot id is
+    # recoverable from it. Pinning the factor file to that id keeps the report on
+    # the same build the strategy used, rather than whichever factor file happens
+    # to be newest on disk.
+    snapshot_id = stem.split("_")[2]
     weights = pd.read_parquet(processed / f"{stem}_weights.parquet")
     scores = pd.read_parquet(processed / f"{stem}_scores.parquet")
     schema = json.loads((processed / f"{stem}.schema.json").read_text(encoding="utf-8"))
@@ -86,7 +113,7 @@ def load_artifacts(config: ProjectConfig) -> dict[str, Any]:
     series = returns.set_index("date")[RETURN_COLUMN]
 
     panel = pd.read_parquet(
-        find_analysis_panel(config),
+        find_analysis_panel(config, snapshot_id),
         columns=[
             "date",
             "ticker",
@@ -103,7 +130,7 @@ def load_artifacts(config: ProjectConfig) -> dict[str, Any]:
         ],
     )
     panel["date"] = pd.to_datetime(panel["date"])
-    factors = pd.read_parquet(find_factor_file(config))
+    factors = pd.read_parquet(find_factor_file(config, snapshot_id))
     factors["date"] = pd.to_datetime(factors["date"])
 
     return {
@@ -115,6 +142,7 @@ def load_artifacts(config: ProjectConfig) -> dict[str, Any]:
         "panel": panel,
         "factors": factors,
         "benchmark": load_benchmark_returns(config),
+        "factor_snapshot": _factor_snapshot(config),
     }
 
 
@@ -131,7 +159,7 @@ def _crisis_excluded(returns: pd.Series) -> dict[str, Any]:
         "sessions": int(len(trimmed)),
         "annualized_return": annualized_return(trimmed) if len(trimmed) else None,
         "sharpe": sharpe_ratio(trimmed) if len(trimmed) > 1 else None,
-        "total_return": float((1.0 + trimmed).prod() - 1.0) if len(trimmed) else None,
+        "total_return": float(trimmed.sum()) if len(trimmed) else None,
     }
 
 
@@ -182,6 +210,42 @@ def compute_variants(artifacts: dict[str, Any], labels: pd.DataFrame) -> dict[st
             "sessions": int(len(series)),
         }
     return results
+
+
+def _publication_lag_variant(
+    artifacts: dict[str, Any], labels: pd.DataFrame, ic_stats: dict[str, Any]
+) -> dict[str, Any]:
+    """Re-run the book with the score deferred by the publication lag.
+
+    Turns the publication-lag limitation from a disclosure into a bound. The
+    headline specification lets a signal use the same day's factor value, which
+    Kenneth French does not publish same-day; this variant defers the finished
+    score by :data:`PUBLICATION_LAG_SESSIONS` sessions so nothing unavailable is
+    used. Both consumers of factor data are 252-session trailing objects, so the
+    effect is expected to be small -- but measured rather than asserted.
+    """
+    headline_returns = artifacts["returns"]
+    outcome = build_ff_baseline(
+        artifacts["panel"], artifacts["factors"], signal_lag=PUBLICATION_LAG_SESSIONS
+    )
+    series = outcome.returns[RETURN_COLUMN]
+    scores = outcome.scores[["date", "instrument_id", SCORE_COLUMN]].rename(
+        columns={SCORE_COLUMN: "score"}
+    )
+    scores["date"] = pd.to_datetime(scores["date"])
+    lagged_ic = rank_ic(scores, labels)
+    return {
+        "lag_sessions": PUBLICATION_LAG_SESSIONS,
+        "headline_sharpe": sharpe_ratio(headline_returns),
+        "lagged_sharpe": sharpe_ratio(series),
+        "headline_mean_ic": ic_stats.get("mean_ic"),
+        "lagged_mean_ic": float(lagged_ic.mean()) if len(lagged_ic) else None,
+        "headline_annualized_return": annualized_return(headline_returns),
+        "lagged_annualized_return": annualized_return(series),
+        "headline_sessions": int(len(headline_returns)),
+        "lagged_sessions": int(len(series)),
+        "lagged_ic_observations": int(len(lagged_ic)),
+    }
 
 
 def compute_metrics(artifacts: dict[str, Any]) -> dict[str, Any]:
@@ -278,14 +342,16 @@ def compute_metrics(artifacts: dict[str, Any]) -> dict[str, Any]:
             "drawdown_recovered": (
                 drawdown["recovered"].date().isoformat() if drawdown["recovered"] else None
             ),
-            "total_return": float((1 + returns).prod() - 1),
+            "total_return": float(returns.sum()),
+            "cagr": cagr(returns),
         },
         "significance": sharpe_significance(returns),
         "contributions": yearly_contributions(returns),
         "excluding_crisis": _crisis_excluded(returns),
         "pearson_ic": pearson_stats,
         "variants": compute_variants(artifacts, labels),
-        "information_ratio": information_ratio(returns, benchmark_series),
+        "appraisal_ratio": appraisal_ratio(returns, benchmark_series),
+        "publication_lag": _publication_lag_variant(artifacts, labels, ic_stats),
         "costs": costs,
         "impact": impact,
         "capacity": reach,
@@ -321,22 +387,37 @@ def render_charts(
     paths: dict[str, str] = {}
 
     # 1. Cumulative return against SPY and an equal-weight book.
-    figure, axis = plt.subplots(figsize=(10, 5))
-    axis.plot((1 + returns).cumprod(), label="Factor-exposure baseline")
-    benchmark = metrics["benchmark_series"].reindex(returns.index).dropna()
-    if not benchmark.empty:
-        axis.plot((1 + benchmark).cumprod(), label="SPY")
-    equal = _equal_weight_returns(artifacts["panel"]).reindex(returns.index).dropna()
-    if not equal.empty:
-        axis.plot((1 + equal).cumprod(), label="Equal-weight sectors")
+    #
+    # Two panels rather than one, because the series are different objects: the
+    # book is constant-notional P&L on a fixed base and accumulates
+    # arithmetically, while SPY and the equal-weight basket are returns on net
+    # asset value and compound. Sharing one axis would either squash the
+    # strategy under a benchmark that reaches several times its starting value,
+    # or need a log scale, which implies a compounding process for every series
+    # drawn on it. They share an x-axis so the periods still line up.
+    figure, (axis, lower) = plt.subplots(
+        2, 1, figsize=(10, 7), sharex=True, height_ratios=[1, 1]
+    )
+    axis.plot(1 + returns.cumsum(), color="tab:blue")
     # The correct bar for a market-neutral book is zero return, not a long-only
     # index it has no exposure to.
     axis.axhline(1.0, linestyle="--", linewidth=1, color="black", label="Zero return")
-    axis.set_yscale("log")
-    axis.set_title("Cumulative return, log scale")
-    axis.set_ylabel("Growth of 1")
+    axis.set_title("Factor-exposure baseline: cumulative P&L per unit of base capital")
+    axis.set_ylabel("Value of 1 (arithmetic)")
     axis.legend()
     axis.grid(True, alpha=0.3)
+
+    benchmark = metrics["benchmark_series"].reindex(returns.index).dropna()
+    if not benchmark.empty:
+        lower.plot((1 + benchmark).cumprod(), color="tab:orange", label="SPY")
+    equal = _equal_weight_returns(artifacts["panel"]).reindex(returns.index).dropna()
+    if not equal.empty:
+        lower.plot((1 + equal).cumprod(), color="tab:green", label="Equal-weight sectors")
+    lower.axhline(1.0, linestyle="--", linewidth=1, color="black")
+    lower.set_title("Context: long-only benchmarks, compounded (not the bar to clear)")
+    lower.set_ylabel("Growth of 1 (compounded)")
+    lower.legend()
+    lower.grid(True, alpha=0.3)
     figure.tight_layout()
     path = directory / "ff_baseline_cumulative.png"
     figure.savefig(path, dpi=130)
@@ -370,14 +451,14 @@ def render_charts(
 
     # 3. Against cumulative HML: is this a value-timing bet in disguise?
     figure, axis = plt.subplots(figsize=(10, 5))
-    axis.plot((1 + returns).cumprod(), label="Factor-exposure baseline")
+    axis.plot(1 + returns.cumsum(), label="Factor-exposure baseline (arithmetic P&L)")
     factors = artifacts["factors"].set_index("date")["hml"].reindex(returns.index).dropna()
-    axis.plot((1 + factors).cumprod(), label="HML factor")
+    axis.plot((1 + factors).cumprod(), label="HML factor (compounded)")
     correlation = returns.corr(factors)
     axis.set_title(
         f"Baseline against the HML factor (daily correlation {correlation:.2f})"
     )
-    axis.set_ylabel("Growth of 1")
+    axis.set_ylabel("Value of 1")
     axis.legend()
     axis.grid(True, alpha=0.3)
     figure.tight_layout()
@@ -461,6 +542,63 @@ def render_markdown(
     coverage = metrics["diagnostics"]["coverage"]
     beta = metrics["diagnostics"]["beta_vs_benchmark"]
 
+    snapshot = artifacts.get("factor_snapshot") or {}
+    lag = metrics["publication_lag"]
+    lag_sharpe_gap = (
+        abs(lag["lagged_sharpe"] - lag["headline_sharpe"])
+        if lag["lagged_sharpe"] is not None and lag["headline_sharpe"] is not None
+        else None
+    )
+    lag_improves = (
+        lag["lagged_sharpe"] is not None
+        and lag["headline_sharpe"] is not None
+        and lag["lagged_sharpe"] > lag["headline_sharpe"]
+    )
+    lag_within_error = (
+        lag_sharpe_gap is not None
+        and metrics["significance"].get("standard_error") is not None
+        and lag_sharpe_gap < metrics["significance"]["standard_error"]
+    )
+    lag_direction = (
+        "The deferred book does **better**, not worse, so the same-day factor "
+        "value was not flattering the headline result -- removing the look-ahead "
+        "improves it."
+        if lag_improves
+        else (
+            "The deferred book does worse, so part of the headline result did "
+            "depend on factor values that were not yet published."
+        )
+    )
+    lag_verdict = (
+        f"{lag_direction} The Sharpe moves by {_format(lag_sharpe_gap, '{:.4f}')}, "
+        f"from {_format(lag['headline_sharpe'])} to {_format(lag['lagged_sharpe'])}, "
+        f"and the mean Rank IC from {_format(lag['headline_mean_ic'])} to "
+        f"{_format(lag['lagged_mean_ic'])}.\n\n"
+        "Two readings of that Sharpe move, and both belong here. In absolute "
+        f"terms it is {_format(lag_sharpe_gap, '{:.4f}')}, "
+        + (
+            "smaller than the standard error on the Sharpe itself "
+            f"({_format(metrics['significance'].get('standard_error'))}), so the "
+            "two specifications are not statistically distinguishable and neither "
+            "is distinguishable from zero."
+            if lag_within_error
+            else (
+                "larger than the standard error on the Sharpe itself "
+                f"({_format(metrics['significance'].get('standard_error'))}), so "
+                "the specifications differ by more than sampling noise."
+            )
+        )
+        + " In relative terms it is a large fraction of a small number: the "
+        "headline Sharpe is near zero, so a move of this size changes it "
+        "substantially in percentage terms while changing nothing that would "
+        "survive a significance test. The relative framing is the one that "
+        "misleads here, and the absolute one is the one to read.\n\n"
+        "Note that the deferral lowers the mean Rank IC while raising the "
+        "Sharpe. That is the same sign disagreement between measured signal and "
+        "earned return that the Fundamental Law section flags, appearing again "
+        "under a different perturbation, and it is unexplained here too."
+    )
+
     significance = metrics["significance"]
     sharpe_interval = (
         f"{_format(significance.get('confidence_low'))} to "
@@ -468,6 +606,10 @@ def render_markdown(
     )
     rank_nw = _format(ic["newey_west_tstat"], "{:.2f}")
     linear_nw = _format(metrics["pearson_ic"]["newey_west_tstat"], "{:.2f}")
+    rank_hit = _format(ic["ic_hit_rate"], "{:.1%}")
+    linear_hit = _format(metrics["pearson_ic"]["ic_hit_rate"], "{:.1%}")
+    lag_return_headline = _format(lag["headline_annualized_return"], "{:.2%}")
+    lag_return_lagged = _format(lag["lagged_annualized_return"], "{:.2%}")
     variants = metrics["variants"]
     variant_rows = "\n".join(
         f"| {entry['label']} | {_format(entry['annualized_return'], '{:.2%}')} | "
@@ -585,6 +727,12 @@ Generated from `{artifacts['stem']}`. Every number below is computed from the
 committed artifacts by `src/sector_rotation/ff_report.py`; none is transcribed
 by hand.
 
+> **This rung is an ex-post factor-exposure diagnostic, not an investable
+> backtest**, because the factor data is neither point-in-time nor lag-adjusted
+> in the headline specification. See [Limitations](#limitations) for the two
+> channels that make it so, and the publication-lag section for a measured bound
+> on one of them.
+
 ## What this strategy is
 
 Sector ETFs have no directly observable size, value, profitability, or
@@ -619,18 +767,33 @@ LightGBM rungs to clear.
 
 ## Headline metrics
 
+Sizing is constant-notional: positions reset to plus or minus one third of a
+fixed base at every rebalance and drift between them, so each session's recorded
+value is P&L per unit of that base, not a return on current net asset value.
+P&L is therefore accumulated **arithmetically** and never compounded. The
+annualized return, volatility and Sharpe are unaffected by that choice -- a mean
+and a standard deviation do not depend on how a curve is accumulated -- while
+the total return and maximum drawdown are.
+
 | Metric | Value |
 | --- | --- |
-| Annualized return | {_format(head['annualized_return'], '{:.2%}')} |
+| Annualized return (arithmetic) | {_format(head['annualized_return'], '{:.2%}')} |
+| CAGR | {_format(head['cagr'], '{:.2%}')} |
 | Annualized volatility | {_format(head['annualized_volatility'], '{:.2%}')} |
 | Sharpe | {_format(head['sharpe'])} |
 | Sortino | {_format(head['sortino'])} |
-| Calmar | {_format(head['calmar'])} |
+| Calmar (CAGR over max drawdown) | {_format(head['calmar'])} |
 | Maximum drawdown | {_format(head['max_drawdown'], '{:.2%}')} |
 | Drawdown window | {head['drawdown_peak']} to {head['drawdown_trough']} |
 | Recovered | {head['drawdown_recovered'] or 'never'} |
-| Total return | {_format(head['total_return'], '{:.2%}')} |
+| Total P&L (sum of sessions) | {_format(head['total_return'], '{:.2%}')} |
 | Realized beta vs SPY | {_format(beta['beta'])} |
+
+Both growth figures are shown because they answer different questions. The
+annualized return is the arithmetic one and is the figure consistent with the
+sizing convention. CAGR compounds the same curve and appears only because Calmar
+is conventionally a compound-growth ratio, so quoting Calmar against an
+arithmetic numerator would be quoting a different ratio under a familiar name.
 
 ### Is the Sharpe distinguishable from zero?
 
@@ -650,14 +813,22 @@ Two decades is not enough data to resolve a Sharpe of this size in either
 direction, and any conclusion that the strategy is profitable or unprofitable
 would be reading noise.
 
-**Sharpe and information ratio are the same number here.** The book is
+**Sharpe and the appraisal ratio are the same number here.** The book is
 dollar-neutral and its realized beta against SPY is
 {_format(beta['beta'], '{:.3f}')}, so the benchmark term contributes almost
-nothing to either the active return or the tracking error. Measured directly,
-the information ratio is
-{_format(metrics['information_ratio'].get('information_ratio'))} against a
+nothing to either the residual return or the residual volatility. Measured
+directly, the appraisal ratio is
+{_format(metrics['appraisal_ratio'].get('appraisal_ratio'))} against a
 Sharpe of {_format(head['sharpe'])}. Reporting both as if they were
 independent evidence would double-count one result.
+
+This is an *appraisal* ratio, not an information ratio, and the distinction is
+not cosmetic. The conventional IR divides the mean active return -- portfolio
+minus benchmark, one for one -- by the standard deviation of that difference.
+What is computed here regresses the portfolio on the benchmark first and
+evaluates the residual, which is a different quantity at any beta other than
+one. The two happen to be close for this book only because its beta is near
+zero.
 
 ## Costs
 
@@ -704,10 +875,15 @@ Per-date Spearman correlation between the daily score and the panel's
 | Mean IC | {_format(ic['mean_ic'])} |
 | IC standard deviation | {_format(ic['std_ic'])} |
 | IC-IR | {_format(ic['ic_ir'])} |
-| Hit rate | {_format(ic['hit_rate'], '{:.1%}')} |
+| IC hit rate (share of dates with positive IC) | {_format(ic['ic_hit_rate'], '{:.1%}')} |
 | Naive t-statistic | {_format(ic['naive_tstat'], '{:.2f}')} |
 | Newey-West t ({LABEL_HORIZON} lags) | {_format(ic['newey_west_tstat'], '{:.2f}')} |
 | Block t | {_format(ic['block_tstat']['tstat'], '{:.2f}')} ({ic['block_tstat']['blocks']} blocks) |
+
+The IC hit rate is the fraction of dates whose cross-sectional IC is positive.
+It is not a directional hit rate: it says nothing about how often an individual
+position made money, only how often the day's ranking pointed the right way on
+average. It is the same quantity the sub-period tables report as `ic_hit_rate`.
 
 ### Rank against linear IC
 
@@ -720,7 +896,7 @@ tests directly whether the signal ranks well while losing money.
 | Standard deviation | {_format(ic['std_ic'])} | {_format(pearson['std_ic'])} |
 | IC-IR | {_format(ic['ic_ir'])} | {_format(pearson['ic_ir'])} |
 | Newey-West t | {rank_nw} | {linear_nw} |
-| Hit rate | {_format(ic['hit_rate'], '{:.1%}')} | {_format(pearson['hit_rate'], '{:.1%}')} |
+| IC hit rate | {rank_hit} | {linear_hit} |
 
 {pearson_verdict}
 
@@ -762,8 +938,9 @@ a 252-session lookback may sit past trending and into mean reversion.
 
 ## Loss concentration
 
-Each calendar year's share of the cumulative total, measured in log space where
-yearly terms add exactly. The three largest detractors:
+Each calendar year's share of the cumulative total. Under the constant-notional
+convention the total is a plain sum of sessions, so yearly terms add exactly and
+the shares are additive without a log transform. The three largest detractors:
 
 | Year | Year return | Share of cumulative |
 | --- | --- | --- |
@@ -824,11 +1001,19 @@ whenever that momentum is negative.
 ![Cumulative return]({charts['cumulative']})
 
 The dashed line at 1.0 is the zero-return level, which is the benchmark this
-book is actually measured against: it is dollar-neutral with a realized beta of
-{_format(beta['beta'], '{:.3f}')}, so it has no market exposure by construction
-and was never going to track a long-only index. SPY and the equal-weight sector
-basket are drawn as context for what the sample period looked like, not as the
-bar this strategy has to clear.
+book is actually measured against. The book is dollar-neutral. Its realized
+full-sample SPY beta was {_format(beta['beta'], '{:.2f}')} -- an ex-post
+measurement, not a property of the construction, and a dollar-neutral book can
+carry large beta. Either way it was never going to track a long-only index. SPY
+and the equal-weight sector basket are drawn as context for what the sample
+period looked like, not as the bar this strategy has to clear.
+
+They occupy a separate panel because they are a different object: the strategy
+accumulates arithmetically as constant-notional P&L on a fixed base, while the
+benchmarks compound as returns on net asset value. Putting both on one axis
+would either squash the strategy under a benchmark reaching several times its
+starting value, or require a log scale, which implies a compounding process for
+every series drawn on it. The panels share an x-axis, so periods still align.
 
 ![Drawdown]({charts['drawdown']})
 
@@ -855,13 +1040,64 @@ excluded from this split.
 
 {_table(metrics['by_stress'])}
 
+## Publication lag, measured
+
+The headline specification merges factor returns on `date` with no shift, so a
+signal uses the same day's factor value and trades the next open. Kenneth French
+does not publish same-day. This variant defers the finished score by
+{lag['lag_sessions']} sessions, so the ranking applied at a session uses only
+factor data through {lag['lag_sessions']} sessions earlier.
+
+The lag is applied to the *score*, not to the factor frame. Shifting the frame
+would leave the beta regression fitting the ETF's return on factor values from
+{lag['lag_sessions']} sessions earlier, which is not a delayed beta but a
+different and wrong regression: contemporaneous alignment inside the window is
+what makes a beta a beta.
+
+| Quantity | Headline | Lagged {lag['lag_sessions']} sessions |
+| --- | --- | --- |
+| Sharpe | {_format(lag['headline_sharpe'])} | {_format(lag['lagged_sharpe'])} |
+| Mean Rank IC | {_format(lag['headline_mean_ic'])} | {_format(lag['lagged_mean_ic'])} |
+| Annualized return | {lag_return_headline} | {lag_return_lagged} |
+| Sessions | {lag['headline_sessions']} | {lag['lagged_sessions']} |
+
+{lag_verdict}
+
+This bounds the publication-lag channel; it does not close it, and it does
+nothing about factor revisions, which have no fix short of vintage files.
+
 ## Limitations
 
-* **The factor files are not point-in-time.** French publishes with a lag and
-  revises history as CRSP updates, and no vintage archive exists. Every beta in
-  this report uses today's revised view of the past. This is a genuine
-  look-ahead channel that the project's ALFRED discipline closes for macro data
-  and cannot close here.
+* **Factor publication lag.** Factor returns merge on `date` with no shift, so a
+  signal uses the same-day factor value and trades the next open. Kenneth French
+  does not publish same-day -- our file ended {coverage['factor_file_last_date']}
+  when pulled {snapshot.get('retrieved_date', 'n/a')}. This is a genuine
+  look-ahead channel in the headline specification. The section above measures
+  what closing it costs; it does not remove it from the headline numbers.
+* **Factor revisions.** French revises history as CRSP updates and publishes no
+  vintage archive, so every beta uses today's revised view of the past. This
+  cannot be closed without vintage files.
+* **IC and portfolio horizons differ.** IC is computed daily against a
+  {LABEL_HORIZON}-day target ({ic['observations']:,} observations) while the book
+  rebalances quarterly ({schedule['rebalances']} decisions). These measure
+  different objects and are not directly reconcilable; the Fundamental Law
+  comparison above is an order-of-magnitude check, not a validation.
+* **Breadth is an upper bound.** BR = {law['breadth']} assumes
+  {law['universe_size']} independent bets {law['rebalances_per_year']} times a
+  year. {law['universe_size']} sector ETFs are highly correlated and successive
+  factor-exposure signals are persistent, so genuine breadth is lower. The
+  transfer coefficient is not estimated, so realized IR would be lower still.
+* **Capacity is indicative only.** The estimate sums universe ADV, which assumes
+  liquidity is transferable between names. The binding constraint is the hardest
+  single trade, so the figure is an upper bound.
+* **Lineage.** The panel and the factor file are both pinned to the run's
+  snapshot id, so those cannot cross builds. `load_benchmark_returns` still
+  selects the newest feature matrix by modification time, so the benchmark
+  series could in principle come from a different build than the rest. It feeds
+  only the realized-beta diagnostic, not the returns, weights, or scores.
+* **Inherited from the price panel.** Yahoo adjusted prices are revised after
+  later corporate actions, so all returns use current adjustment factors -- a
+  project-wide limitation disclosed in the Day 1 charter.
 * **The strategy stops at {coverage['factor_file_last_date']}**, about two months
   behind the price panel, because that is where the factor file ends.
 * **HML and CMA are strongly correlated** in the Fama-French construction, so
@@ -926,6 +1162,8 @@ def build_report(
         "worst_years": metrics["contributions"].head(3).to_dict("records"),
         "excluding_crisis": metrics["excluding_crisis"],
         "fundamental_law": metrics["fundamental_law"],
+        "publication_lag": metrics["publication_lag"],
+        "appraisal_ratio": metrics["appraisal_ratio"],
         "costs": metrics["costs"]["levels"],
         "impact": metrics["impact"],
         "capacity": metrics["capacity"],

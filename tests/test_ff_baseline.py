@@ -425,3 +425,58 @@ def test_scored_factors_exclude_the_market() -> None:
     assert "mkt_rf" in REGRESSORS
     assert "mkt_rf" not in SCORED_FACTORS
     assert set(SCORED_FACTORS) == {"smb", "hml", "rmw", "cma"}
+
+
+# ---------------------------------------------------------------------------
+# Publication lag
+# ---------------------------------------------------------------------------
+
+
+def test_signal_lag_defers_the_score_without_disturbing_the_betas() -> None:
+    """The lag re-dates a finished score; it does not re-fit the regression.
+
+    Shifting the factor frame instead would leave the regression fitting the
+    ETF's return on factor values from a different session, which is a different
+    and wrong regression rather than a delayed beta. This asserts the betas are
+    bit-identical and only their effective date moves.
+    """
+    factors = _factors()
+    panel = _panel(factors)
+    lag = 21
+
+    headline = build_ff_baseline(panel, factors)
+    lagged = build_ff_baseline(panel, factors, signal_lag=lag)
+
+    calendar = pd.DatetimeIndex(sorted(headline.scores["date"].unique()))
+    moved = calendar[lag] if len(calendar) > lag else None
+    assert moved is not None
+
+    columns = [SCORE_COLUMN, *BETA_COLUMNS]
+    source = headline.scores[headline.scores["date"] == calendar[0]]
+    carried = lagged.scores[lagged.scores["date"] == moved]
+    pd.testing.assert_frame_equal(
+        source[["instrument_id", *columns]].reset_index(drop=True),
+        carried[["instrument_id", *columns]].reset_index(drop=True),
+        rtol=1e-12,
+    )
+    assert lagged.diagnostics["specification"]["signal_lag_sessions"] == lag
+    assert headline.diagnostics["specification"]["signal_lag_sessions"] == 0
+
+
+def test_zero_signal_lag_is_an_exact_no_op() -> None:
+    factors = _factors()
+    panel = _panel(factors)
+
+    default = build_ff_baseline(panel, factors)
+    explicit = build_ff_baseline(panel, factors, signal_lag=0)
+
+    pd.testing.assert_frame_equal(default.returns, explicit.returns, rtol=1e-12)
+    pd.testing.assert_frame_equal(default.weights, explicit.weights, rtol=1e-12)
+
+
+def test_negative_signal_lag_is_rejected() -> None:
+    factors = _factors()
+    panel = _panel(factors)
+
+    with pytest.raises(ValueError, match="signal_lag"):
+        build_ff_baseline(panel, factors, signal_lag=-1)

@@ -254,6 +254,24 @@ def compute_scores(betas: pd.DataFrame, forecasts: pd.DataFrame) -> pd.DataFrame
     return merged
 
 
+def _defer_scores(scored: pd.DataFrame, dates: pd.Series, lag: int) -> pd.DataFrame:
+    """Re-date each finished score forward by ``lag`` sessions.
+
+    A score carrying date ``t`` was computed from factor data through ``t``; after
+    this it carries date ``t + lag``, so the ranking applied at a session uses
+    only what a publication lag of ``lag`` sessions would have made available.
+    Betas and forecasts travel with it, because they are what the score is made
+    of. Rows whose new date would fall past the end of the calendar are dropped:
+    there is no session left to trade them on.
+    """
+    calendar = pd.DatetimeIndex(sorted(pd.Series(dates).unique()))
+    moved = calendar[lag:]
+    remap = dict(zip(calendar[: len(moved)], moved, strict=True))
+    deferred = scored.copy()
+    deferred["date"] = deferred["date"].map(remap)
+    return deferred.dropna(subset=["date"]).reset_index(drop=True)
+
+
 def score_dispersion_shares(cross_section: pd.DataFrame) -> dict[str, float]:
     """Each factor's share of the cross-sectional dispersion of the score.
 
@@ -325,6 +343,7 @@ def build_ff_baseline(
     frequency: str = "Q",
     benchmark: pd.DataFrame | None = None,
     forecasts: pd.DataFrame | None = None,
+    signal_lag: int = 0,
 ) -> FfBaselineResult:
     """Run the whole rung: betas, score, book, diagnostics.
 
@@ -333,11 +352,22 @@ def build_ff_baseline(
     computes the forecast as specified; the parameter exists so diagnostic
     variants -- a constant forecast, for instance -- can reuse identical betas,
     schedule, and book rather than approximating them.
+
+    ``signal_lag`` defers the *score* by that many sessions: the ranking used at
+    session ``t`` is the one computed from factor data through ``t - lag``. It
+    models the Kenneth French publication lag, and it deliberately shifts the
+    finished score rather than the factor frame. Shifting the frame would leave
+    :func:`rolling_factor_betas` regressing ``r_etf(t)`` on ``factors(t - lag)``,
+    which is not a delayed beta but a different and wrong regression:
+    contemporaneous alignment inside the window is what makes a beta a beta.
+    Defaults to ``0``, which is an exact no-op.
     """
     _require_columns(panel, REQUIRED_PANEL_COLUMNS, "Panel")
     _require_columns(factors, REQUIRED_FACTOR_COLUMNS, "Factor frame")
     if leg_size < 1:
         raise ValueError("leg_size must be at least 1")
+    if signal_lag < 0:
+        raise ValueError("signal_lag must not be negative")
 
     factor_frame = factors.copy()
     factor_frame["date"] = pd.to_datetime(factor_frame["date"])
@@ -365,6 +395,8 @@ def build_ff_baseline(
         forecasts = forecasts.copy()
         forecasts["date"] = pd.to_datetime(forecasts["date"])
     scored = compute_scores(betas, forecasts)
+    if signal_lag:
+        scored = _defer_scores(scored, joined["date"], signal_lag)
 
     eligibility = joined[
         ["date", "ticker", "universe_member", "price_observation_valid"]
@@ -524,6 +556,7 @@ def build_ff_baseline(
         missing_return_days=missing_return_days,
         factor_last=factor_last,
         truncated_sessions=truncated_sessions,
+        signal_lag=signal_lag,
     )
     return FfBaselineResult(
         returns=returns, weights=weights, scores=scores, diagnostics=diagnostics
@@ -553,11 +586,23 @@ def realized_beta(returns: pd.Series, benchmark: pd.Series) -> dict[str, Any]:
 
 
 def _performance(returns: pd.Series) -> dict[str, Any]:
+    """Summary statistics under the constant-notional convention.
+
+    Sizing is constant-notional: positions reset to plus or minus one third of a
+    *fixed base* at every rebalance and drift between them, so each session's
+    recorded value is P&L per unit of that base, not a return on current net
+    asset value. P&L is therefore aggregated arithmetically, ``1 +
+    returns.cumsum()``, rather than compounded -- compounding would mix the two
+    conventions. The annualised return, volatility and Sharpe below are
+    unaffected by this, because a mean and a standard deviation do not depend on
+    how the curve is accumulated; the equity curve, total return and maximum
+    drawdown are.
+    """
     if returns.empty:
         return {}
     annualized = float(returns.mean()) * TRADING_DAYS_PER_YEAR
     volatility = float(returns.std(ddof=1)) * np.sqrt(TRADING_DAYS_PER_YEAR)
-    curve = (1.0 + returns).cumprod()
+    curve = 1.0 + returns.cumsum()
     peak = curve.cummax()
     drawdown = curve / peak - 1.0
     trough = drawdown.idxmin()
@@ -595,6 +640,7 @@ def _diagnostics(
     missing_return_days: int,
     factor_last: pd.Timestamp,
     truncated_sessions: int,
+    signal_lag: int = 0,
 ) -> dict[str, Any]:
     series = returns[RETURN_COLUMN]
     pool = selectable_wide.loc[signals].sum(axis=1)
@@ -612,6 +658,7 @@ def _diagnostics(
             "scored_factors": list(SCORED_FACTORS),
             "market_factor": "estimated as a regressor, excluded from the score",
             "score": "raw sum of beta times forecast; terms are not standardised",
+            "signal_lag_sessions": signal_lag,
             "invalid_price_policy": (
                 "price_observation_valid gates both the regression window and "
                 "selectability"
@@ -743,7 +790,7 @@ def run_ff_baseline(
 ) -> dict[str, Any]:
     """Build the factor-exposure baseline and write its artifacts."""
     panel_file = Path(panel_path) if panel_path else find_analysis_panel(config, snapshot_id)
-    factor_file = Path(factor_path) if factor_path else find_factor_file(config)
+    factor_file = Path(factor_path) if factor_path else find_factor_file(config, snapshot_id)
     panel = pd.read_parquet(panel_file)
     factors = pd.read_parquet(factor_file)
     benchmark = load_benchmark_returns(config)

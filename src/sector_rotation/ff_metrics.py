@@ -13,8 +13,17 @@ discipline.
 
 Conventions
 -----------
-* Returns are daily simple returns on one unit of capital. The book runs about
-  two units of gross, so these are returns on capital, not on gross exposure.
+* **Sizing is constant-notional, so P&L is aggregated arithmetically.** Positions
+  reset to plus or minus one third of a *fixed base* at every rebalance and drift
+  between them, so each session's recorded value is P&L per unit of that base,
+  not a return on current net asset value. Equity curves here are therefore
+  ``1 + returns.cumsum()`` and never ``(1 + returns).cumprod()``: compounding
+  would mix the two conventions. Mean and standard deviation do not depend on how
+  the curve is accumulated, so Sharpe, annualised return and annualised
+  volatility are unaffected by this; the equity curve, total return and maximum
+  drawdown are.
+* The book runs about two units of gross, so these are figures on base capital,
+  not on gross exposure.
 * ``traded_notional`` at a rebalance is the sum of absolute weight changes, which
   counts both sides of the trade. ``one_way_turnover`` is half of that. Costs are
   charged on the traded notional, because both legs pay.
@@ -38,6 +47,12 @@ BASIS_POINT = 1e-4
 
 
 def annualized_return(returns: pd.Series) -> float:
+    """Arithmetic annualised P&L: the mean session times 252.
+
+    This is the headline growth figure under the constant-notional convention.
+    :func:`cagr` is its compounded counterpart, reported alongside it because
+    Calmar conventionally uses the latter.
+    """
     return float(returns.mean()) * TRADING_DAYS_PER_YEAR
 
 
@@ -86,15 +101,20 @@ def sortino_ratio(returns: pd.Series, target: float = 0.0) -> float | None:
 def max_drawdown(returns: pd.Series) -> dict[str, Any]:
     """Worst peak-to-trough decline, measured from starting capital onward.
 
+    The curve accumulates arithmetically, per the constant-notional convention in
+    the module docstring. The decline is still expressed as a fraction of the
+    running peak rather than in units of base notional, which keeps it
+    comparable to a conventional drawdown and keeps Calmar dimensionless.
+
     The running peak is floored at the initial capital of one. Without that
     floor, a strategy that falls on its first session and never regains its
-    starting value reports a drawdown of zero, because the compounded curve is
-    its own running maximum from the first observation. Investors experience
-    that loss, so it is counted.
+    starting value reports a drawdown of zero, because the curve is its own
+    running maximum from the first observation. Investors experience that loss,
+    so it is counted.
     """
     if returns.empty:
         return {"max_drawdown": None, "peak": None, "trough": None, "recovered": None}
-    curve = (1.0 + returns).cumprod()
+    curve = 1.0 + returns.cumsum()
     running = curve.cummax().clip(lower=1.0)
     drawdown = curve / running - 1.0
     trough = drawdown.idxmin()
@@ -114,16 +134,53 @@ def max_drawdown(returns: pd.Series) -> dict[str, Any]:
     }
 
 
+def cagr(returns: pd.Series) -> float | None:
+    """Compound annual growth rate of the arithmetic equity curve.
+
+    ``(1 + sum(returns)) ** (1 / years) - 1``. This deliberately compounds a
+    curve that the module docstring has just said does not compound, and it is
+    reported for one narrow reason: Calmar conventionally divides a *compound*
+    growth rate by the maximum drawdown, so quoting it against an arithmetic
+    numerator would be quoting a different ratio under a familiar name. Read
+    :func:`annualized_return` as the growth figure and this as Calmar's input.
+
+    ``None`` when the curve ends at or below zero, where the root is undefined:
+    a constant-notional book can lose more than its base, and reporting a
+    complex or clipped number there would be worse than reporting nothing.
+    """
+    if returns.empty:
+        return None
+    years = len(returns) / TRADING_DAYS_PER_YEAR
+    final = 1.0 + float(returns.sum())
+    if years <= 0 or final <= 0:
+        return None
+    return float(final ** (1.0 / years) - 1.0)
+
+
 def calmar_ratio(returns: pd.Series) -> float | None:
-    """Annualised return over the absolute maximum drawdown."""
+    """CAGR over the absolute maximum drawdown.
+
+    Uses :func:`cagr` rather than :func:`annualized_return` because Calmar is
+    conventionally a compound-growth ratio. ``None`` when either input is
+    undefined.
+    """
     drawdown = max_drawdown(returns)["max_drawdown"]
     if drawdown is None or abs(drawdown) < DEGENERATE_TOLERANCE:
         return None
-    return annualized_return(returns) / abs(drawdown)
+    growth = cagr(returns)
+    if growth is None:
+        return None
+    return growth / abs(drawdown)
 
 
-def information_ratio(returns: pd.Series, benchmark: pd.Series) -> dict[str, Any]:
-    """Active return over tracking error against a benchmark.
+def appraisal_ratio(returns: pd.Series, benchmark: pd.Series) -> dict[str, Any]:
+    """Residual return over residual volatility, after removing beta times benchmark.
+
+    This is an **appraisal ratio**, not an information ratio. The conventional IR
+    divides the mean *active* return -- portfolio minus benchmark, one for one --
+    by the standard deviation of that difference. What is computed here regresses
+    the portfolio on the benchmark first and evaluates what is left over, which
+    is a different quantity whenever beta is not one.
 
     Reported next to Sharpe to make the near-equivalence visible rather than
     asserted: for a dollar-neutral book whose realized beta is close to zero, the
@@ -134,7 +191,7 @@ def information_ratio(returns: pd.Series, benchmark: pd.Series) -> dict[str, Any
         [returns.rename("portfolio"), benchmark.rename("benchmark")], axis=1
     ).dropna()
     if len(joined) < 3:
-        return {"information_ratio": None, "observations": int(len(joined))}
+        return {"appraisal_ratio": None, "observations": int(len(joined))}
     variance = float(joined["benchmark"].var(ddof=1))
     beta = (
         float(joined["portfolio"].cov(joined["benchmark"]) / variance)
@@ -142,14 +199,16 @@ def information_ratio(returns: pd.Series, benchmark: pd.Series) -> dict[str, Any
         else 0.0
     )
     residual = joined["portfolio"] - beta * joined["benchmark"]
+    # Residual volatility, not tracking error: tracking error is the dispersion
+    # of the one-for-one active return, which is only the same thing at beta one.
     tracking = annualized_volatility(residual)
     return {
-        "information_ratio": (
+        "appraisal_ratio": (
             annualized_return(residual) / tracking if tracking > 0 else None
         ),
         "realized_beta": beta,
         "residual_annualized_return": annualized_return(residual),
-        "tracking_error": tracking,
+        "residual_volatility": tracking,
         "observations": int(len(joined)),
     }
 
@@ -366,29 +425,29 @@ def sharpe_significance(returns: pd.Series, confidence: float = 1.96) -> dict[st
 
 
 def yearly_contributions(returns: pd.Series) -> pd.DataFrame:
-    """Each calendar year's return and its share of the cumulative total.
+    """Each calendar year's P&L and its share of the cumulative total.
 
-    Contribution is measured in log space, where yearly terms add exactly, then
-    expressed as a share of the total log return. That keeps the shares additive;
-    simple returns would not sum to the compounded total.
+    Under the constant-notional convention the cumulative total is a plain sum,
+    so each year's contribution is simply that year's summed P&L and the shares
+    are additive by construction. An earlier version worked in log space, which
+    is what makes yearly terms add exactly under *compounding*; that correction
+    is unnecessary here and would misstate the shares.
     """
     frame = pd.DataFrame({"return": returns})
     frame["year"] = pd.to_datetime(frame.index).year
-    grouped = frame.groupby("year")["return"]
-    yearly = grouped.apply(lambda values: float((1.0 + values).prod() - 1.0))
-    log_yearly = np.log1p(yearly)
-    total_log = float(log_yearly.sum())
+    yearly = frame.groupby("year")["return"].sum()
+    total = float(yearly.sum())
     table = pd.DataFrame(
         {
             "year": yearly.index,
             "year_return": yearly.to_numpy(),
-            "log_contribution": log_yearly.to_numpy(),
+            "contribution": yearly.to_numpy(),
             "share_of_total": (
-                log_yearly.to_numpy() / total_log if total_log != 0 else np.nan
+                yearly.to_numpy() / total if total != 0 else np.nan
             ),
         }
     )
-    return table.sort_values("log_contribution").reset_index(drop=True)
+    return table.sort_values("contribution").reset_index(drop=True)
 
 
 def excluding_years(returns: pd.Series, years: tuple[int, ...]) -> pd.Series:
@@ -438,7 +497,14 @@ def block_tstat(series: pd.Series, block: int) -> dict[str, Any]:
 
 
 def ic_summary(ic: pd.Series, overlap: int = 21) -> dict[str, Any]:
-    """Mean, dispersion, IC-IR, hit rate, and two overlap-aware t-statistics."""
+    """Mean, dispersion, IC-IR, positive-IC frequency, and two overlap-aware t-stats.
+
+    ``ic_hit_rate`` is the fraction of dates whose cross-sectional IC is
+    positive. It is *not* a directional hit rate: it says nothing about how often
+    an individual position made money, only how often the day's ranking pointed
+    the right way on average. The name matches :func:`subperiod_table`, which has
+    always reported the same quantity under it.
+    """
     values = ic.dropna()
     if values.empty:
         return {"observations": 0}
@@ -450,7 +516,7 @@ def ic_summary(ic: pd.Series, overlap: int = 21) -> dict[str, Any]:
         "mean_ic": mean,
         "std_ic": deviation,
         "ic_ir": mean / deviation if deviation > 0 else None,
-        "hit_rate": float((values > 0).mean()),
+        "ic_hit_rate": float((values > 0).mean()),
         "naive_tstat": naive,
         "newey_west_tstat": newey_west_tstat(values, lags=overlap),
         "block_tstat": block_tstat(values, block=overlap),
@@ -536,9 +602,7 @@ def subperiod_table(
                 label: bucket,
                 "sessions": int(len(bucket_returns)),
                 "total_return": (
-                    float((1.0 + bucket_returns).prod() - 1.0)
-                    if len(bucket_returns)
-                    else None
+                    float(bucket_returns.sum()) if len(bucket_returns) else None
                 ),
                 "annualized_return": (
                     annualized_return(bucket_returns) if len(bucket_returns) else None

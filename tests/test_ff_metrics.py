@@ -7,7 +7,9 @@ from sector_rotation.ff_metrics import (
     annualized_return,
     annualized_volatility,
     apply_linear_costs,
+    appraisal_ratio,
     block_tstat,
+    cagr,
     calmar_ratio,
     capacity,
     cost_summary,
@@ -15,7 +17,6 @@ from sector_rotation.ff_metrics import (
     excluding_years,
     fundamental_law,
     ic_summary,
-    information_ratio,
     linear_ic,
     max_drawdown,
     newey_west_tstat,
@@ -59,7 +60,13 @@ def test_annualisation_uses_252_sessions() -> None:
 
 
 def test_a_known_drawdown_is_reported_exactly() -> None:
-    # +25%, then -20% twice compounding to -36%, then flat.
+    """Drawdown is measured on the arithmetic curve, not a compounded one.
+
+    Sessions of +25%, -20%, -20% accumulate to 1.25, 1.05, 0.85 on a fixed base.
+    The decline from the 1.25 peak is 0.85 / 1.25 - 1 = -32%. Compounding the
+    same series would give 0.8 * 0.8 - 1 = -36%, which is the number this
+    convention change removes.
+    """
     returns = pd.Series(
         [0.25, -0.20, -0.20, 0.0, 0.0],
         index=_dates(5),
@@ -67,10 +74,43 @@ def test_a_known_drawdown_is_reported_exactly() -> None:
 
     result = max_drawdown(returns)
 
-    assert result["max_drawdown"] == pytest.approx(0.8 * 0.8 - 1.0)
+    assert result["max_drawdown"] == pytest.approx(0.85 / 1.25 - 1.0)
     assert result["peak"] == returns.index[0]
     assert result["trough"] == returns.index[2]
     assert result["recovered"] is None
+
+
+def test_pnl_is_accumulated_arithmetically_not_compounded() -> None:
+    """Two sessions, hand-computed, under the constant-notional convention.
+
+    +10% then -5% of a fixed base is 1 + 0.10 - 0.05 = 1.05 at the end, not
+    1.10 * 0.95 = 1.045. The difference is the cross term compounding
+    introduces, which constant-notional sizing never earns: the position is
+    reset to the same base at each rebalance rather than reinvested.
+    """
+    returns = pd.Series([0.10, -0.05], index=_dates(2))
+
+    curve = 1.0 + returns.cumsum()
+
+    assert curve.iloc[-1] == pytest.approx(1.05)
+    assert curve.iloc[-1] != pytest.approx(1.10 * 0.95)
+    # Total P&L is the plain sum, and the drawdown is measured off that curve.
+    assert float(returns.sum()) == pytest.approx(0.05)
+    assert max_drawdown(returns)["max_drawdown"] == pytest.approx(1.05 / 1.10 - 1.0)
+    # Mean-based statistics are indifferent to the accumulation choice.
+    assert annualized_return(returns) == pytest.approx(0.025 * TRADING_DAYS_PER_YEAR)
+
+
+def test_cagr_compounds_the_arithmetic_curve_and_guards_a_wipeout() -> None:
+    returns = pd.Series([0.10, -0.05], index=_dates(2))
+
+    years = 2 / TRADING_DAYS_PER_YEAR
+    assert cagr(returns) == pytest.approx(1.05 ** (1.0 / years) - 1.0)
+
+    # A curve that ends at or below zero has no real root, so there is no number
+    # to report rather than a clipped or complex one.
+    assert cagr(pd.Series([-0.5, -0.6], index=_dates(2))) is None
+    assert cagr(pd.Series(dtype=float)) is None
 
 
 def test_drawdown_recovery_date_is_the_first_new_high() -> None:
@@ -104,23 +144,45 @@ def test_sortino_matches_a_hand_computation() -> None:
     )
 
 
-def test_calmar_is_return_over_absolute_drawdown() -> None:
+def test_calmar_uses_cagr_not_the_arithmetic_return() -> None:
+    """Calmar is conventionally a compound-growth ratio, so it takes CAGR."""
     returns = pd.Series([0.10, -0.20, 0.05], index=_dates(3))
 
     drawdown = max_drawdown(returns)["max_drawdown"]
-    assert calmar_ratio(returns) == pytest.approx(annualized_return(returns) / abs(drawdown))
+    assert calmar_ratio(returns) == pytest.approx(cagr(returns) / abs(drawdown))
+    # The arithmetic return is a different number, so the choice is observable.
+    assert cagr(returns) != pytest.approx(annualized_return(returns))
 
 
-def test_information_ratio_collapses_to_sharpe_for_a_zero_beta_book() -> None:
+def test_appraisal_ratio_collapses_to_sharpe_for_a_zero_beta_book() -> None:
     rng = np.random.default_rng(2)
     index = _dates(1000)
     benchmark = pd.Series(rng.normal(0.0004, 0.01, 1000), index=index)
     portfolio = pd.Series(rng.normal(0.0003, 0.008, 1000), index=index)
 
-    result = information_ratio(portfolio, benchmark)
+    result = appraisal_ratio(portfolio, benchmark)
 
     assert abs(result["realized_beta"]) < 0.1
-    assert result["information_ratio"] == pytest.approx(sharpe_ratio(portfolio), rel=0.15)
+    assert result["appraisal_ratio"] == pytest.approx(sharpe_ratio(portfolio), rel=0.15)
+
+
+def test_appraisal_ratio_differs_from_the_conventional_ir_at_nonzero_beta() -> None:
+    """The rename is not cosmetic: the two ratios are different quantities.
+
+    At beta well away from one, removing beta times the benchmark leaves a
+    different residual from subtracting the benchmark one for one, so the
+    appraisal ratio and the conventional information ratio disagree.
+    """
+    rng = np.random.default_rng(5)
+    index = _dates(1000)
+    benchmark = pd.Series(rng.normal(0.0004, 0.01, 1000), index=index)
+    portfolio = 0.4 * benchmark + pd.Series(rng.normal(0.0002, 0.004, 1000), index=index)
+
+    result = appraisal_ratio(portfolio, benchmark)
+    conventional = sharpe_ratio(portfolio - benchmark)
+
+    assert result["realized_beta"] == pytest.approx(0.4, abs=0.05)
+    assert result["appraisal_ratio"] != pytest.approx(conventional, rel=0.2)
 
 
 # ---------------------------------------------------------------------------
@@ -240,14 +302,17 @@ def test_block_tstat_uses_disjoint_blocks() -> None:
     assert result["tstat"] is None
 
 
-def test_ic_summary_reports_hit_rate_and_both_corrections() -> None:
+def test_ic_summary_reports_positive_ic_frequency_and_both_corrections() -> None:
     rng = np.random.default_rng(21)
     ic = pd.Series(rng.normal(0.03, 0.3, 1500), index=_dates(1500))
 
     summary = ic_summary(ic, overlap=21)
 
     assert summary["observations"] == 1500
-    assert summary["hit_rate"] == pytest.approx(float((ic > 0).mean()))
+    # Named to match subperiod_table, and named for what it measures: the share
+    # of dates with a positive IC, not a directional hit rate.
+    assert summary["ic_hit_rate"] == pytest.approx(float((ic > 0).mean()))
+    assert "hit_rate" not in summary
     assert summary["ic_ir"] == pytest.approx(summary["mean_ic"] / summary["std_ic"])
     assert summary["newey_west_tstat"] is not None
     assert summary["block_tstat"]["block_size"] == 21
@@ -401,6 +466,10 @@ def test_yearly_contributions_sum_to_the_total_and_rank_worst_first() -> None:
     assert list(table["year"]) == [2021, 2020]
     assert table["share_of_total"].sum() == pytest.approx(1.0)
     assert table.iloc[0]["year_return"] < table.iloc[1]["year_return"]
+    # Contributions are plain sums under the constant-notional convention, so
+    # they add to the cumulative total exactly without a log transform.
+    assert table["contribution"].sum() == pytest.approx(float(returns.sum()))
+    assert table.loc[table["year"] == 2020, "year_return"].iloc[0] == pytest.approx(0.25)
 
 
 def test_excluding_years_removes_whole_calendar_years() -> None:

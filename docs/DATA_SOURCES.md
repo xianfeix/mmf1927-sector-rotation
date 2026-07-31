@@ -142,6 +142,30 @@ The manifest lives inside the snapshot directory rather than in
 manifest there would silently change which snapshot the panel and feature builds
 pick up by default.
 
+### Why the raw archive is kept in the repository
+
+The Kenneth French library is freely and publicly downloadable with no
+registration and permits research use, so the raw archive is retained for
+reproducibility alongside its URL, retrieval timestamp and SHA-256. It is kept
+in-repo as the evidence behind a committed result, not republished as a
+redistributable dataset — the manifest's own `access_note` is the governing
+instruction there: redistribute derived results, not the raw file.
+
+Retention is not a matter of taste. `data/processed/*` is gitignored, so deleting
+these two ZIPs would leave no copy of the factor data anywhere in the repository
+and make `reports/ff_baseline_report.md` unreproducible without network access —
+against a source that revises history and publishes no vintage archive, so a
+later re-pull would not reconstruct the same inputs.
+
+| File | SHA-256 |
+| --- | --- |
+| `F-F_Research_Data_5_Factors_2x3_daily.zip` | `bcf32ecc9e2bb20383784ac98891e42146a0091eec6ec77d3b5bf0d4e981e3f6` |
+| `F-F_Momentum_Factor_daily.zip` | `f4237e2e36dffa13fd7823f55376316a94b5ac663af951dd9eaca8ed2c678bcf` |
+
+Both hashes, the request URLs, and the per-file retrieval timestamps are recorded
+in `manifest.json` inside the snapshot directory; the table above is a
+convenience copy for snapshot `20260731T032238Z`.
+
 ## Day 2 point-in-time policy
 
 The ALFRED pull uses each team member's own `FRED_API_KEY`; the key is loaded
