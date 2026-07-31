@@ -1,0 +1,51 @@
+{
+  "artifact_type": "fama_french_raw_snapshot",
+  "completed_at_utc": "2026-07-31T03:22:39.080052Z",
+  "entries": [
+    {
+      "access_note": "Free public download, no key or account. Copyright Eugene F. Fama and Kenneth R. French; redistribute derived results, not the raw file.",
+      "bytes": 89788,
+      "content_type": "application/x-zip-compressed",
+      "dataset_id": "F-F_Momentum_Factor_daily",
+      "etag": "\"da953d39729dd1:0\"",
+      "http_status": 200,
+      "last_modified": "Wed, 01 Jul 2026 15:56:48 GMT",
+      "library_page": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+      "point_in_time_caveat": "Published with a lag and revised as CRSP updates. No vintage archive exists, so the file as it stood on a past date cannot be reconstructed. Only the retrieval timestamp is knowable.",
+      "raw_path": "data/raw/fama_french/20260731T032238Z/F-F_Momentum_Factor_daily.zip",
+      "received_at_utc": "2026-07-31T03:22:38.872689Z",
+      "request_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Momentum_Factor_daily_CSV.zip",
+      "requested_at_utc": "2026-07-31T03:22:38.293455Z",
+      "sha256": "f4237e2e36dffa13fd7823f55376316a94b5ac663af951dd9eaca8ed2c678bcf",
+      "source": "fama_french_data_library"
+    },
+    {
+      "access_note": "Free public download, no key or account. Copyright Eugene F. Fama and Kenneth R. French; redistribute derived results, not the raw file.",
+      "bytes": 149700,
+      "content_type": "application/x-zip-compressed",
+      "dataset_id": "F-F_Research_Data_5_Factors_2x3_daily",
+      "etag": "\"4491039729dd1:0\"",
+      "http_status": 200,
+      "last_modified": "Wed, 01 Jul 2026 15:56:47 GMT",
+      "library_page": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+      "point_in_time_caveat": "Published with a lag and revised as CRSP updates. No vintage archive exists, so the file as it stood on a past date cannot be reconstructed. Only the retrieval timestamp is knowable.",
+      "raw_path": "data/raw/fama_french/20260731T032238Z/F-F_Research_Data_5_Factors_2x3_daily.zip",
+      "received_at_utc": "2026-07-31T03:22:39.074751Z",
+      "request_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_5_Factors_2x3_daily_CSV.zip",
+      "requested_at_utc": "2026-07-31T03:22:38.873702Z",
+      "sha256": "bcf32ecc9e2bb20383784ac98891e42146a0091eec6ec77d3b5bf0d4e981e3f6",
+      "source": "fama_french_data_library"
+    }
+  ],
+  "errors": [],
+  "schema_version": 1,
+  "snapshot_id": "20260731T032238Z",
+  "source": {
+    "access_note": "Free public download, no key or account. Copyright Eugene F. Fama and Kenneth R. French; redistribute derived results, not the raw file.",
+    "library_page": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+    "name": "Kenneth R. French Data Library",
+    "point_in_time_caveat": "Published with a lag and revised as CRSP updates. No vintage archive exists, so the file as it stood on a past date cannot be reconstructed. Only the retrieval timestamp is knowable."
+  },
+  "started_at_utc": "2026-07-31T03:22:38.293455Z",
+  "status": "complete"
+}
